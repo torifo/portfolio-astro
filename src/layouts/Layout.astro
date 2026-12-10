@@ -14,6 +14,8 @@ const { title, description = 'モダンで高速なポートフォリオサイ�
 // og:image は絶対URLでないとSNS側が解決できない（相対パスだと画像が出ない）。
 const ogImage = new URL(image ?? '/og-image.jpg', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// /x/index.html や ?utm=… のような同じ中身の別 URL を、Google が重複として扱わないように正規の URL を示す
+const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
 ---
 
 <html lang="ja">
@@ -22,7 +24,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    
+    {!isNotFound && <link rel="canonical" href={canonical} />}
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     
