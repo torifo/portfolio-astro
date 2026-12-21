@@ -8,10 +8,7 @@ let allCategories: string[] = [];
 
 try {
   opus = await fetchAllOpus();
-  // category:[] のアイテムはtitleをカテゴリとして使用（APIデータから導出）
-  allCategories = [...new Set(opus.flatMap(item =>
-    item.category.length > 0 ? item.category : [item.title]
-  ))];
+  allCategories = [...new Set(opus.flatMap(item => item.category))];
 } catch (error) {
   console.error('Failed to fetch opus:', error);
 }

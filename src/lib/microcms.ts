@@ -87,7 +87,10 @@ export interface OpusResponse {
 }
 
 export async function fetchAllOpus(): Promise<Opus[]> {
-  return (opusData as OpusResponse).contents ?? [];
+  // Application と PWA は microCMS のカテゴリーの選択肢に無く空で届くので、タイトルをカテゴリとして使う
+  return ((opusData as OpusResponse).contents ?? []).map((item) =>
+    item.category.length > 0 ? item : { ...item, category: [item.title] },
+  );
 }
 
 export interface Skill {
