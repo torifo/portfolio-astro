@@ -1039,9 +1039,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -1065,7 +1065,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -1129,9 +1129,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -1155,7 +1155,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -2403,9 +2403,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -2429,7 +2429,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -5338,9 +5338,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -5364,7 +5364,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -7863,9 +7863,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -7889,7 +7889,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -8352,9 +8352,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -8378,7 +8378,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -12027,9 +12027,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -12053,7 +12053,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -13824,9 +13824,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -13850,7 +13850,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -14557,9 +14557,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -14583,7 +14583,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
@@ -15900,9 +15900,9 @@
     {
      "id": "lddf9aasq1w",
      "createdAt": "2026-02-22T07:03:06.996Z",
-     "updatedAt": "2026-12-21T14:28:42.178Z",
+     "updatedAt": "2026-12-21T14:33:49.616Z",
      "publishedAt": "2026-02-24T03:44:39.594Z",
-     "revisedAt": "2026-12-21T14:28:42.178Z",
+     "revisedAt": "2026-12-21T14:33:49.616Z",
      "title": "Application",
      "galleryTypes": [
       {
@@ -15926,7 +15926,7 @@
        ],
        "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
        "repoUrl": "https://github.com/torifo/plancel-app",
-       "opusUrl": "https://plancel-app.torifo.deno.net/",
+       "opusUrl": "https://plancel-app.torifo.deno.net/#demo",
        "relatedSkill": [
         {
          "id": "xf5l7tf391c5"
