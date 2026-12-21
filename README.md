@@ -23,10 +23,10 @@ AstroとTypeScriptを使用して構築されたモダンなポートフォリ�
 - **CMS**: microCMS - ヘッドレスCMSによるコンテンツ管理（Profile・Opus・Skills・Games API）
 - **外部API**: Sunrise Sunset API - 日の出・日没時刻による自動テーマ切り替え
 - **コンテナ化**: Docker (multi-stage build: node:22-alpine → nginx:alpine)
-
-版は 2026-11-09 時点（`package.json`・`Dockerfile`）。
 - **Webサーバー**: Nginx - 高速な静的ファイル配信
 - **レジストリ**: GitHub Container Registry (GHCR)
+
+版は 2026-12-21 時点（`package.json`・`Dockerfile`）。
 
 ### ✨ 特徴
 
@@ -95,7 +95,7 @@ AstroとTypeScriptを使用して構築されたモダンなポートフォリ�
 │       └── global.css            # グローバルスタイル
 ├── public/
 │   ├── images/                   # 静的画像
-│   ├── journey/thumbs/           # 投稿サムネ 1,283枚（2026-11-09 時点。480px webp・自前保存）
+│   ├── journey/thumbs/           # 投稿サムネ 1,306枚（2026-12-21 時点。480px webp・自前保存）
 │   ├── journey/trips/            # 旅の背景画像（webp）
 │   └── journey/works/            # 聖地巡礼の作品の背景画像（webp）
 ├── data/
@@ -263,10 +263,10 @@ python3 scripts/journey/build_municipality_maps.py ~/dev/data/kokudo/N03-2026010
 - [x] OpusのrelatedSkillタグ表示（カテゴリ別グループ・Skillsセクションへのアンカーリンク）
 - [x] 日の出・日没APIによる自動テーマ切り替え（JSTの日付変わりでキャッシュ自動リセット・手動の選択は次の日の出か日没まで）
 - [x] Journey 8地方・都道府県別訪問管理（「制覇した地方」は県をすべて訪れた地方の数・地方の形のシルエット・9枠目に海外）
-- [x] Journey × Instagram 連携（投稿1,283件（2026-11-09 時点）・都道府県100%解決・LLM呼び出しなし）
-- [x] 都道府県ページ自動生成（`/journey/[slug]`・訪問済み45県（2026-12-16 時点））
+- [x] Journey × Instagram 連携（投稿1,306件（2026-12-21 時点）・都道府県100%解決・LLM呼び出しなし）
+- [x] 都道府県ページ自動生成（`/journey/[slug]`・訪問済み45県（2026-12-21 時点））
 - [x] 県のページの「投稿した場所」の地図・ハイライト（よく付けたタグ）・日付の行に書いたエリア
-- [x] 旅・聖地巡礼・テーマの各ページ（2026-11-09 時点で旅36件・聖地巡礼14作品・テーマ13。同じ投稿が複数ページに出る）
+- [x] 旅・聖地巡礼・テーマの各ページ（2026-12-21 時点で旅38件・聖地巡礼15作品・テーマ13。同じ投稿が複数ページに出る）
 - [x] 旅の URL は開始日（`/journey/trips/2025-08-31/`）・旧 URL は新 URL へ転送・見出しを押すと背景画像だけを開く
 - [x] 聖地巡礼の作品のページに期ごとの公式 PV と公式サイトのサムネ（収まらなければ流れる帯）
 - [x] microCMS の画像を表示の大きさの webp に縮小して取得
@@ -296,7 +296,7 @@ A modern portfolio website built with Astro and TypeScript. Features microCMS AP
 - **External API**: Sunrise Sunset API - Auto theme switching
 - **Containerization**: Docker (multi-stage: node:22-alpine → nginx:alpine)
 
-Versions as of 2026-11-09 (`package.json`, `Dockerfile`).
+Versions as of 2026-12-21 (`package.json`, `Dockerfile`).
 - **Web Server**: Nginx - High-performance static file serving
 - **Registry**: GitHub Container Registry (GHCR)
 
