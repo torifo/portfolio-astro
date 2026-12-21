@@ -165,7 +165,8 @@ REGION_STEMS = {"小豆島"}
 def match_by_name(munis, text, prefs, pref_names):
     """本文に出てくる市区町村名（「小樽」「八戸駅」の八戸など）から決める。
     名前を全部書いたもの（土庄町）を、略したもの（小豆島）より先に採り、その中ではいちばん前に出てくるものを採る。
-    県と同じ名前の町村（岩手町）は、「岩手」だと県のことなので「岩手町」と書いてあるときだけ当てる。"""
+    県と同じ名前の町村（岩手町）は、「岩手」だと県のことなので「岩手町」と書いてあるときだけ当てる。
+    県と同じ名前の市（福島市）は、「福島県」の福島には当てず、ほかの市区町村名が出てくるならそちらを採る（「福島を抜ける いわき駅」はいわき市）。"""
     best = None
     for code, entry in munis.items():
         if prefs and entry["pref"] not in prefs:
@@ -178,10 +179,11 @@ def match_by_name(munis, text, prefs, pref_names):
         for word, full in words:
             if len(word) < 2:
                 continue
-            index = text.find(word)
-            if index < 0:
+            pref_like = word in pref_names
+            found = re.search(re.escape(word) + ("(?![都府県])" if pref_like else ""), text)
+            if not found:
                 continue
-            key = (not full, index, -len(word))
+            key = (not full, pref_like, found.start(), -len(word))
             if best is None or key < best[0]:
                 best = (key, code)
     return best[1] if best else None
