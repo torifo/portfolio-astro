@@ -1,6 +1,6 @@
 ---
 // OpusSection.astro - 開発実績セクション（microCMS連携）
-import { cmsImage, fetchAllOpus, generateSlug, SKILL_CATEGORY_SLUG } from '../../lib/microcms';
+import { cmsImage, fetchAllOpus, generateSlug, getCategoryColor, SKILL_CATEGORY_SLUG } from '../../lib/microcms';
 import type { Opus, RelatedSkill } from '../../lib/microcms';
 
 let opus: Opus[] = [];
@@ -15,21 +15,6 @@ try {
 
 // グリッドにはrelatedLinksがあるもののみ表示（Application等はフィルターには出るがグリッドに含めない）
 const visibleOpus = opus.filter(item => item.relatedLinks.length > 0);
-
-// カテゴリ別の色マッピング
-const getCategoryColor = (category: string) => {
-  const categoryColors: Record<string, string> = {
-    'Web': 'bg-cyan-500/20 text-cyan-300',
-    'Discord Bot': 'bg-purple-500/20 text-purple-300',
-    'Bot': 'bg-indigo-500/20 text-indigo-300',
-    'Game': 'bg-green-500/20 text-green-300',
-    'TODO': 'bg-orange-500/20 text-orange-300',
-    'LP': 'bg-pink-500/20 text-pink-300',
-    'CLI': 'bg-yellow-500/20 text-yellow-300',
-    'Application': 'bg-blue-500/20 text-blue-300',
-  };
-  return categoryColors[category] || 'bg-gray-500/20 text-gray-300';
-};
 
 // スキルカテゴリ別の色マッピング
 const getSkillCategoryColor = (category: string) => {

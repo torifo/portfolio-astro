@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import DetailHeader from '../../components/DetailHeader.astro';
-import { cmsImage, fetchAllOpus, generateSlug } from '../../lib/microcms';
+import { cmsImage, fetchAllOpus, generateSlug, getCategoryColor } from '../../lib/microcms';
 import type { RelatedLink, Opus } from '../../lib/microcms';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -55,17 +55,15 @@ const { link, contextHtml, parentTitle, parentCategory } = Astro.props;
 // microCMS の画像変換で JPEG（GIF は1コマ目）にして幅1200までに縮める（fit=max なので拡大はしない）
 const ogImage = link.thumbnail?.[0] ? `${link.thumbnail[0].url}?fm=jpg&w=1200&fit=max` : undefined;
 
-const getCategoryColor = (category: string) => {
-  const categoryColors: Record<string, string> = {
-    'Web': 'bg-cyan-500/20 text-cyan-300',
-    'Discord Bot': 'bg-purple-500/20 text-purple-300',
-    'Bot': 'bg-indigo-500/20 text-indigo-300',
-    'Game': 'bg-green-500/20 text-green-300',
-    'TODO': 'bg-orange-500/20 text-orange-300',
-    'LP': 'bg-pink-500/20 text-pink-300',
-  };
-  return categoryColors[category] || 'bg-gray-500/20 text-gray-300';
-};
+// 自分のサイト以外への埋め込みを断る設定のサイト。枠に入れると壊れたページの絵が出るので、画像とリンクだけにする
+// shortcut: 手で書いた一覧。断るサイトの作品を足したら、ここにも足す
+const NO_EMBED_HOSTS = [
+  'wanderpath-journey.megu.riumu.net',
+  'shikuty.opus.riumu.net',
+  'jgeo.opus.riumu.net',
+  'data-ops.genshin.riumu.net',
+];
+const canEmbed = !!link.opusUrl && !NO_EMBED_HOSTS.includes(new URL(link.opusUrl).hostname);
 ---
 
 <Layout
@@ -91,8 +89,8 @@ const getCategoryColor = (category: string) => {
         </div>
       </div>
 
-      <!-- iframe埋め込み（opusUrlがある場合） -->
-      {link.opusUrl && (
+      <!-- iframe埋め込み（opusUrlがあり、埋め込みを断らないサイトの場合） -->
+      {canEmbed && (
         <div class="mb-10">
           <div class="glass rounded-2xl overflow-hidden p-1">
             <div class="relative w-full bg-gray-900 rounded-xl" style="padding-bottom: 62%;">

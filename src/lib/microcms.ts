@@ -122,6 +122,21 @@ export function cmsImage(url: string, size: { w: number; h?: number }): string {
   return `${url}${url.includes('?') ? '&' : '?'}${params}`;
 }
 
+// 作品のカテゴリ別の色（トップのカードと作品のページで共用）
+export const getCategoryColor = (category: string) => {
+  const categoryColors: Record<string, string> = {
+    'Web': 'bg-cyan-500/20 text-cyan-300',
+    'Discord Bot': 'bg-purple-500/20 text-purple-300',
+    'Bot': 'bg-indigo-500/20 text-indigo-300',
+    'Game': 'bg-green-500/20 text-green-300',
+    'TODO': 'bg-orange-500/20 text-orange-300',
+    'LP': 'bg-pink-500/20 text-pink-300',
+    'CLI': 'bg-yellow-500/20 text-yellow-300',
+    'Application': 'bg-blue-500/20 text-blue-300',
+  };
+  return categoryColors[category] || 'bg-gray-500/20 text-gray-300';
+};
+
 // opus.id + linkIndex から一意なslugを生成
 export function generateSlug(opusId: string, linkIndex: number): string {
   return `${opusId}-${linkIndex}`;
