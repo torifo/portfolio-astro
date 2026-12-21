@@ -61,6 +61,7 @@ AstroとTypeScriptを使用して構築されたモダンなポートフォリ�
 │   │   │   ├── AboutSection.astro    # 自己紹介・経歴タイムライン（Profile API連携・タグフィルター）
 │   │   │   ├── SkillsSection.astro   # 技術スキル（Skills API・固定カテゴリ順・レベルソート・アンカーID）
 │   │   │   ├── OpusSection.astro     # 作品・プロジェクト（Opus API・カテゴリフィルター・スキルタグ）
+│   │   │   ├── ArticlesSection.astro # 記事（Zenn・Qiita の最新3本ずつ）
 │   │   │   ├── JourneySection.astro  # 日本8地方・都道府県別旅記録（旅・聖地巡礼・テーマへの入口）
 │   │   │   └── GamesSection.astro    # ゲーム関連（Games API連携）
 │   │   └── journey/
@@ -156,6 +157,7 @@ cd /home/ubuntu/Web/portfolio-astro && ./deploy.sh <戻したいタグ>
 | **About** | 自己紹介・経歴タイムライン・Connect | microCMS Profile API（タグフィルター対応）|
 | **Skills** | 技術スキル（8カテゴリ固定順・レベルソート） | microCMS Skills API |
 | **Opus** | 作品・プロジェクト・詳細ページ・スキルタグ | microCMS Opus API（カテゴリフィルター対応）|
+| **Articles** | Zenn・Qiita の記事（最新3本ずつ） | `data/articles.json`（`articles-sync.yml` が毎日3:23に取り直し、変わった日だけデプロイ）|
 | **Journey** | 日本8地方・都道府県別旅記録／旅・聖地巡礼・テーマ | ローカルJSON（Instagram エクスポート＋API増分・ビルド時に外部呼び出しなし）|
 | **Games** | ゲーム関連情報・SNSリンク | microCMS Games API |
 
@@ -345,6 +347,11 @@ cd /home/ubuntu/Web/portfolio-astro && ./deploy.sh <tag>
 
 Required GitHub secrets: `GHCR_TOKEN`, `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`,
 `PUBLIC_MICROCMS_API_KEY`, `PUBLIC_MICROCMS_SERVICE_DOMAIN`, `INSTAGRAM_ACCESS_TOKEN`
+
+#### Articles Sync
+
+`.github/workflows/articles-sync.yml` runs every night at 3:23 JST (or on demand). It refreshes
+`data/articles.json` from the public Zenn and Qiita APIs and deploys only when the list changed.
 
 #### Journey Sync
 

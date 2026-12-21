@@ -1,0 +1,54 @@
+---
+// ArticlesSection.astro - 書いた記事（Zenn・Qiita）
+import articles from '../../../data/articles.json';
+
+const SHOWN = 3;
+const sites = [
+  { name: 'Zenn', about: 'つくった理由と、つまずいたところ', url: 'https://zenn.dev/torifo', items: articles.zenn },
+  { name: 'Qiita', about: '手を動かして試せる手順', url: 'https://qiita.com/qiitarium', items: articles.qiita },
+];
+const formatDate = (iso: string) => iso.replaceAll('-', '/');
+---
+
+<section id="articles" class="py-20 relative">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Articles</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        作品をつくりながら書いた記事です。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      {sites.map((site) => (
+        <div class="glass rounded-2xl p-6 md:p-8">
+          <h3 class="text-xl font-bold text-white">{site.name}</h3>
+          <p class="text-gray-400 text-sm mt-1 mb-4">{site.about}</p>
+          <ul class="divide-y divide-white/10">
+            {site.items.slice(0, SHOWN).map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="group flex flex-col sm:flex-row sm:gap-4 py-3">
+                  <time datetime={item.date} class="shrink-0 text-gray-400 text-xs font-mono leading-6">{formatDate(item.date)}</time>
+                  <span class="flex-1 min-w-0 text-gray-300 text-sm leading-6 group-hover:text-cyan-400 transition-colors">{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={site.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group mt-4 inline-flex items-center gap-2 min-h-11 text-sm font-medium text-cyan-400"
+          >
+            {site.name} の記事をすべて見る（{site.items.length}本）
+            <svg class="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+</section>

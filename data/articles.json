@@ -1,0 +1,111 @@
+{
+ "zenn": [
+  {
+   "title": "クラウドに送れない書類のOCRをローカルLLMに任せたら、モデルより前処理が足を引っ張っていた",
+   "url": "https://zenn.dev/torifo/articles/ollama-ocr-local-vlm",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "iPadをMacの無線トラックパッドにしたら、カーソルが数百ミリ秒止まった。原因をTCPから電波の時間割まで追った記録",
+   "url": "https://zenn.dev/torifo/articles/ipad-trackpad-hub-latency",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "鉄道もバスも船も同時に動く地図がなかったから、GTFSが無い路線も動く3D地図を作った",
+   "url": "https://zenn.dev/torifo/articles/transit-japan-3d-map",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "実際の地形の上を飛べるページがなかったから、実DEMをWebGPUで焼いた一枚ページを作った",
+   "url": "https://zenn.dev/torifo/articles/aloft-webgpu-real-dem",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "星をつかんで投げられる重力シムがなかったから、WebGPUでN体サンドボックスを作った",
+   "url": "https://zenn.dev/torifo/articles/starforge-webgpu-nbody",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "手元のGPXを数値とSVGにする道具がなかったから、Zigで解析CLIを作った",
+   "url": "https://zenn.dev/torifo/articles/vertcut-gpx-zig-cli",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った",
+   "url": "https://zenn.dev/torifo/articles/plancel-tentative-reservation",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "縦書きで気軽に書けるMarkdownがなかったから、Web・CLI・VS Code拡張を作った",
+   "url": "https://zenn.dev/torifo/articles/tatemd-vertical-markdown",
+   "date": "2026-08-15"
+  }
+ ],
+ "qiita": [
+  {
+   "title": "Rustのratatuiとcrosstermで、コマンド学習のTUIゲームを最小構成で作る",
+   "url": "https://qiita.com/qiitarium/items/b6cc387c9c088fd1e0fa",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "React + react-konvaで、ドラッグ移動・リサイズ・回転できる家具の配置図を作る",
+   "url": "https://qiita.com/qiitarium/items/dc7f8bc62484db9a1d37",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "AppKitでNSScreenごとに壁紙ウィンドウを作り、動画を壁紙にするSwiftの最小見本",
+   "url": "https://qiita.com/qiitarium/items/429659e42caa963155cf",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "SvelteKit（adapter-static）のSPAをGitHub ActionsでGitHub Pagesに公開する手順",
+   "url": "https://qiita.com/qiitarium/items/2321b4fc4103419556aa",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Go標準ライブラリだけでHTMXの部分更新サーバーを作ってDockerで動かす",
+   "url": "https://qiita.com/qiitarium/items/7dc861d96e2430b3370a",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Ollama + ollama-ocrで、日本語の画像・PDFをローカルだけでOCRする手順",
+   "url": "https://qiita.com/qiitarium/items/a7403f767f10b23e1cf6",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "XcodeGen + Swift Packageで「iOSアプリ + macOSアプリ + 共有ロジック」構成を組む",
+   "url": "https://qiita.com/qiitarium/items/3a7e5296c51a8898b256",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "国土数値情報とGTFS-JPだけで日本全国の交通3D地図を作る手順",
+   "url": "https://qiita.com/qiitarium/items/fc895408aa0657a2b62a",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "WebGPUで実在の地形（DEM）を取得して滑空ページをローカル起動する手順",
+   "url": "https://qiita.com/qiitarium/items/f91ffab9df457aa80a72",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "ビルド不要・依存ゼロでWebGPU入門：compute shaderでN体重力計算を動かす",
+   "url": "https://qiita.com/qiitarium/items/bda46a6913ff38c5ace0",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "ZigのCLIコアをWASMビルドして、アップロード不要のブラウザデモをGitHub Pagesに置く手順",
+   "url": "https://qiita.com/qiitarium/items/80d47b4af8f8fc3d2921",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する",
+   "url": "https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "CSS縦書き（vertical-rl）をブラウザ印刷で「横長1枚PDF」にする方法",
+   "url": "https://qiita.com/qiitarium/items/7a8c91c27be346055304",
+   "date": "2026-08-15"
+  }
+ ]
+}

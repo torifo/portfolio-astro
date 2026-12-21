@@ -22,7 +22,7 @@ const section = (id: string) => (isTop ? `#${id}` : `/#${id}`);
       </a>
       
       <!-- タブレット・デスクトップナビゲーション -->
-      <div class="hidden lg:flex items-center space-x-6">
+      <div class="hidden lg:flex items-center space-x-3 xl:space-x-6">
         <!-- テーマ切り替えコンポーネント -->
         <ThemeToggle />
         
@@ -30,6 +30,7 @@ const section = (id: string) => (isTop ? `#${id}` : `/#${id}`);
         <a href={section('about')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">About Me</a>
         <a href={section('skills')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Skills</a>
         <a href={section('opus')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Opus</a>
+        <a href={section('articles')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Articles</a>
         <a href={section('journey')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Journey</a>
         <a href={section('games')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Games</a>
         
@@ -138,6 +139,7 @@ const section = (id: string) => (isTop ? `#${id}` : `/#${id}`);
         <a href={section('about')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 py-2">About</a>
         <a href={section('skills')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 py-2">Skills</a>
         <a href={section('opus')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 py-2">Opus</a>
+        <a href={section('articles')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 py-2">Articles</a>
         <a href={section('journey')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 py-2">Journey</a>
         <a href={section('games')} class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 py-2">Games</a>
         <a href="/contact" class="bg-gradient-to-r from-cyan-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 mt-2 text-center">

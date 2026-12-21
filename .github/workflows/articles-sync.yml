@@ -1,0 +1,50 @@
+name: Articles sync
+
+# Zenn と Qiita の記事一覧を取り直し、変わった日だけ main へ入れて本番へ出す。
+on:
+  schedule:
+    # 毎日3:23（JST）
+    - cron: '23 18 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: articles-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # Deploy to Production を起動するため
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    # 片方でも取れないと失敗で終わる（気づけるように）。取れた方は次の段で出す
+    - name: Fetch articles
+      run: node scripts/ingest/fetch_articles.mjs
+
+    - name: Commit and deploy when the list changed
+      if: ${{ !cancelled() }}
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if git diff --quiet -- data/articles.json; then
+          echo "記事の一覧に変化なし" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add data/articles.json
+        git commit -m "Refresh the article list" -m "---" -m "記事の一覧を更新"
+        git pull --rebase origin main
+        git push origin HEAD:main
+        # GITHUB_TOKEN の push ではほかのワークフローが動かないので、デプロイを直接起動する
+        gh workflow run deploy.yml --ref main
