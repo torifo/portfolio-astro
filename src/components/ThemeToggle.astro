@@ -120,6 +120,13 @@
     return new Date(sunrise.getTime() + 24 * 60 * 60 * 1000);
   }
 
+  // 今日の日の出・日没が取れていないときの昼夜。nextSunEvent と同じ 6 時・18 時で代える。
+  // 以前は「18時より前なら昼」だったので、0時から朝までがライトモードになっていた
+  function isDaytimeByClock(): boolean {
+    const hour = new Date().getHours();
+    return hour >= 6 && hour < 18;
+  }
+
   // メニューで今選ばれているモードに印を付ける（PC・タブレット・スマホの3つのメニュー）。
   // 以前は表示が無く、手動のまま固定されていても気づけなかった
   function markSelectedTheme(): void {
@@ -358,11 +365,9 @@
       console.error('日の出・日没時間の取得エラー:', error);
 
       // エラー時のデフォルト動作
-      const defaultSunsetHour = 18;
-      const now = new Date().getHours();
-
-      document.body.classList.toggle('night-mode', now >= defaultSunsetHour);
-      document.body.classList.toggle('light-mode', now < defaultSunsetHour);
+      const daytime = isDaytimeByClock();
+      document.body.classList.toggle('night-mode', !daytime);
+      document.body.classList.toggle('light-mode', daytime);
 
       // アイコンを更新
       updateThemeIcon();
@@ -427,9 +432,8 @@
         applyManualTheme('dark');
       }
     } else {
-      // キャッシュもない場合、デフォルト（18時判定）
-      const hour = new Date().getHours();
-      applyManualTheme(hour < 18 ? 'light' : 'dark');
+      // キャッシュもない場合
+      applyManualTheme(isDaytimeByClock() ? 'light' : 'dark');
     }
   }
 
