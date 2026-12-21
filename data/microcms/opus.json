@@ -793,9 +793,9 @@
   {
    "id": "nr5ld4kp3rqt",
    "createdAt": "2025-08-01T17:30:34.399Z",
-   "updatedAt": "2026-10-08T04:49:27.936Z",
+   "updatedAt": "2026-12-21T14:28:42.185Z",
    "publishedAt": "2025-08-23T17:09:28.389Z",
-   "revisedAt": "2026-10-08T04:49:27.936Z",
+   "revisedAt": "2026-12-21T14:28:42.185Z",
    "title": "Web-Page",
    "galleryTypes": [
     {
@@ -1728,6 +1728,929 @@
        "level": 4
       }
      ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "Transit Japan 3D - 全国公共交通3Dマップ",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/f80cee67be7048bc8933c9c67a55d687/transit-japan-3d.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# Transit Japan 3D\n\n鉄道・バス・フェリー・空路・ロープウェイを、オープンデータだけで一枚の3D地図に描くアプリです。APIキーなしで動きます。\n\n## 主な機能\n- **全国の交通網を一枚に**: 鉄道路線と駅、バス路線と停留所（GTFS-JP 537フィード）、航路、国内空路、索道\n- **車両が動く**: 時刻表から今の車両の位置を描き、1倍〜300倍で再生できます。時刻表がない路線は近似ダイヤで補います\n- **年代スライダー**: 1950年から今までの鉄道網の移り変わりをたどれます\n- **モードごとの表示**: 鉄道だけ、バスだけといった表示に切り替え、URL で共有できます\n\n## 技術構成\n- TypeScript・MapLibre GL・deck.gl\n- 国土数値情報・GTFS-JP・OpenStreetMap を GeoJSON と時刻表 JSON に変換するデータ生成\n- GitHub Actions・GitHub Pages\n\n## 記事\n- [Zenn: 鉄道もバスも船も同時に動く地図がなかったから、GTFSが無い路線も動く3D地図を作った](https://zenn.dev/torifo/articles/transit-japan-3d-map)",
+     "repoUrl": "https://github.com/torifo/transit-japan-3d",
+     "opusUrl": "https://torifo.github.io/transit-japan-3d/",
+     "relatedSkill": [
+      {
+       "id": "xf5l7tf391c5",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2025-07-30T16:23:27.163Z",
+       "publishedAt": "2025-07-30T16:23:27.163Z",
+       "revisedAt": "2025-07-30T16:23:27.163Z",
+       "name": "TypeScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/d3096b17a29f4be5a34ccb7231943f70/Typescript_logo_2020.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "sb6447ywzkf",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-20T11:08:17.862Z",
+       "publishedAt": "2025-07-30T16:23:27.191Z",
+       "revisedAt": "2026-02-20T11:08:17.862Z",
+       "name": "Node.js",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/532bace71198453485a15f8c5933b484/Node.js_logo.svg",
+        "height": 361,
+        "width": 590
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "ytqozqze5s",
+       "createdAt": "2026-02-24T02:52:42.165Z",
+       "updatedAt": "2026-04-29T07:52:38.225Z",
+       "publishedAt": "2026-02-24T03:16:29.890Z",
+       "revisedAt": "2026-04-29T07:52:38.225Z",
+       "name": "GitHub Actions",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/67c57146366840c49f2aac19c918ffa0/github_action.png",
+        "height": 500,
+        "width": 500
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "aloft-webgpu - WebGPU 名所滑空ツアー",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/462804ec290f4a85885362bc889b5926/aloft-webgpu.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# aloft-webgpu\n\n実際の標高データ（DEM）から作った3D地形の上を、ブラウザで滑空できる作品です。富士山・グランドキャニオン・エベレスト周辺・桂林・ノルウェーのフィヨルドの5か所を収録しています。\n\n## 主な機能\n- **シネマ滑空と自由滑空**: 決まった経路を飛ぶ滑空と、キー操作で飛ぶ自由滑空を切り替えられます\n- **演出**: 雲海、大気の霞、水面の反射、雪をかぶった山頂、時間帯のスライダー\n- **ネット不要**: 地形は軽いデータにして同梱しているので、開いたあとは通信しません\n\n## 技術構成\n- WebGPU・WGSL（空→地形→水面→雲→仕上げの多段パス）\n- 依存ゼロの ES モジュール、Node 製の標高データ取得・変換ツール\n\n## 記事\n- [Zenn: 実際の地形の上を飛べるページがなかったから、実DEMをWebGPUで焼いた一枚ページを作った](https://zenn.dev/torifo/articles/aloft-webgpu-real-dem)\n- [Qiita: WebGPUで実在の地形（DEM）を取得して滑空ページをローカル起動する手順](https://qiita.com/qiitarium/items/f91ffab9df457aa80a72)",
+     "repoUrl": "https://github.com/torifo/aloft-webgpu",
+     "opusUrl": "https://torifo.github.io/aloft-webgpu/",
+     "relatedSkill": [
+      {
+       "id": "hzkv5fnct",
+       "createdAt": "2026-09-12T10:00:42.552Z",
+       "updatedAt": "2026-09-12T14:15:59.788Z",
+       "publishedAt": "2026-09-12T11:04:11.282Z",
+       "revisedAt": "2026-09-12T14:15:59.788Z",
+       "name": "WebGPU (WGSL)",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/fd1ddd6e512b42bd96d2bffb8e726040/webgpu.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "Web技術 / アーキテクチャ / ネットワーク"
+       ],
+       "usedIn": [],
+       "level": 3
+      },
+      {
+       "id": "oeg93snzeb",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-24T03:13:44.588Z",
+       "publishedAt": "2025-07-30T16:23:27.165Z",
+       "revisedAt": "2026-02-24T03:13:44.588Z",
+       "name": "JavaScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/64ebd783081a4aa79dce37a5024799af/JavaScript-logo.png",
+        "height": 1052,
+        "width": 1052
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "sb6447ywzkf",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-20T11:08:17.862Z",
+       "publishedAt": "2025-07-30T16:23:27.191Z",
+       "revisedAt": "2026-02-20T11:08:17.862Z",
+       "name": "Node.js",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/532bace71198453485a15f8c5933b484/Node.js_logo.svg",
+        "height": 361,
+        "width": 590
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "starforge-webgpu - WebGPU N体重力サンドボックス",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/fea65b563f434e7eafce90ef80110380/starforge-webgpu.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# starforge-webgpu\n\n数千個の星の重力シミュレーションを GPU で動かす、物理のサンドボックスです。星をつかんで投げる、重い星を置く、群れをぶつける、時間を早送りするといった操作で、宇宙の動きを手で触れます。\n\n## 主な機能\n- **6つのシーン**: 太陽系、銀河衝突、降着円盤、重力崩壊、スイングバイ、球状星団\n- **4つの道具**: つかんで投げる・重い星を置く・ぶつける・爆発させる\n- **時間の操作**: 0.25倍〜64倍、ハイパーラプス、少し前への巻き戻し\n\n## 技術構成\n- WebGPU・WGSL（コンピュートシェーダで力の計算、描画は点群）\n- Bloom・軌道の光の尾・HDR とトーンマップ\n- バックエンドなし、素の ES モジュール\n\n## 記事\n- [Zenn: 星をつかんで投げられる重力シムがなかったから、WebGPUでN体サンドボックスを作った](https://zenn.dev/torifo/articles/starforge-webgpu-nbody)",
+     "repoUrl": "https://github.com/torifo/starforge-webgpu",
+     "opusUrl": "https://torifo.github.io/starforge-webgpu/",
+     "relatedSkill": [
+      {
+       "id": "hzkv5fnct",
+       "createdAt": "2026-09-12T10:00:42.552Z",
+       "updatedAt": "2026-09-12T14:15:59.788Z",
+       "publishedAt": "2026-09-12T11:04:11.282Z",
+       "revisedAt": "2026-09-12T14:15:59.788Z",
+       "name": "WebGPU (WGSL)",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/fd1ddd6e512b42bd96d2bffb8e726040/webgpu.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "Web技術 / アーキテクチャ / ネットワーク"
+       ],
+       "usedIn": [],
+       "level": 3
+      },
+      {
+       "id": "oeg93snzeb",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-24T03:13:44.588Z",
+       "publishedAt": "2025-07-30T16:23:27.165Z",
+       "revisedAt": "2026-02-24T03:13:44.588Z",
+       "name": "JavaScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/64ebd783081a4aa79dce37a5024799af/JavaScript-logo.png",
+        "height": 1052,
+        "width": 1052
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "TATEmd - 縦書き Markdown エディタ",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/6119983ec24d4b35977bde02fb2ef457/tatemd.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# TATEmd\n\nMarkdown を書くと縦書きですぐにプレビューでき、そのまま PDF にできるツールです。Web・VS Code 拡張・npm で使えます。\n\n## 主な機能\n- **縦書きプレビュー**: CSS の縦書きで組み、禁則処理はブラウザに任せています\n- **2種類の PDF**: A5・B6 の本のようにページを分けた PDF と、横に長い一枚の巻物の PDF\n- **画像の埋め込み**: ドラッグ&ドロップや貼り付けで入れた画像を自動で縮小し、ファイルの中に埋め込みます\n- **送信なし**: すべてブラウザの中で動き、原稿をサーバーに送りません\n\n## 技術構成\n- TypeScript・Vite・Vivliostyle（ページ分けの組版）\n- VS Code 拡張（Marketplace 公開済み）・npm パッケージ\n\n## 記事\n- [Zenn: 縦書きで気軽に書けるMarkdownがなかったから、Web・CLI・VS Code拡張を作った](https://zenn.dev/torifo/articles/tatemd-vertical-markdown)\n- [Qiita: CSS縦書き（vertical-rl）をブラウザ印刷で「横長1枚PDF」にする方法](https://qiita.com/qiitarium/items/7a8c91c27be346055304)",
+     "repoUrl": "https://github.com/torifonium/tatemd",
+     "opusUrl": "https://torifonium.github.io/tatemd/",
+     "relatedSkill": [
+      {
+       "id": "xf5l7tf391c5",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2025-07-30T16:23:27.163Z",
+       "publishedAt": "2025-07-30T16:23:27.163Z",
+       "revisedAt": "2025-07-30T16:23:27.163Z",
+       "name": "TypeScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/d3096b17a29f4be5a34ccb7231943f70/Typescript_logo_2020.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "et9-qlb31c5y",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-24T03:10:06.193Z",
+       "publishedAt": "2025-07-30T17:06:13.764Z",
+       "revisedAt": "2026-02-24T03:10:06.193Z",
+       "name": "HTML",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4c11bbb2173b41c58e180e3dda8e2563/HTML5_logo_and_wordmark.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "マークアップ・スタイルシート"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "io2a5r6s42",
+       "createdAt": "2026-02-24T03:35:21.803Z",
+       "updatedAt": "2026-02-24T03:35:21.803Z",
+       "publishedAt": "2026-02-24T03:35:21.803Z",
+       "revisedAt": "2026-02-24T03:35:21.803Z",
+       "name": "Markdown",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/b2d5ff299d954f6a95ef2a6d6fe154ad/markdown.svg",
+        "height": 128,
+        "width": 208
+       },
+       "category": [
+        "マークアップ・スタイルシート"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "sb6447ywzkf",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-20T11:08:17.862Z",
+       "publishedAt": "2025-07-30T16:23:27.191Z",
+       "revisedAt": "2026-02-20T11:08:17.862Z",
+       "name": "Node.js",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/532bace71198453485a15f8c5933b484/Node.js_logo.svg",
+        "height": 361,
+        "width": 590
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "vq7ix5f54h",
+       "createdAt": "2026-09-12T09:50:25.782Z",
+       "updatedAt": "2026-09-12T12:32:09.302Z",
+       "publishedAt": "2026-09-12T11:05:57.913Z",
+       "revisedAt": "2026-09-12T12:32:09.302Z",
+       "name": "Vite",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4e70b493828548c7b203029dbb4c933c/vite.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "HTMX解剖室 - HTTP を体で覚える教材",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e267f90ac24a4908b7d95352ddd563ef/http-anatomy.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# HTMX解剖室\n\nHTML の要素から POST・PATCH・DELETE を直接送れる HTMX の仕組みを、目で見て学べる教材です。画面はサーバーが返す HTML の断片だけで動きます。\n\n## 主な機能\n- **裏側を見せる**: 実際に飛んだリクエストとレスポンス、返ってきた HTML の断片を右側に表示します\n- **1回の応答で2か所を更新**: Out-of-Band swap で、操作した場所と右側の表示を同時に書き換えます\n- **訪問者ごとに分ける**: Cookie で訪問者ごとに別の状態を持ち、2つのタブで別人として試せます\n\n## 技術構成\n- Go（標準ライブラリ中心）・HTMX\n- Docker のイメージを GHCR に置き、自分の VPS で配信\n- GitHub Actions（テストとイメージの作成）\n\n## 記事\n- [Qiita: Go標準ライブラリだけでHTMXの部分更新サーバーを作ってDockerで動かす](https://qiita.com/qiitarium/items/7dc861d96e2430b3370a)",
+     "repoUrl": "https://github.com/torifo/http-anatomy-web",
+     "opusUrl": "https://http-anatomy.riumu.net",
+     "relatedSkill": [
+      {
+       "id": "tv2unq-lr6zv",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-24T03:12:46.817Z",
+       "publishedAt": "2025-07-30T16:23:27.184Z",
+       "revisedAt": "2026-02-24T03:12:46.817Z",
+       "name": "Go",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/60baec95b93a4193a0252cc47d47fc09/Go_(programming_language)-Logo.wine.png",
+        "height": 2000,
+        "width": 3000
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "t9mjxhe1bcw",
+       "createdAt": "2026-09-12T09:54:32.682Z",
+       "updatedAt": "2026-09-12T12:32:09.238Z",
+       "publishedAt": "2026-09-12T11:05:57.896Z",
+       "revisedAt": "2026-09-12T12:32:09.238Z",
+       "name": "HTMX",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/df75e0aa60ec413198b358584eba57ae/htmx.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 3
+      },
+      {
+       "id": "et9-qlb31c5y",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-02-24T03:10:06.193Z",
+       "publishedAt": "2025-07-30T17:06:13.764Z",
+       "revisedAt": "2026-02-24T03:10:06.193Z",
+       "name": "HTML",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4c11bbb2173b41c58e180e3dda8e2563/HTML5_logo_and_wordmark.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "マークアップ・スタイルシート"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "4s8q4ihb89je",
+       "createdAt": "2025-08-03T13:15:33.074Z",
+       "updatedAt": "2026-02-24T03:14:59.723Z",
+       "publishedAt": "2025-08-03T13:15:33.074Z",
+       "revisedAt": "2026-02-24T03:14:59.723Z",
+       "name": "docker",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/49b38c09def94fc18f2a833c167207c8/docker-logo-blue.png",
+        "height": 2213,
+        "width": 9726
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "f3vdu3_zpm",
+       "createdAt": "2026-09-12T10:04:36.147Z",
+       "updatedAt": "2026-09-12T12:32:09.242Z",
+       "publishedAt": "2026-09-12T11:04:11.357Z",
+       "revisedAt": "2026-09-12T12:32:09.242Z",
+       "name": "GHCR (GitHub Container Registry)",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/8270b48011a4422298c0a24c932322cd/ghcr.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "ytqozqze5s",
+       "createdAt": "2026-02-24T02:52:42.165Z",
+       "updatedAt": "2026-04-29T07:52:38.225Z",
+       "publishedAt": "2026-02-24T03:16:29.890Z",
+       "revisedAt": "2026-04-29T07:52:38.225Z",
+       "name": "GitHub Actions",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/67c57146366840c49f2aac19c918ffa0/github_action.png",
+        "height": 500,
+        "width": 500
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "6vj--4jdc0",
+       "createdAt": "2026-02-24T03:36:55.113Z",
+       "updatedAt": "2026-02-24T03:37:55.846Z",
+       "publishedAt": "2026-02-24T03:37:55.846Z",
+       "revisedAt": "2026-02-24T03:37:55.846Z",
+       "name": "VPS (Linux Administration)",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4aff379995ae48f683fde0d4599788e2/vps.png",
+        "height": 600,
+        "width": 600
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "部屋レイアウト - 2D 間取りシミュレーター",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/3022db13ac3e459b9a38f1ff5a08506d/room-design.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# 部屋レイアウト\n\n部屋の家具の配置を、ブラウザで実寸の比率のまま試せる 2D アプリです。サーバーなしで動き、配置はブラウザに保存します。\n\n## 主な機能\n- **実寸の床**: 縦横のサイズ（cm）を入れると、その比率で床を描きます\n- **家具の配置**: 本棚・机・テレビ台・クッションなどを追加し、ドラッグで移動、拡大縮小、回転できます\n- **自動保存**: 再読み込みしても配置が残ります\n\n## 技術構成\n- React 18・TypeScript・Konva / react-konva・Tailwind CSS・Vite\n- GitHub Actions・GitHub Pages\n\n## 記事\n- [Qiita: React + react-konvaで、ドラッグ移動・リサイズ・回転できる家具の配置図を作る](https://qiita.com/qiitarium/items/dc7f8bc62484db9a1d37)",
+     "repoUrl": "https://github.com/torifo/room-design",
+     "opusUrl": "https://torifo.github.io/room-design/",
+     "relatedSkill": [
+      {
+       "id": "qlvapr7v0wcf",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2025-07-31T07:03:37.054Z",
+       "publishedAt": "2025-07-30T16:23:27.205Z",
+       "revisedAt": "2025-07-31T07:03:37.054Z",
+       "name": "React",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/892d103c10ad41558e228f8c9c9f3616/React-icon.svg",
+        "height": 20,
+        "width": 23
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "xf5l7tf391c5",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2025-07-30T16:23:27.163Z",
+       "publishedAt": "2025-07-30T16:23:27.163Z",
+       "revisedAt": "2025-07-30T16:23:27.163Z",
+       "name": "TypeScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/d3096b17a29f4be5a34ccb7231943f70/Typescript_logo_2020.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "kd5dm5v84i_z",
+       "createdAt": "2026-09-12T09:44:11.346Z",
+       "updatedAt": "2026-09-12T12:32:09.282Z",
+       "publishedAt": "2026-09-12T11:05:57.925Z",
+       "revisedAt": "2026-09-12T12:32:09.282Z",
+       "name": "Tailwind CSS",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/1929fd2eda7d49aeb2517477fd2533a7/tailwind-css.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "vq7ix5f54h",
+       "createdAt": "2026-09-12T09:50:25.782Z",
+       "updatedAt": "2026-09-12T12:32:09.302Z",
+       "publishedAt": "2026-09-12T11:05:57.913Z",
+       "revisedAt": "2026-09-12T12:32:09.302Z",
+       "name": "Vite",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4e70b493828548c7b203029dbb4c933c/vite.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "ytqozqze5s",
+       "createdAt": "2026-02-24T02:52:42.165Z",
+       "updatedAt": "2026-04-29T07:52:38.225Z",
+       "publishedAt": "2026-02-24T03:16:29.890Z",
+       "revisedAt": "2026-04-29T07:52:38.225Z",
+       "name": "GitHub Actions",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/67c57146366840c49f2aac19c918ffa0/github_action.png",
+        "height": 500,
+        "width": 500
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
     }
    ]
   },
@@ -2276,9 +3199,9 @@
   {
    "id": "jqdqvj50rgg",
    "createdAt": "2026-02-20T10:05:58.278Z",
-   "updatedAt": "2026-02-24T04:12:58.008Z",
+   "updatedAt": "2026-12-21T14:28:42.162Z",
    "publishedAt": "2026-02-20T11:05:50.099Z",
-   "revisedAt": "2026-02-24T04:12:58.008Z",
+   "revisedAt": "2026-12-21T14:28:42.162Z",
    "title": "CLI",
    "galleryTypes": [
     {
@@ -2629,38 +3552,684 @@
        "level": 4
       }
      ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "vertcut - GPS トラック解析 CLI",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/128b88b9fed0438691d248b91f2f45be/vertcut.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# vertcut\n\n記録した GPS トラック（GPX）から、獲得標高・勾配・ラップ・標高の図（SVG）を取り出す CLI です。クラウドに上げず、手元とスクリプトで扱えます。\n\n## 主な機能\n- **オフライン**: 通信を一切しません\n- **スクリプトで使える**: JSON で全部の数値を出し、パイプや複数ファイルにも対応します\n- **そのまま貼れる図**: 外部に頼らない SVG を記事や README に埋め込めます\n- **ブラウザ版**: インストールなしで、GPX をドラッグするだけで試せます\n\n## 技術構成\n- Zig の単一バイナリ（依存ゼロ）\n- 同じコアを WebAssembly にしたブラウザ版を GitHub Pages で公開\n\n## 記事\n- [Zenn: 手元のGPXを数値とSVGにする道具がなかったから、Zigで解析CLIを作った](https://zenn.dev/torifo/articles/vertcut-gpx-zig-cli)\n- [Qiita: ZigのCLIコアをWASMビルドして、アップロード不要のブラウザデモをGitHub Pagesに置く手順](https://qiita.com/qiitarium/items/80d47b4af8f8fc3d2921)",
+     "repoUrl": "https://github.com/torifo/vertcut-cli",
+     "opusUrl": "https://torifo.github.io/vertcut-cli/",
+     "relatedSkill": [
+      {
+       "id": "tptbs0htal9c",
+       "createdAt": "2026-09-12T09:58:00.420Z",
+       "updatedAt": "2026-09-12T12:32:09.267Z",
+       "publishedAt": "2026-09-12T11:04:11.289Z",
+       "revisedAt": "2026-09-12T12:32:09.267Z",
+       "name": "Zig",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/c2b1b29a61ba4a13941561e211b738bb/zig.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 2
+      },
+      {
+       "id": "xzr6p9pcu9p",
+       "createdAt": "2026-09-12T10:01:41.879Z",
+       "updatedAt": "2026-09-12T12:32:09.289Z",
+       "publishedAt": "2026-09-12T11:04:11.297Z",
+       "revisedAt": "2026-09-12T12:32:09.289Z",
+       "name": "WebAssembly",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/9172915c597d4d1e8eccfb1f966c2729/webassembly.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "Web技術 / アーキテクチャ / ネットワーク"
+       ],
+       "usedIn": [],
+       "level": 3
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "io2a5r6s42",
+       "createdAt": "2026-02-24T03:35:21.803Z",
+       "updatedAt": "2026-02-24T03:35:21.803Z",
+       "publishedAt": "2026-02-24T03:35:21.803Z",
+       "revisedAt": "2026-02-24T03:35:21.803Z",
+       "name": "Markdown",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/b2d5ff299d954f6a95ef2a6d6fe154ad/markdown.svg",
+        "height": 128,
+        "width": 208
+       },
+       "category": [
+        "マークアップ・スタイルシート"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "cmdock - コマンド学習の CLI ゲーム",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/7fa8e1f1e719489286538ec9e3a24102/cmdock.png",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# cmdock\n\nLinux・macOS・Docker のコマンドを練習できる CLI ゲームです。本物の環境には触れず、仮想のファイルシステムと仮想の Docker の状態だけを動かします。\n\n## 主な機能\n- **2つのモード**: クイズとチャレンジ\n- **Tab 補完**: 難易度で候補の数が変わります\n- **言い換えも正解**: 同じ意味のコマンドも正解にします\n- **続きから**: セッションを保存して再開でき、成績も見られます\n\n## 技術構成\n- Rust（ratatui・crossterm）\n- Homebrew・uv・スクリプトで、clone せずに入れられます\n\n## 記事\n- [Qiita: Rustのratatuiとcrosstermで、コマンド学習のTUIゲームを最小構成で作る](https://qiita.com/qiitarium/items/b6cc387c9c088fd1e0fa)",
+     "repoUrl": "https://github.com/torifo/cmd-mock-cli",
+     "relatedSkill": [
+      {
+       "id": "n3l0ge7df2p",
+       "createdAt": "2026-02-24T02:25:50.444Z",
+       "updatedAt": "2026-09-12T11:56:11.225Z",
+       "publishedAt": "2026-02-24T02:25:50.444Z",
+       "revisedAt": "2026-09-12T11:56:11.225Z",
+       "name": "Rust",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/7e17b5ab0add4a249e3f41493c5a90e4/Rust.png",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 3
+      },
+      {
+       "id": "z26fah_4jt",
+       "createdAt": "2026-09-12T10:07:11.218Z",
+       "updatedAt": "2026-09-12T12:32:09.315Z",
+       "publishedAt": "2026-09-12T11:04:11.338Z",
+       "revisedAt": "2026-09-12T12:32:09.315Z",
+       "name": "Homebrew (tap配布)",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/88832dde53b048758fe2570de750b6d2/homebrew.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [],
+       "level": 3
+      },
+      {
+       "id": "t-gfn2py-n9x",
+       "createdAt": "2026-09-12T09:57:32.607Z",
+       "updatedAt": "2026-09-12T12:32:09.275Z",
+       "publishedAt": "2026-09-12T11:04:11.318Z",
+       "revisedAt": "2026-09-12T12:32:09.275Z",
+       "name": "Shell / Bash",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/788917690c4943d7b98ad6b22a408cb7/shell-bash.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
     }
    ]
   },
   {
    "id": "lddf9aasq1w",
    "createdAt": "2026-02-22T07:03:06.996Z",
-   "updatedAt": "2026-02-24T03:44:39.594Z",
+   "updatedAt": "2026-12-21T14:28:42.178Z",
    "publishedAt": "2026-02-24T03:44:39.594Z",
-   "revisedAt": "2026-02-24T03:44:39.594Z",
+   "revisedAt": "2026-12-21T14:28:42.178Z",
    "title": "Application",
-   "galleryTypes": [],
+   "galleryTypes": [
+    {
+     "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/12408e8530bf452fbba2bdc15c3783b4/application.svg",
+     "height": 800,
+     "width": 1400
+    }
+   ],
    "description": "<p>アプリ</p>",
    "category": [],
-   "relatedLinks": []
+   "relatedLinks": [
+    {
+     "fieldId": "relatedLinks",
+     "service": "plancel - 仮押さえ予約とキャンセル期限の台帳",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/df2ead9734cd423dbdf1dc59a13a6b03/plancel.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# plancel\n\n外食・宿・イベントを複数仮押さえして、直前に1つに決めるときの、キャンセル忘れと余計なキャンセル料を防ぐ台帳です。plan と cancel を合わせた名前です。\n\n## 主な機能\n- **1件決めたら残りは要キャンセルに**: 同じ計画の候補を1つ確定すると、残りが自動で「要キャンセル」になります\n- **料金が上がる前に知らせる**: キャンセル料が上がる24時間前に「今なら無料、明日から5,400円」のように金額つきで通知します\n- **規定がわからなくても登録できる**: あとから毎日のまとめで入力を促します\n- **Claude から操作**: MCP サーバーで、Claude から台帳を操作できます\n\n## 技術構成\n- TypeScript・Deno・Deno KV・Zod\n- Web・LINE・MCP の入口を、決定的にテストできるコアから分けた構成\n\n## 記事\n- [Zenn: 仮予約の候補を管理できるアプリがなかったから、確定したら残りが消える台帳を作った](https://zenn.dev/torifo/articles/plancel-tentative-reservation)\n- [Qiita: Deno + MCPサーバーをローカルに立てて、Claudeから予約管理台帳「plancel」を操作する](https://qiita.com/qiitarium/items/61a34fe28ee8c9e5bb7f)",
+     "repoUrl": "https://github.com/torifo/plancel-app",
+     "opusUrl": "https://plancel-app.torifo.deno.net/",
+     "relatedSkill": [
+      {
+       "id": "xf5l7tf391c5",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2025-07-30T16:23:27.163Z",
+       "publishedAt": "2025-07-30T16:23:27.163Z",
+       "revisedAt": "2025-07-30T16:23:27.163Z",
+       "name": "TypeScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/d3096b17a29f4be5a34ccb7231943f70/Typescript_logo_2020.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "pp7qkw2a4xb7",
+       "createdAt": "2026-09-12T10:06:02.327Z",
+       "updatedAt": "2026-09-12T12:32:09.286Z",
+       "publishedAt": "2026-09-12T11:04:11.326Z",
+       "revisedAt": "2026-09-12T12:32:09.286Z",
+       "name": "Deno Deploy",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/7f9a319966d746d18aef584098a1a3de/deno-deploy.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "80lux4iozarm",
+       "createdAt": "2026-09-12T09:54:01.391Z",
+       "updatedAt": "2026-09-12T11:58:36.566Z",
+       "publishedAt": "2026-09-12T11:05:57.907Z",
+       "revisedAt": "2026-09-12T11:58:36.566Z",
+       "name": "Zod",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/fe29dc33afe241c9bd0c85db4c3fd161/zod.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 2
+      },
+      {
+       "id": "vo2d89r0zc",
+       "createdAt": "2026-09-12T10:02:38.987Z",
+       "updatedAt": "2026-09-12T12:32:09.318Z",
+       "publishedAt": "2026-09-12T11:04:11.342Z",
+       "revisedAt": "2026-09-12T12:32:09.318Z",
+       "name": "MCP (Model Context Protocol)",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/2924024a901445c1bb24b1c9f54c2639/mcp.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "Web技術 / アーキテクチャ / ネットワーク"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    },
+    {
+     "fieldId": "relatedLinks",
+     "service": "N0vaMux Deck - マルチモニタのライブ壁紙アプリ",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/d9f47290a3834bda8b6b3defb1691402/n0vamux-deck.png",
+       "height": 559,
+       "width": 1024
+      }
+     ],
+     "context": "# N0vaMux Deck\n\n原神など HoYoverse 作品のライブ壁紙を、複数のモニタで動かす macOS アプリです。縦置き・ウルトラワイド・解像度の違うモニタが混ざっていても、画面ごとに正しく表示します。\n\n## 主な機能\n- **画面ごとの壁紙**: 全画面共通の壁紙と、モニタごとの壁紙を選べます\n- **シャッフルとお気に入り**: 公式の壁紙と手元の動画をまとめて扱えます\n- **画面の変化に追従**: モニタの抜き差しや配置の変更に合わせて表示し直します\n- **メニューバーで操作**: 拡大の仕方、ログイン時の起動、電源接続中のスリープ防止など\n\n## 技術構成\n- Swift・AppKit（画面ごとに枠なしのウィンドウを作り、動画を再生）\n\n## 記事\n- [Qiita: AppKitでNSScreenごとに壁紙ウィンドウを作り、動画を壁紙にするSwiftの最小見本](https://qiita.com/qiitarium/items/429659e42caa963155cf)",
+     "repoUrl": "https://github.com/torifo/n0vamux-deck",
+     "relatedSkill": [
+      {
+       "id": "pmyddvyvo",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-09-12T11:53:39.269Z",
+       "publishedAt": "2025-07-30T16:23:27.198Z",
+       "revisedAt": "2026-09-12T11:53:39.269Z",
+       "name": "Swift",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/126166dfc1f64090940429b0dae7c39f/Swift_logo.svg",
+        "height": 59,
+        "width": 191
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "rambqpoxh3b",
    "createdAt": "2026-04-29T07:49:12.453Z",
-   "updatedAt": "2026-04-29T07:49:42.023Z",
+   "updatedAt": "2026-12-21T14:28:42.147Z",
    "publishedAt": "2026-04-29T07:49:12.453Z",
-   "revisedAt": "2026-04-29T07:49:12.453Z",
+   "revisedAt": "2026-12-21T14:28:42.147Z",
    "title": "PWA",
    "galleryTypes": [
     {
-     "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/2de2f4d149064fceabc45a6fedae2c08/pwa.svg",
-     "height": 735,
-     "width": 1952
+     "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/eee1e21e96b44221bf1ffa0a18f7fbd6/pwa-white.svg",
+     "height": 1035,
+     "width": 2252
     }
    ],
    "description": "<p>PWA</p>",
    "category": [],
-   "relatedLinks": []
+   "relatedLinks": [
+    {
+     "fieldId": "relatedLinks",
+     "service": "noveditor - 小説・ラノベ執筆エディタ",
+     "thumbnail": [
+      {
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/b4b98e83162540a689a8bcbaedc39883/noveditor.jpg",
+       "height": 900,
+       "width": 1600
+      }
+     ],
+     "context": "# noveditor\n\n小説・ライトノベル・エッセイを書くことに絞った執筆エディタです。ブラウザだけで動き、オフラインでも書けます。\n\n## 主な機能\n- **長編向けの構造**: 小説と話の2段で管理し、思いついた順に書き進められます\n- **消えない保存**: 端末の中に保存し、本文をサーバーに送りません\n- **書くことに集中**: 文字数と行数、集中モード、コマンドパレットと全文検索\n- **投稿サイト向けの書き出し**: 小説家になろう・カクヨム・アルファポリスの記法に変換します\n\n## 技術構成\n- Kotlin Multiplatform の共有コア（保存・文字数・検索）\n- Svelte 5・Vite・TypeScript・vite-plugin-pwa\n- Android 版（Jetpack Compose）も実装済み",
+     "repoUrl": "https://github.com/torifo/noveditor",
+     "opusUrl": "https://torifo.github.io/noveditor/",
+     "relatedSkill": [
+      {
+       "id": "1ia645uqrng",
+       "createdAt": "2026-09-12T09:57:01.374Z",
+       "updatedAt": "2026-09-12T12:32:09.251Z",
+       "publishedAt": "2026-09-12T11:04:11.348Z",
+       "revisedAt": "2026-09-12T12:32:09.251Z",
+       "name": "Kotlin Multiplatform",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/f95707cfba0149878ed82e955bbbed29/kotlin-multiplatform.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 3
+      },
+      {
+       "id": "ndm2ijqw5t4",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2026-09-12T11:53:32.790Z",
+       "publishedAt": "2025-07-30T16:23:27.178Z",
+       "revisedAt": "2026-09-12T11:53:32.790Z",
+       "name": "Kotlin",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/25e7f6760c5a45d39207bcf696b10ac8/Kotlin_Icon.png",
+        "height": 2000,
+        "width": 2000
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "vlnz15-2mma",
+       "createdAt": "2026-04-29T07:51:28.249Z",
+       "updatedAt": "2026-09-12T07:33:54.475Z",
+       "publishedAt": "2026-04-29T07:51:28.249Z",
+       "revisedAt": "2026-09-12T07:33:54.475Z",
+       "name": "Svelte",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/96621a10fe994467a30767863ab245ca/svelte-logo.svg",
+        "height": 128,
+        "width": 107
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "rambqpoxh3b"
+        }
+       ],
+       "level": 4
+      },
+      {
+       "id": "xf5l7tf391c5",
+       "createdAt": "2025-07-30T15:54:13.145Z",
+       "updatedAt": "2025-07-30T16:23:27.163Z",
+       "publishedAt": "2025-07-30T16:23:27.163Z",
+       "revisedAt": "2025-07-30T16:23:27.163Z",
+       "name": "TypeScript",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/d3096b17a29f4be5a34ccb7231943f70/Typescript_logo_2020.svg",
+        "height": 512,
+        "width": 512
+       },
+       "category": [
+        "プログラミング言語"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "vq7ix5f54h",
+       "createdAt": "2026-09-12T09:50:25.782Z",
+       "updatedAt": "2026-09-12T12:32:09.302Z",
+       "publishedAt": "2026-09-12T11:05:57.913Z",
+       "revisedAt": "2026-09-12T12:32:09.302Z",
+       "name": "Vite",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4e70b493828548c7b203029dbb4c933c/vite.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "ynnurir19",
+       "createdAt": "2026-02-24T03:46:21.445Z",
+       "updatedAt": "2026-09-12T07:34:39.511Z",
+       "publishedAt": "2026-02-24T03:46:21.445Z",
+       "revisedAt": "2026-09-12T07:34:39.511Z",
+       "name": "PWA",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/2de2f4d149064fceabc45a6fedae2c08/pwa.svg",
+        "height": 735,
+        "width": 1952
+       },
+       "category": [
+        "Web技術 / アーキテクチャ / ネットワーク"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "o1pwj2hlqja",
+       "createdAt": "2026-09-12T09:51:18.634Z",
+       "updatedAt": "2026-09-12T12:32:09.222Z",
+       "publishedAt": "2026-09-12T11:05:57.928Z",
+       "revisedAt": "2026-09-12T12:32:09.222Z",
+       "name": "Vitest",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/148108f7640a4475a923b3587fd67ee6/vitest.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "フレームワーク・ライブラリ"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "q35agxq6uch",
+       "createdAt": "2026-09-12T10:05:04.327Z",
+       "updatedAt": "2026-09-12T11:04:11.36Z",
+       "publishedAt": "2026-09-12T11:04:11.36Z",
+       "revisedAt": "2026-09-12T11:04:11.36Z",
+       "name": "GitHub Pages",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/e7f70b467bbd44a29e4cfccf1ea7940d/github-pages.png",
+        "height": 256,
+        "width": 256
+       },
+       "category": [
+        "デプロイ・インフラ・OS"
+       ],
+       "usedIn": [],
+       "level": 4
+      },
+      {
+       "id": "gvwepurfz",
+       "createdAt": "2026-02-24T02:52:53.367Z",
+       "updatedAt": "2026-02-24T03:16:59.655Z",
+       "publishedAt": "2026-02-24T03:16:59.655Z",
+       "revisedAt": "2026-02-24T03:16:59.655Z",
+       "name": "Git",
+       "icon": {
+        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/03f2de981a674813909a7e64dd3053d2/git.png",
+        "height": 380,
+        "width": 910
+       },
+       "category": [
+        "開発ツール・CI/CD"
+       ],
+       "usedIn": [
+        {
+         "id": "mocnp48jpl81"
+        },
+        {
+         "id": "nr5ld4kp3rqt"
+        },
+        {
+         "id": "ca9bwrj88j28"
+        },
+        {
+         "id": "jqdqvj50rgg"
+        },
+        {
+         "id": "lddf9aasq1w"
+        }
+       ],
+       "level": 4
+      }
+     ]
+    }
+   ]
   }
  ],
  "totalCount": 6,
