@@ -86,9 +86,9 @@
   {
    "id": "hurugtdpxug",
    "createdAt": "2025-08-03T06:49:19.564Z",
-   "updatedAt": "2025-08-14T16:09:45.370Z",
+   "updatedAt": "2026-12-21T14:58:41.849Z",
    "publishedAt": "2025-08-03T06:51:33.876Z",
-   "revisedAt": "2025-08-14T16:09:45.370Z",
+   "revisedAt": "2026-12-21T14:58:41.849Z",
    "title": "原神",
    "gameIcon": [
     {
@@ -122,10 +122,10 @@
      "sns": [
       "Twitter"
      ],
-     "link": "https://x.com/kuroba_Genshin?t=SO9ZHwpapdQxRnPRMrPJDw&s=09",
+     "link": "https://x.com/kuroba_Genshin",
      "icon": [
       {
-       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/6a72787d6ea24a399fb1782b2b41f961/twitter.png",
+       "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/a069abb219e24b4a842f6e1da1af0346/x.svg",
        "height": 512,
        "width": 512
       }
@@ -136,7 +136,7 @@
      "sns": [
       "TikTok"
      ],
-     "link": "https://www.tiktok.com/@a_b.clover?_t=ZS-8yZSGrlhCC2&_r=1",
+     "link": "https://www.tiktok.com/@a_b.clover",
      "icon": [
       {
        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/ddad7ac74ebd47ff914e3b87acf76f42/tiktok-seeklogo.png",
@@ -150,7 +150,7 @@
      "sns": [
       "Youtube"
      ],
-     "link": "https://youtube.com/@kuroba_channel?si=pkc67iHXK3vPPba-",
+     "link": "https://youtube.com/@kuroba_channel",
      "icon": [
       {
        "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/4b1b5d6926544a76b7899fef0a410694/yt_logo_rgb_light.png",
