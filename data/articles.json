@@ -1,6 +1,11 @@
 {
  "zenn": [
   {
+   "title": "8年分の地図から、市町村合併で境目が消えていく100年を月ごとに再現した",
+   "url": "https://zenn.dev/torifo/articles/shikuty-merger-timeline",
+   "date": "2026-12-22"
+  },
+  {
    "title": "クラウドに送れない書類のOCRをローカルLLMに任せたら、モデルより前処理が足を引っ張っていた",
    "url": "https://zenn.dev/torifo/articles/ollama-ocr-local-vlm",
    "date": "2026-12-15"
@@ -43,8 +48,18 @@
  ],
  "qiita": [
   {
+   "title": "mapshaperとtopojson-clientで、2つの年の地図から「合併で消えた境目」だけを取り出す",
+   "url": "https://qiita.com/qiitarium/items/9aca905ba4f17507f0b7",
+   "date": "2026-12-22"
+  },
+  {
    "title": "Rustのratatuiとcrosstermで、コマンド学習のTUIゲームを最小構成で作る",
    "url": "https://qiita.com/qiitarium/items/b6cc387c9c088fd1e0fa",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "自作macOSアプリをHomebrew tapで配る手順（Cask作成からzap・livecheck・styleまで）",
+   "url": "https://qiita.com/qiitarium/items/074db5afded156d77057",
    "date": "2026-12-15"
   },
   {
