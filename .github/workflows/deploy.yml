@@ -84,3 +84,22 @@ jobs:
         echo "- image: \`$IMAGE:${{ steps.meta.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"
         echo "- url: https://portorifo.riumu.net" >> "$GITHUB_STEP_SUMMARY"
         echo "- rollback: \`./deploy.sh <前のタグ>\` on VPS" >> "$GITHUB_STEP_SUMMARY"
+
+    # 公開のたびに日付タグが VPS に溜まり、ディスクが埋まるので消す。
+    # 残すのは稼働中の 1 つと、巻き戻し用にそれ以外で新しい 2 つ。消すのはこのイメージの日付タグだけ。
+    # -f を付けないので、コンテナが使っているイメージは消えずに残る。
+    - name: Remove old images on VPS
+      run: |
+        ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes \
+          "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
+          bash -s -- "$IMAGE" <<'EOF'
+        set -eu
+        image="$1"
+        in_use="$(docker inspect --format '{{.Config.Image}}' portfolio-frontend)"
+        docker images "$image" --format '{{.Tag}}' \
+          | grep -E '^[0-9]{8}-[0-9]{4}$' | sort -r \
+          | grep -vxF "${in_use#"$image":}" \
+          | tail -n +3 \
+          | while read -r tag; do docker image rm "$image:$tag" || true; done
+        df -h /
+        EOF

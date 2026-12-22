@@ -20,8 +20,10 @@ main に push（または Actions から workflow_dispatch）
        ├─ docker push        両方のタグを GHCR へ
        ├─ VPS へ SSH         cd /home/ubuntu/Web/portfolio-astro && ./deploy.sh タグ
        │                       └─ docker compose pull → down → up -d → 起動確認
-       └─ キャッシュを commit 取得した data/microcms/*.json を main に戻す
-                             （data/microcms/** は paths-ignore なので再発火しない）
+       ├─ キャッシュを commit 取得した data/microcms/*.json を main に戻す
+       │                     （data/microcms/** は paths-ignore なので再発火しない）
+       └─ 古いイメージを消す VPS で稼働中の 1 つと、それ以外で新しい 2 つを残し、
+                             このイメージのほかの日付タグを docker image rm（-f なし）
 ```
 
 配信は nginx（`nginx.conf`）。**存在しない URL には 404 を返し、`404.astro` を表示します。**
@@ -132,7 +134,11 @@ cd /home/ubuntu/Web/portfolio-astro
 
 ## イメージ容量に注意
 
-デプロイのたびに日付タグが増えます。VPS のストレージは有限なので、古いタグはときどき整理してください（稼働中のイメージは消さないこと）。
+デプロイのたびに日付タグが増えるので、`deploy.yml` の最後の段（Remove old images on VPS）が、
+VPS で稼働中の 1 つと、それ以外で新しい 2 つを残して古い日付タグを消します。
+`latest` や日付の形でないタグ、ほかのイメージには触れません。
+消すのはデプロイが最後まで通ったときだけです。途中で止まった回の分は、次のデプロイで消えます。
+それより前のタグに戻すときは、`./deploy.sh <タグ>` が GHCR から取り直します。
 
 ```bash
 docker images ghcr.io/torifo/portfolio-astro --format '{{.Tag}}\t{{.Size}}\t{{.CreatedSince}}'
