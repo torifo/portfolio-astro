@@ -2,6 +2,13 @@
 // OpusSection.astro - 開発実績セクション（microCMS連携）
 import { cmsImage, fetchAllOpus, generateSlug, getCategoryColor, SKILL_CATEGORY_SLUG } from '../../lib/microcms';
 import type { Opus, RelatedSkill } from '../../lib/microcms';
+import GameSNS from '../GameSNS.astro';
+
+// 開発用のアカウント（ゲーム用は microCMS にあり、Games に出す）
+const devSNS = [
+  { fieldId: 'devSNS', sns: ['Twitter'], link: 'https://x.com/140rium' },
+  { fieldId: 'devSNS', sns: ['Youtube'], link: 'https://www.youtube.com/@short_rium' },
+];
 
 let opus: Opus[] = [];
 let allCategories: string[] = [];
@@ -417,6 +424,8 @@ const getGridColumns = (itemCount: number) => {
         <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">関連<wbr />サービス</p>
       </div>
     </div>
+
+    <GameSNS snsItems={devSNS} title="関連SNS" description="作品のお知らせと紹介動画" />
   </div>
 
   <!-- セクション区切り線 -->

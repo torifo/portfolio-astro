@@ -1,5 +1,5 @@
 ---
-// GameSNS.astro - ゲーム関連SNSセクション専用コンポーネント
+// GameSNS.astro - 関連SNSのカード（Games と Opus で共用）
 import { cmsImage } from '../lib/microcms';
 
 interface SNSItem {
@@ -109,7 +109,7 @@ const getSNSConfig = (snsType: string) => {
       <p class="text-gray-400 text-lg">{description}</p>
     </div>
     
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+    <div class={`grid grid-cols-1 gap-6 max-w-4xl mx-auto ${snsItems.length < 4 ? 'sm:grid-cols-[repeat(auto-fit,12.5rem)] justify-center' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
       {snsItems.map((sns) => {
         const snsType = sns.sns[0];
         const config = getSNSConfig(snsType);
@@ -137,7 +137,7 @@ const getSNSConfig = (snsType: string) => {
                     />
                   </div>
                 ) : (
-                  <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-8 h-8" fill="#fff" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={config.fallbackIcon}></path>
                   </svg>
                 )}
