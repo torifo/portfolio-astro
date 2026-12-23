@@ -1,11 +1,11 @@
 {
  "createdAt": "2025-07-20T10:03:22.575Z",
- "updatedAt": "2026-09-12T07:35:13.208Z",
+ "updatedAt": "2026-12-23T04:28:49.934Z",
  "publishedAt": "2025-07-20T13:03:46.255Z",
- "revisedAt": "2026-09-12T07:35:13.208Z",
+ "revisedAt": "2026-12-23T04:28:49.934Z",
  "name": "とりふぉりうむ",
  "title": "developer / JAPAN AI",
- "introduction": "26卒のエンジニアです。開発部(techub-organization)を設立し、様々なチーム開発を行っています。また、個人開発としてもtorifoリポジトリに多種多様のサービスを公開しています。",
+ "introduction": "26卒のエンジニアです。開発部（techub-organization）を設立し、さまざまなチーム開発を行っています。個人開発では、GitHub の torifo にいろいろな作品を公開し、つくった理由や手順を Zenn と Qiita に書いています。",
  "avatar": {
   "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/cea48065414342b6a032435ed277ec11/toriforium.png",
   "height": 1100,
@@ -16,7 +16,7 @@
  "history": [
   {
    "fieldId": "history",
-   "date": "2019/4",
+   "date": "2019/04",
    "event": "工学院大学附属高等学校(サイエンスコース) 入学",
    "tag": [
     "Academic"
@@ -24,7 +24,7 @@
   },
   {
    "fieldId": "history",
-   "date": "2021/8",
+   "date": "2021/08",
    "event": "実用数学技能検定 準1級 合格",
    "tag": [
     "Academic",
@@ -42,7 +42,7 @@
   },
   {
    "fieldId": "history",
-   "date": "2022/3",
+   "date": "2022/03",
    "event": "工学院大学附属高等学校 卒業 ＋ ITパスポート 取得",
    "tag": [
     "Academic"
@@ -50,7 +50,7 @@
   },
   {
    "fieldId": "history",
-   "date": "2022/4",
+   "date": "2022/04",
    "event": "東京都立大学 システムデザイン学部 情報科学科 入学",
    "tag": [
     "Academic"
@@ -152,7 +152,7 @@
   },
   {
    "fieldId": "history",
-   "date": "2026/3",
+   "date": "2026/03",
    "event": "東京都立大学 システムデザイン学部 情報科学科 卒業",
    "tag": [
     "Academic"
