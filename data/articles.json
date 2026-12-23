@@ -1,6 +1,16 @@
 {
  "zenn": [
   {
+   "title": "いいねも人数も出さずに、誰かがいると分かる花火のキャンバスを作った",
+   "url": "https://zenn.dev/torifo/articles/hanabi-canvas-presence",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "正面は♠、鏡の中では♥になる立体を、ブラウザで作れるようにした",
+   "url": "https://zenn.dev/torifo/articles/ambiguous-3d-studio",
+   "date": "2026-12-23"
+  },
+  {
    "title": "8年分の地図から、市町村合併で境目が消えていく100年を月ごとに再現した",
    "url": "https://zenn.dev/torifo/articles/shikuty-merger-timeline",
    "date": "2026-12-22"
@@ -48,6 +58,11 @@
  ],
  "qiita": [
   {
+   "title": "Node.jsとmanifold-3dで、正面が星・横がハートの立体を作ってSTLに書き出す",
+   "url": "https://qiita.com/qiitarium/items/6c30f2ff522aef28b0ed",
+   "date": "2026-12-23"
+  },
+  {
    "title": "mapshaperとtopojson-clientで、2つの年の地図から「合併で消えた境目」だけを取り出す",
    "url": "https://qiita.com/qiitarium/items/9aca905ba4f17507f0b7",
    "date": "2026-12-22"
@@ -55,6 +70,11 @@
   {
    "title": "Rustのratatuiとcrosstermで、コマンド学習のTUIゲームを最小構成で作る",
    "url": "https://qiita.com/qiitarium/items/b6cc387c9c088fd1e0fa",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Go + Wails v3でmacOSメニューバー常駐アプリを作り、universalバイナリにする最小手順",
+   "url": "https://qiita.com/qiitarium/items/1d9b76819e85daf7d656",
    "date": "2026-12-15"
   },
   {
