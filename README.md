@@ -374,3 +374,15 @@ locally and committed.
 - **Skills** (`/skills`): Tech skills, categories, levels, icons, linked works (`usedIn`)
 - **Games** (`/games`): Game info, related SNS, tags
 - The API is called only by `scripts/ingest/fetch_microcms.mjs` before the build, which reads the saved `data/microcms/*.json` — API keys are never exposed to browsers
+
+## ライセンス / License
+
+© 2025–2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
+
+作品の画像など、他の人の素材の権利は、それぞれの権利者にあります。
+
+No part of this project may be used, modified, or redistributed without permission.
+
+Third-party materials such as artwork images belong to their respective owners.
