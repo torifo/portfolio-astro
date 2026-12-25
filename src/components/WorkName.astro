@@ -7,8 +7,11 @@ const [title, note] = name.split(' - ', 2);
 const splitWords = (text: string) => {
   const words: string[] = [];
   let open = ''; // 空白のあとの「～」のような記号は、次の語に付ける
+  // 漢字の続きは切れ目の判定を誤りやすい（N体重力 → N・体重・力）ので、つなげたままにする
+  const joins = (segment: string) => /[\p{Script=Han}A-Za-z0-9]$/u.test(words[words.length - 1]) && /^\p{Script=Han}/u.test(segment);
   for (const { segment, isWordLike } of new Intl.Segmenter('ja', { granularity: 'word' }).segment(text)) {
-    if (isWordLike || words.length === 0) {
+    if (words.length > 0 && !open && joins(segment)) words[words.length - 1] += segment;
+    else if (isWordLike || words.length === 0) {
       words.push(open + segment);
       open = '';
     } else if (open || (segment.trim() && /\s$/.test(words[words.length - 1]))) open += segment;

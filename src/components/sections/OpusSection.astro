@@ -3,6 +3,7 @@
 import { cmsImage, fetchAllOpus, generateSlug, getCategoryColor } from '../../lib/microcms';
 import type { Opus } from '../../lib/microcms';
 import Fold from '../Fold.astro';
+import FoldPanel from '../FoldPanel.astro';
 import GameSNS from '../GameSNS.astro';
 import WorkLinks from '../WorkLinks.astro';
 import WorkName from '../WorkName.astro';
@@ -95,7 +96,7 @@ const getGridColumns = (itemCount: number) => {
     )}
 
     <!-- プロジェクトグリッド -->
-    <div class={`opus-grid grid ${getGridColumns(visibleOpus.length)} gap-4 md:gap-6`}>
+    <div class={`opus-grid grid grid-flow-dense ${getGridColumns(visibleOpus.length)} gap-4 md:gap-6`}>
       {visibleOpus.map((project) => {
         const look = lookOf(project.title);
         const works = project.relatedLinks.map((link, i) => ({
@@ -115,6 +116,7 @@ const getGridColumns = (itemCount: number) => {
         const rest = others.slice(shown);
 
         return (
+          <>
           <div class="glass tinted rounded-2xl p-4 flex flex-col opus-project-card" data-categories={project.category.join(',')} style={`--ac: ${look.ac}`}>
             <div class="flex items-center gap-3 mb-3">
               <span class="tinted-icon">
@@ -147,16 +149,20 @@ const getGridColumns = (itemCount: number) => {
 
             {rest.length > 0 && (
               <div class="mt-3">
-                <Fold count={rest.length} unit="件" images={rest.filter((w) => w.image).map((w) => cmsImage(w.image!, { w: 96, h: 96 }))}>
-                  <ul class="grid gap-1 pt-2">
-                    {rest.map((work, i) => (
-                      <li class="work-row fold-item" style={`--i: ${i}`}><WorkRow work={work} /></li>
-                    ))}
-                  </ul>
-                </Fold>
+                <Fold panel={`fold-${project.id}`} count={rest.length} unit="件" images={rest.filter((w) => w.image).map((w) => cmsImage(w.image!, { w: 96, h: 96 }))} />
               </div>
             )}
           </div>
+          {rest.length > 0 && (
+            <FoldPanel id={`fold-${project.id}`} title={project.title} summary={`ほか${rest.length}件`} ac={look.ac} data-categories={project.category.join(',')}>
+              <ul class="grid gap-1 md:gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+                {rest.map((work, i) => (
+                  <li class="work-row fold-item" style={`--i: ${i}`}><WorkRow work={work} /></li>
+                ))}
+              </ul>
+            </FoldPanel>
+          )}
+          </>
         );
       })}
     </div>
@@ -245,7 +251,7 @@ const getGridColumns = (itemCount: number) => {
   // カテゴリーフィルター機能
   document.addEventListener('DOMContentLoaded', function() {
     const filterButtons = document.querySelectorAll('.category-filter-btn');
-    const projectCards = document.querySelectorAll('.opus-project-card');
+    const projectCards = document.querySelectorAll('.opus-grid > [data-categories]');
 
     filterButtons.forEach(function(btn) {
       btn.addEventListener('click', function() {
@@ -282,9 +288,6 @@ const getGridColumns = (itemCount: number) => {
 </script>
 
 <style>
-  /* 1つ開いたとき、同じ段のほかのカードを引き伸ばさない */
-  .opus-grid:has(.fold[open]) { align-items: start; }
-
   /* 大きく見せる作品。正方形に近い絵は、余った所を同じ絵のぼかしで埋める */
   .work-lead {
     background: rgb(var(--ac) / 0.16);
