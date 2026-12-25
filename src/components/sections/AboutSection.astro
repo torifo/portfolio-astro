@@ -10,6 +10,13 @@ const mails: { label: string; value: string }[] = [
   { label: '開発・技術', value: profile?.develop_mail ?? '' },
 ].filter((mail) => mail.value !== '');
 
+// 経歴の文に [名前](https://…) と書くと、名前がリンクになる（microCMS の「出来事」にそのまま書く）
+const splitLinks = (text: string): { text: string; href?: string }[] =>
+  text.split(/(\[[^\]]+\]\(https:\/\/[^)\s]+\))/).map((part) => {
+    const m = part.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
+    return m ? { text: m[1], href: m[2] } : { text: part };
+  });
+
 const getTagBorderColor = (tags: string[]) => {
   const first = tags[0];
   const map: Record<string, string> = {
@@ -218,7 +225,9 @@ const getTagBadgeColor = (tag: string) => {
                   ))}
                 </div>
               </div>
-              <p class="text-gray-300 text-sm leading-relaxed">{item.event}</p>
+              <p class="text-gray-300 text-sm leading-relaxed">{splitLinks(item.event).map((part) => part.href
+                ? <a href={part.href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-cyan-400 transition-colors">{part.text}</a>
+                : part.text)}</p>
             </div>
           ))}
         </div>
