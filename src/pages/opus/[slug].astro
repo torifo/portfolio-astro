@@ -207,9 +207,9 @@ const canEmbed = !!link.opusUrl && !NO_EMBED_HOSTS.includes(new URL(link.opusUrl
   </main>
 </Layout>
 
-<script is:inline>
-  // iframeローディング処理
-  document.addEventListener('DOMContentLoaded', function () {
+<script is:inline data-astro-rerun>
+  // 枠の中が先に読み終わると合図を聞きのがすので、DOMContentLoaded を待たずに見張る
+  (function () {
     const iframe = document.getElementById('opus-iframe');
     const loader = document.getElementById('iframe-loader');
     if (!iframe || !loader) return;
@@ -225,5 +225,5 @@ const canEmbed = !!link.opusUrl && !NO_EMBED_HOSTS.includes(new URL(link.opusUrl
           '<div class="text-center px-4"><p class="text-gray-300 text-sm mb-2">埋め込みがブロックされている場合があります</p><p class="text-gray-500 text-xs">上の「新しいタブで開く」から直接アクセスしてください</p></div>';
       }
     }, 15000);
-  });
+  })();
 </script>
