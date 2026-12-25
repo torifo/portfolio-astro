@@ -1,8 +1,8 @@
 {
  "createdAt": "2025-07-20T10:03:22.575Z",
- "updatedAt": "2026-12-25T06:58:21.623Z",
+ "updatedAt": "2026-12-25T13:14:55.057Z",
  "publishedAt": "2025-07-20T13:03:46.255Z",
- "revisedAt": "2026-12-25T06:58:21.623Z",
+ "revisedAt": "2026-12-25T13:14:55.057Z",
  "name": "とりふぉりうむ",
  "title": "developer / JAPAN AI",
  "introduction": "普段はデベロッパー、会社ではソリューションエンジニアリングの仕事をしています。開発部（techub-organization）を設立し、さまざまなチーム開発を行っています。個人開発では、GitHub の torifo にいろいろな作品を公開し、つくった理由や手順を Zenn と Qiita に書いています。",
@@ -379,5 +379,6 @@
     "Community"
    ]
   }
- ]
+ ],
+ "department": "FDE"
 }
