@@ -26,6 +26,8 @@ export interface HistoryEntry {
 export interface Profile {
   name: string;
   title: string;
+  /** いまの部署。冒頭でだけ肩書きの後ろに付ける（変わるので microCMS の「部署」で書き替える） */
+  department?: string;
   introduction: string;
   avatar: {
     url: string;

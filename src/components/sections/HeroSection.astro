@@ -32,7 +32,7 @@ const profile = await fetchProfile();
           <span class="text-white">ポートフォリオ</span>
         </h1>
         <div class="text-base md:text-lg text-gray-400 font-light mt-2">
-          {profile?.title ?? 'デベロッパー'}
+          {[profile?.title ?? 'デベロッパー', profile?.department].filter(Boolean).join(' ')}
         </div>
       </div>
 
