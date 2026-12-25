@@ -1,11 +1,11 @@
 {
  "createdAt": "2025-07-20T10:03:22.575Z",
- "updatedAt": "2026-12-23T04:28:49.934Z",
+ "updatedAt": "2026-12-25T06:58:21.623Z",
  "publishedAt": "2025-07-20T13:03:46.255Z",
- "revisedAt": "2026-12-23T04:28:49.934Z",
+ "revisedAt": "2026-12-25T06:58:21.623Z",
  "name": "とりふぉりうむ",
  "title": "developer / JAPAN AI",
- "introduction": "26卒のエンジニアです。開発部（techub-organization）を設立し、さまざまなチーム開発を行っています。個人開発では、GitHub の torifo にいろいろな作品を公開し、つくった理由や手順を Zenn と Qiita に書いています。",
+ "introduction": "普段はデベロッパー、会社ではソリューションエンジニアリングの仕事をしています。開発部（techub-organization）を設立し、さまざまなチーム開発を行っています。個人開発では、GitHub の torifo にいろいろな作品を公開し、つくった理由や手順を Zenn と Qiita に書いています。",
  "avatar": {
   "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/cea48065414342b6a032435ed277ec11/toriforium.png",
   "height": 1100,
@@ -229,6 +229,154 @@
    "event": "Gitコマンドをかるた形式で学習できる静的なサイトをGithub Pagesにて開発＆公開(fudagit)",
    "tag": [
     "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2025/07",
+   "event": "旅の記録を地図に重ねて残す Web アプリを開発＆公開(旅の軌跡)",
+   "tag": [
+    "Opus",
+    "Technology"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2025/07",
+   "event": "Claude の使用量を集計し、上限が近づくと知らせる Discord Bot を開発",
+   "tag": [
+    "Opus",
+    "Technology"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2025/08",
+   "event": "Astro と microCMS でこのポートフォリオサイトを開発＆公開",
+   "tag": [
+    "Opus",
+    "Technology"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2025/08",
+   "event": "レシートの画像を AI が読み取って家計に登録する Discord Bot を開発(yarikuri)",
+   "tag": [
+    "Opus",
+    "Technology"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/02",
+   "event": "都道府県を街角の景色から当てる JGeo と、日本地図ジグソーパズルのシクティを開発＆公開",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/02",
+   "event": "原神風のレトロシューティングゲームを Java で開発＆公開",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/02",
+   "event": "CLI ツールを 2 本公開：ストレージ分析の astral-drive、ニュースをまとめて読む echo-news",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/04",
+   "event": "コマンドの感覚を体で覚える CLI ゲームを開発＆公開(cmdock)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/05",
+   "event": "ブラウザで部屋の家具の配置を試せる 2D 間取りシミュレーターを開発＆公開",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/06",
+   "event": "Web の裏側を手で触って学べる教材を開発＆公開(HTMX解剖室)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/06",
+   "event": "縦書きの Markdown エディタを開発し、Web・CLI・VS Code 拡張を OSS として公開(TATEmd)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/06",
+   "event": "WebGPU の作品を 2 本公開：名所の上空を滑空する aloft、重力で星を動かす starforge",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/06",
+   "event": "小説・ラノベのための執筆エディタを開発＆公開(noveditor)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/06",
+   "event": "GPS の記録から標高や勾配を出す CLI を Zig で開発＆公開(vertcut)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/07",
+   "event": "仮押さえの予約とキャンセル期限をまとめる台帳アプリを開発＆公開(Plancel)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/07",
+   "event": "モニターごとにライブ壁紙を切り替える Mac アプリを開発＆公開(N0vaMux Deck)",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/08",
+   "event": "全国の鉄道・バス・船・空路を立体の地図で動かす Transit Japan 3D を公開",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/08",
+   "event": "Zenn と Qiita で、つくった理由や手順の記事を書き始める",
+   "tag": [
+    "Community"
    ]
   }
  ]
