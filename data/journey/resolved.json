@@ -221,6 +221,28 @@
    ],
    "gpsPrefCode": null
   },
+  "18140536525828772": {
+   "prefCodes": [
+    "10"
+   ],
+   "method": "date-line-place",
+   "evidence": "群馬",
+   "tagPrefCodes": [
+    "10"
+   ],
+   "gpsPrefCode": null
+  },
+  "18141122041731050": {
+   "prefCodes": [
+    "10"
+   ],
+   "method": "date-line-place",
+   "evidence": "群馬",
+   "tagPrefCodes": [
+    "10"
+   ],
+   "gpsPrefCode": null
+  },
   "18142168339636365": {
    "prefCodes": [
     "10"
@@ -232,7 +254,29 @@
    ],
    "gpsPrefCode": null
   },
+  "18067741541568666": {
+   "prefCodes": [
+    "10"
+   ],
+   "method": "date-line-place",
+   "evidence": "群馬",
+   "tagPrefCodes": [
+    "10"
+   ],
+   "gpsPrefCode": null
+  },
   "18139316989788091": {
+   "prefCodes": [
+    "10"
+   ],
+   "method": "date-line-place",
+   "evidence": "群馬",
+   "tagPrefCodes": [
+    "10"
+   ],
+   "gpsPrefCode": null
+  },
+  "17988392262129816": {
    "prefCodes": [
     "10"
    ],
@@ -262,6 +306,17 @@
    "evidence": "埼玉",
    "tagPrefCodes": [
     "11"
+   ],
+   "gpsPrefCode": null
+  },
+  "18119640734029128": {
+   "prefCodes": [
+    "15"
+   ],
+   "method": "ontology-substring",
+   "evidence": "秋の3日間きっぷで巡る群馬新潟聖地巡礼とローカル線旅 ⊃ 新潟",
+   "tagPrefCodes": [
+    "15"
    ],
    "gpsPrefCode": null
   },
