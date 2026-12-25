@@ -1,8 +1,8 @@
 {
  "createdAt": "2025-07-20T10:03:22.575Z",
- "updatedAt": "2026-12-25T13:14:55.057Z",
+ "updatedAt": "2026-12-25T13:21:05.171Z",
  "publishedAt": "2025-07-20T13:03:46.255Z",
- "revisedAt": "2026-12-25T13:14:55.057Z",
+ "revisedAt": "2026-12-25T13:21:05.171Z",
  "name": "とりふぉりうむ",
  "title": "developer / JAPAN AI",
  "introduction": "普段はデベロッパー、会社ではソリューションエンジニアリングの仕事をしています。開発部（techub-organization）を設立し、さまざまなチーム開発を行っています。個人開発では、GitHub の torifo にいろいろな作品を公開し、つくった理由や手順を Zenn と Qiita に書いています。",
@@ -144,7 +144,7 @@
   {
    "fieldId": "history",
    "date": "2025/06",
-   "event": "「原神データベース Webサイト」公開：DBを活用した情報検索・提供システムの構築",
+   "event": "「[原神データベース Webサイト](https://data-ops.genshin.riumu.net)」公開：DBを活用した情報検索・提供システムの構築",
    "tag": [
     "Opus",
     "Technology"
@@ -185,7 +185,7 @@
   {
    "fieldId": "history",
    "date": "2026/04",
-   "event": "値を加重配分する Web ユーティリティを開発＆公開(portion-flow)",
+   "event": "値を加重配分する Web ユーティリティを開発＆公開([portion-flow](https://torifo.github.io/portion-flow/))",
    "tag": [
     "Opus"
    ]
@@ -193,7 +193,7 @@
   {
    "fieldId": "history",
    "date": "2026/04",
-   "event": "プロフィール用リポジトリtorifoを作成＆公開",
+   "event": "プロフィール用リポジトリ[torifo](https://github.com/torifo/torifo)を作成＆公開",
    "tag": [
     "Opus"
    ]
@@ -201,7 +201,7 @@
   {
    "fieldId": "history",
    "date": "2026/04",
-   "event": "日本語の豊かな表現を投稿・共有・発見できる SNSを開発＆公開(wording-stock)",
+   "event": "日本語の豊かな表現を投稿・共有・発見できる SNSを開発＆公開([wording-stock](https://wordock.riumu.net))",
    "tag": [
     "Opus"
    ]
@@ -218,7 +218,7 @@
   {
    "fieldId": "history",
    "date": "2026/04",
-   "event": "特定のLLMを使って自然言語から Google Calendar の予定候補を作成し、確認後に登録する Chrome / Edge 向けブラウザ拡張機能の開発＆プレリリース",
+   "event": "特定のLLMを使って自然言語から Google Calendar の予定候補を作成し、確認後に登録する Chrome / Edge 向け[ブラウザ拡張機能](https://github.com/torifo/llm-google-calendar-browser-extension)の開発＆プレリリース",
    "tag": [
     "Opus"
    ]
@@ -226,7 +226,7 @@
   {
    "fieldId": "history",
    "date": "2026/04",
-   "event": "Gitコマンドをかるた形式で学習できる静的なサイトをGithub Pagesにて開発＆公開(fudagit)",
+   "event": "Gitコマンドをかるた形式で学習できる静的なサイトをGithub Pagesにて開発＆公開([fudagit](https://torifo.github.io/fudagit-web/))",
    "tag": [
     "Opus"
    ]
@@ -234,7 +234,7 @@
   {
    "fieldId": "history",
    "date": "2025/07",
-   "event": "旅の記録を地図に重ねて残す Web アプリを開発＆公開(旅の軌跡)",
+   "event": "旅の記録を地図に重ねて残す Web アプリを開発＆公開([旅の軌跡](https://wanderpath-journey.megu.riumu.net/demo/start))",
    "tag": [
     "Opus",
     "Technology"
@@ -270,7 +270,7 @@
   {
    "fieldId": "history",
    "date": "2026/02",
-   "event": "都道府県を街角の景色から当てる JGeo と、日本地図ジグソーパズルのシクティを開発＆公開",
+   "event": "都道府県を街角の景色から当てる [JGeo](https://jgeo.opus.riumu.net/) と、日本地図ジグソーパズルの[シクティ](https://shikuty.opus.riumu.net/)を開発＆公開",
    "tag": [
     "Opus"
    ]
@@ -278,7 +278,7 @@
   {
    "fieldId": "history",
    "date": "2026/02",
-   "event": "原神風のレトロシューティングゲームを Java で開発＆公開",
+   "event": "原神風の[レトロシューティングゲーム](https://github.com/torifo/java-game-RetroShootingGame.Genshin_Impact-Style)を Java で開発＆公開",
    "tag": [
     "Opus"
    ]
@@ -286,7 +286,7 @@
   {
    "fieldId": "history",
    "date": "2026/02",
-   "event": "CLI ツールを 2 本公開：ストレージ分析の astral-drive、ニュースをまとめて読む echo-news",
+   "event": "CLI ツールを 2 本公開：ストレージ分析の [astral-drive](https://github.com/torifo/astral-drive)、ニュースをまとめて読む [echo-news](https://github.com/torifo/echo-news)",
    "tag": [
     "Opus"
    ]
@@ -294,7 +294,7 @@
   {
    "fieldId": "history",
    "date": "2026/04",
-   "event": "コマンドの感覚を体で覚える CLI ゲームを開発＆公開(cmdock)",
+   "event": "コマンドの感覚を体で覚える CLI ゲームを開発＆公開([cmdock](https://github.com/torifo/cmd-mock-cli))",
    "tag": [
     "Opus"
    ]
@@ -302,7 +302,7 @@
   {
    "fieldId": "history",
    "date": "2026/05",
-   "event": "ブラウザで部屋の家具の配置を試せる 2D 間取りシミュレーターを開発＆公開",
+   "event": "ブラウザで部屋の家具の配置を試せる [2D 間取りシミュレーター](https://torifo.github.io/room-design/)を開発＆公開",
    "tag": [
     "Opus"
    ]
@@ -310,7 +310,7 @@
   {
    "fieldId": "history",
    "date": "2026/06",
-   "event": "Web の裏側を手で触って学べる教材を開発＆公開(HTMX解剖室)",
+   "event": "Web の裏側を手で触って学べる教材を開発＆公開([HTMX解剖室](https://http-anatomy.riumu.net))",
    "tag": [
     "Opus"
    ]
@@ -318,7 +318,7 @@
   {
    "fieldId": "history",
    "date": "2026/06",
-   "event": "縦書きの Markdown エディタを開発し、Web・CLI・VS Code 拡張を OSS として公開(TATEmd)",
+   "event": "縦書きの Markdown エディタを開発し、Web・CLI・VS Code 拡張を OSS として公開([TATEmd](https://torifonium.github.io/tatemd/))",
    "tag": [
     "Opus"
    ]
@@ -326,7 +326,7 @@
   {
    "fieldId": "history",
    "date": "2026/06",
-   "event": "WebGPU の作品を 2 本公開：名所の上空を滑空する aloft、重力で星を動かす starforge",
+   "event": "WebGPU の作品を 2 本公開：名所の上空を滑空する [aloft](https://torifo.github.io/aloft-webgpu/)、重力で星を動かす [starforge](https://torifo.github.io/starforge-webgpu/)",
    "tag": [
     "Opus"
    ]
@@ -334,7 +334,7 @@
   {
    "fieldId": "history",
    "date": "2026/06",
-   "event": "小説・ラノベのための執筆エディタを開発＆公開(noveditor)",
+   "event": "小説・ラノベのための執筆エディタを開発＆公開([noveditor](https://torifo.github.io/noveditor/))",
    "tag": [
     "Opus"
    ]
@@ -342,7 +342,7 @@
   {
    "fieldId": "history",
    "date": "2026/06",
-   "event": "GPS の記録から標高や勾配を出す CLI を Zig で開発＆公開(vertcut)",
+   "event": "GPS の記録から標高や勾配を出す CLI を Zig で開発＆公開([vertcut](https://torifo.github.io/vertcut-cli/))",
    "tag": [
     "Opus"
    ]
@@ -350,7 +350,7 @@
   {
    "fieldId": "history",
    "date": "2026/07",
-   "event": "仮押さえの予約とキャンセル期限をまとめる台帳アプリを開発＆公開(Plancel)",
+   "event": "仮押さえの予約とキャンセル期限をまとめる台帳アプリを開発＆公開([Plancel](https://plancel-app.torifo.deno.net/#demo))",
    "tag": [
     "Opus"
    ]
@@ -358,7 +358,7 @@
   {
    "fieldId": "history",
    "date": "2026/07",
-   "event": "モニターごとにライブ壁紙を切り替える Mac アプリを開発＆公開(N0vaMux Deck)",
+   "event": "モニターごとにライブ壁紙を切り替える Mac アプリを開発＆公開([N0vaMux Deck](https://github.com/torifo/n0vamux-deck))",
    "tag": [
     "Opus"
    ]
@@ -366,7 +366,7 @@
   {
    "fieldId": "history",
    "date": "2026/08",
-   "event": "全国の鉄道・バス・船・空路を立体の地図で動かす Transit Japan 3D を公開",
+   "event": "全国の鉄道・バス・船・空路を立体の地図で動かす [Transit Japan 3D](https://torifo.github.io/transit-japan-3d/) を公開",
    "tag": [
     "Opus"
    ]
@@ -374,7 +374,88 @@
   {
    "fieldId": "history",
    "date": "2026/08",
-   "event": "Zenn と Qiita で、つくった理由や手順の記事を書き始める",
+   "event": "[Zenn](https://zenn.dev/torifo) と [Qiita](https://qiita.com/qiitarium) で、つくった理由や手順の記事を書き始める",
+   "tag": [
+    "Community"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/09",
+   "event": "行った県と旅ごとの写真をたどれる [Journey](https://portorifo.riumu.net/journey/) を、このポートフォリオに追加",
+   "tag": [
+    "Journey",
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/10",
+   "event": "基準の場所からの距離や行きやすさと一緒に、ランチの店を記録するアプリを Google Play で公開([リチレイ](https://play.google.com/store/apps/details?id=net.riumu.reachtrail))",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/10",
+   "event": "島の名前から都道府県が引ける辞書をオープンデータで公開([ritou](https://github.com/torifo/ritou))",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/11",
+   "event": "9×9 の盤を 3 段に重ねた立体将棋を開発＆公開([三重将棋](https://torifo.github.io/sanju-shogi-game/))",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/11",
+   "event": "小説・漫画・アニメを 1 つの作品として追いかける PWA を OSS として公開([triptych](https://github.com/torifonium/triptych-oss))",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/12",
+   "event": "旅の準備から機内、帰ったあとの記録までをまとめる PWA を開発＆公開([フライトレット](https://flitelet.riumu.net/))",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/12",
+   "event": "[シクティ](https://shikuty.opus.riumu.net/)を作り直し、100 年分の市町村の移り変わりを見られる「時代を追う」を公開",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/12",
+   "event": "[旅の軌跡](https://wanderpath-journey.megu.riumu.net/demo/start)を、旅の予定と記録をまとめて残せるアプリに作り直して公開",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/12",
+   "event": "Claude Code の会話を空にしても続きから再開できる拡張を OSS として公開([skills-context-continuity](https://github.com/torifo/skills-context-continuity))",
+   "tag": [
+    "Opus"
+   ]
+  },
+  {
+   "fieldId": "history",
+   "date": "2026/12",
+   "event": "[Zenn](https://zenn.dev/torifo) と [Qiita](https://qiita.com/qiitarium) に、作品のつくり方の記事を 28 本公開",
    "tag": [
     "Community"
    ]

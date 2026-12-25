@@ -1656,9 +1656,9 @@
       {
        "id": "cl802-bz0ob7",
        "createdAt": "2025-07-30T15:54:13.145Z",
-       "updatedAt": "2026-02-24T03:11:31.072Z",
+       "updatedAt": "2026-12-25T13:21:48.578Z",
        "publishedAt": "2025-07-30T16:23:27.212Z",
-       "revisedAt": "2026-02-24T03:11:31.072Z",
+       "revisedAt": "2026-12-25T13:21:48.578Z",
        "name": "Ruby",
        "icon": {
         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/8f856d5968314d8294d23e206a3dea97/Ruby_logo.svg",
@@ -1673,7 +1673,7 @@
          "id": "nr5ld4kp3rqt"
         }
        ],
-       "level": 3
+       "level": 4
       },
       {
        "id": "xlsvg0kh8",
