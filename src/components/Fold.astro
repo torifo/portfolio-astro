@@ -1,0 +1,113 @@
+---
+// Fold.astro - 先頭の数件だけ見せて残りを畳む部品（Skills と Opus で共用）。
+// 畳んだ中身の絵を重ねて見せ、何が入っているかが開く前に分かるようにする。色は親の --ac を使う
+interface Props {
+  count: number;
+  unit: string;
+  images: string[];
+}
+const { count, unit, images } = Astro.props;
+---
+
+<details class="fold">
+  <summary>
+    <span class="fold-peek" aria-hidden="true">
+      {images.slice(0, 5).map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}
+    </span>
+    <span class="fold-label"><span class="fold-more">ほか{count}{unit}</span><span class="fold-less">たたむ</span></span>
+    <svg class="fold-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+  </summary>
+  <slot />
+</details>
+
+<style is:global>
+  /* 分野・種類ごとの色（--ac）をまとうカード。色は左上のにじみと上辺の細い光だけに使う */
+  .tinted {
+    position: relative;
+    background-image: radial-gradient(130% 16rem at 0 0, rgb(var(--ac) / 0.26), transparent 72%);
+    border-color: rgb(var(--ac) / 0.28);
+  }
+  .tinted::before {
+    content: '';
+    position: absolute;
+    inset: -1px 1.25rem auto;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(var(--ac)), rgb(var(--ac) / 0.15) 65%, transparent);
+  }
+  body.light-mode .tinted {
+    background-image: radial-gradient(130% 16rem at 0 0, rgb(var(--ac) / 0.3), transparent 72%);
+    border-color: rgb(var(--ac) / 0.45);
+  }
+  .tinted-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    color: #fff;
+    background: linear-gradient(140deg, color-mix(in oklab, rgb(var(--ac)) 88%, black), color-mix(in oklab, rgb(var(--ac)) 48%, black));
+    box-shadow: 0 6px 18px -6px rgb(var(--ac) / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .tinted-icon svg { width: 1.375rem; height: 1.375rem; }
+  .tinted-text { color: color-mix(in oklab, rgb(var(--ac)) 60%, white); }
+  body.light-mode .tinted-text { color: color-mix(in oklab, rgb(var(--ac)) 40%, black); }
+
+  .fold { interpolate-size: allow-keywords; }
+  .fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.875rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.75rem;
+    list-style: none;
+    cursor: pointer;
+    background: rgb(var(--ac) / 0.14);
+    transition: background-color 0.2s, scale 0.2s cubic-bezier(0.3, 1.45, 0.5, 1);
+  }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary:hover { background: rgb(var(--ac) / 0.24); }
+  .fold > summary:active { scale: 0.98; }
+  .fold > summary:focus-visible { outline: 2px solid rgb(var(--ac)); outline-offset: 2px; }
+  .fold-peek { display: flex; min-width: 0; }
+  .fold-peek img {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 3px;
+    border-radius: 0.5rem;
+    background: #fff;
+    object-fit: contain;
+    box-shadow: -2px 0 6px rgb(0 0 0 / 0.35);
+    transition: translate 0.4s cubic-bezier(0.3, 1.45, 0.5, 1), opacity 0.2s;
+  }
+  .fold-peek img + img { margin-left: -0.5rem; }
+  /* 押せると分かるように、指やカーソルを載せると重なりが広がる。開くと中へ降りていく */
+  .fold > summary:hover .fold-peek img:nth-child(n + 2) { translate: calc(var(--n, 1) * 3px) 0; }
+  .fold-peek img:nth-child(3) { --n: 2; }
+  .fold-peek img:nth-child(4) { --n: 3; }
+  .fold-peek img:nth-child(5) { --n: 4; }
+  .fold[open] > summary .fold-peek img { translate: 0 0.75rem; opacity: 0; }
+  .fold[open] > summary .fold-peek { width: 0; }
+  .fold-label { margin-left: auto; font-size: 0.875rem; font-weight: 600; white-space: nowrap; color: color-mix(in oklab, rgb(var(--ac)) 45%, white); }
+  .fold[open] .fold-label { margin-left: 0; }
+  .fold[open] .fold-more, .fold:not([open]) .fold-less { display: none; }
+  .fold-arrow { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: color-mix(in oklab, rgb(var(--ac)) 45%, white); transition: rotate 0.4s cubic-bezier(0.3, 1.45, 0.5, 1); }
+  .fold[open] .fold-arrow { rotate: 180deg; margin-left: auto; }
+  body.light-mode .fold > summary { background: rgb(var(--ac) / 0.2); }
+  body.light-mode .fold > summary:hover { background: rgb(var(--ac) / 0.32); }
+  body.light-mode :is(.fold-label, .fold-arrow) { color: color-mix(in oklab, rgb(var(--ac)) 35%, black); }
+
+  /* 高さを伸ばして開き、中身は順に浮かぶ。対応していないブラウザではそのまま開く */
+  .fold::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.4s allow-discrete;
+  }
+  .fold[open]::details-content { height: auto; }
+  .fold[open] .fold-item { animation: fold-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(min(var(--i), 12) * 25ms); }
+  @keyframes fold-in { from { opacity: 0; translate: 0 -0.75rem; scale: 0.94; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fold *, .fold::details-content, .fold > summary { transition: none !important; animation: none !important; }
+  }
+</style>

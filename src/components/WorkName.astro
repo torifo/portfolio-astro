@@ -1,0 +1,22 @@
+---
+// WorkName.astro - 作品の題名（Opus の一覧で使う）。
+// 「名前 - 説明」は名前と説明の2段に分け、折り返すときは語の切れ目でだけ折る
+const { name } = Astro.props as { name: string };
+const [title, note] = name.split(' - ', 2);
+
+const splitWords = (text: string) => {
+  const words: string[] = [];
+  let open = ''; // 空白のあとの「～」のような記号は、次の語に付ける
+  for (const { segment, isWordLike } of new Intl.Segmenter('ja', { granularity: 'word' }).segment(text)) {
+    if (isWordLike || words.length === 0) {
+      words.push(open + segment);
+      open = '';
+    } else if (open || (segment.trim() && /\s$/.test(words[words.length - 1]))) open += segment;
+    else words[words.length - 1] += segment;
+  }
+  return open ? [...words, open] : words;
+};
+---
+
+<span class="block text-balance break-keep wrap-anywhere">{splitWords(title).map((word) => <>{word}<wbr /></>)}</span>
+{note && <span class="block mt-0.5 text-xs font-normal text-gray-300 text-balance break-keep wrap-anywhere">{splitWords(note).map((word) => <>{word}<wbr /></>)}</span>}

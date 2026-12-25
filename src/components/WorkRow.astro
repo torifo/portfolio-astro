@@ -1,0 +1,16 @@
+---
+// WorkRow.astro - 作品1件の横並びの行（Opus の一覧で使う）。行のどこを押しても詳細へ進む
+import { cmsImage } from '../lib/microcms';
+import WorkLinks from './WorkLinks.astro';
+import WorkName from './WorkName.astro';
+interface Props {
+  work: { name: string; image?: string; wide: boolean; detailUrl: string; siteUrl?: string; repoUrl?: string };
+}
+const { work } = Astro.props;
+---
+
+<span class="work-thumb">{work.image && <img src={cmsImage(work.image, { w: 256, h: 144 })} alt="" class={work.wide ? 'object-cover object-left-top' : 'object-contain'} loading="lazy" decoding="async" />}</span>
+<div class="flex-1 min-w-0">
+  <a href={work.detailUrl} class="block text-sm text-white font-semibold leading-snug after:absolute after:inset-0"><WorkName name={work.name} /></a>
+  <WorkLinks name={work.name} siteUrl={work.siteUrl} repoUrl={work.repoUrl} />
+</div>

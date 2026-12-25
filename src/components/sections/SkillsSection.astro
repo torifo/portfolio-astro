@@ -3,6 +3,8 @@
 
 // スキルデータは data/microcms/skills.json から読む（ビルドは microCMS を呼ばない）
 import { cmsImage, loadSkills } from '../../lib/microcms';
+import Fold from '../Fold.astro';
+import SkillMeter from '../SkillMeter.astro';
 
 interface Skill {
   id: string;
@@ -27,17 +29,29 @@ const skills: Skill[] = loadSkills() as Skill[];
 // detail は2行に分けて持つ。ブラウザ任せだと「試しに使ってみた経験が / ある」の
 // ように語の途中で折れるので、意味の切れ目を自分で決めている。
 const levelConfig = {
-  0: { label: 'レベル０', width: '0%', color: 'from-red-400 to-red-600',
-       detail: ['興味はあるが、', 'まだ触れていない'], short: '興味あり・未着手' },
-  1: { label: 'レベル１', width: '25%', color: 'from-orange-400 to-orange-600',
-       detail: ['試しに使ってみた', '経験がある'], short: 'お試しで触った程度' },
-  2: { label: 'レベル２', width: '50%', color: 'from-yellow-400 to-yellow-600',
-       detail: ['1つのプロダクトを', '作った経験がある'], short: 'プロダクト1つ分の経験' },
-  3: { label: 'レベル３', width: '75%', color: 'from-green-400 to-green-600',
-       detail: ['複数のプロダクトで', '使ってきた経験がある'], short: '複数プロダクトの経験' },
-  4: { label: 'レベル４', width: '100%', color: 'from-blue-400 to-blue-600',
-       detail: ['日常的に', '使っている'], short: '日常的に使っている' },
+  4: { label: 'レベル4', detail: ['日常的に', '使っている'], short: '日常的に使っている' },
+  3: { label: 'レベル3', detail: ['複数のプロダクトで', '使ってきた経験がある'], short: '複数プロダクトの経験' },
+  2: { label: 'レベル2', detail: ['1つのプロダクトを', '作った経験がある'], short: 'プロダクト1つ分の経験' },
+  1: { label: 'レベル1', detail: ['試しに使ってみた', '経験がある'], short: 'お試しで触った程度' },
+  0: { label: 'レベル0', detail: ['興味はあるが、', 'まだ触れていない'], short: '興味あり・未着手' },
 };
+const levels = [4, 3, 2, 1, 0] as const;
+
+// 各分野で最初から見せる数。残りは畳む
+const TOP_COUNT = 3;
+
+// 分野ごとの色（作品の詳細ページの技術の札と同じ色相）と線画
+const categoryLook: Record<string, { ac: string; icon: string }> = {
+  'プログラミング言語': { ac: '59 130 246', icon: 'm8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14' },
+  'フレームワーク・ライブラリ': { ac: '168 85 247', icon: 'm12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5' },
+  'データベース': { ac: '34 197 94', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
+  'マークアップ・スタイルシート': { ac: '249 115 22', icon: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M10.5 12 8.5 14.5l2 2.5M13.5 12l2 2.5-2 2.5' },
+  'Web技術 / アーキテクチャ / ネットワーク': { ac: '6 182 212', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z' },
+  'デプロイ・インフラ・OS': { ac: '239 68 68', icon: 'M5 4h14a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 19 11H5a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 5 4zM5 13h14a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 5 13zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6' },
+  '開発ツール・CI/CD': { ac: '234 179 8', icon: 'M6 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM18 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 8.5v7M18 10.5c0 4-5 3.5-9.7 6' },
+  '数値解析・自動化(マクロ)': { ac: '236 72 153', icon: 'M4 4v16h16M8 16v-4M12.5 16V8M17 16v-6' },
+};
+const lookOf = (category: string) => categoryLook[category] ?? { ac: '148 163 184', icon: 'M5 5h14v14H5z' };
 
 // 「PostgreSQL (PostGIS / pg_bigm / ltree)」のように括弧で補足を持つ名前は、
 // そのまま1行に流すとカードの中で不格好に折れる。括弧の中は2行目に落として小さく出す。
@@ -96,109 +110,126 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
   if (ib === -1) return -1;
   return ia - ib;
 });
+
+// PC では列ごとに積む。段で並べると、1つ開いたとき隣の列の下が大きく空くため。
+// スマホでは列をほどき、order で元の並びに戻す
+const COLUMNS = 4;
+const columns = Array.from({ length: COLUMNS }, (_, c) =>
+  sortedCategories.map(([category, list], order) => ({ category, list, order })).filter(({ order }) => order % COLUMNS === c)
+);
 ---
 
 <section id="skills" class="py-20 relative">
   <div class="container mx-auto px-6">
     <!-- セクションタイトル -->
-    <div class="text-center mb-16">
+    <div class="text-center mb-8 md:mb-12">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Skills</h2>
       <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
         最新の技術を追いつつ、様々な技術に挑戦して実際にプロダクト開発に活用しています。
         それぞれの技術について、習得レベルに応じた実践経験をもとに評価しています。
       </p>
       
-      <!-- スキルレベルの説明 -->
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 max-w-4xl mx-auto mb-8">
-        {Object.entries(levelConfig).map(([level, config]) => (
-          <div class="text-center p-4 glass rounded-lg">
-            <div class={`w-full bg-gray-700 rounded-full h-2 mb-2`}>
-              <div
-                class={`bg-gradient-to-r ${config.color} h-2 rounded-full`}
-                style={`width: ${config.width}`}
-              ></div>
-            </div>
-            <p class="text-white font-semibold text-sm mb-1">{config.label}</p>
-            <p class="text-gray-400 text-xs md:hidden">{config.short}</p>
+      <!-- レベルの見かた -->
+      <div class="glass rounded-2xl max-w-4xl mx-auto p-4 md:p-5 grid gap-y-2 md:grid-cols-5 md:gap-x-4">
+        {levels.map((level) => (
+          <div class="grid grid-cols-[3.5rem_4rem_1fr] items-center gap-3 text-left md:block md:text-center">
+            <SkillMeter level={level} />
+            <p class="text-white font-semibold text-sm md:mt-2 md:mb-1">{levelConfig[level].label}</p>
+            <p class="text-gray-400 text-xs md:hidden">{levelConfig[level].short}</p>
             <p class="text-gray-400 text-xs hidden md:block">
-              {config.detail[0]}<br />{config.detail[1]}
+              {levelConfig[level].detail[0]}<br />{levelConfig[level].detail[1]}
             </p>
           </div>
         ))}
       </div>
     </div>
 
-    <!-- スキルカテゴリ -->
-    <div class="space-y-12">
-      {sortedCategories.map(([category, categorySkills]) => (
-        <div id={`skills-${skillCategorySlug[category] ?? category}`} class="glass p-8 rounded-2xl hover-lift">
-          <h3 class="text-2xl font-bold text-white mb-8 flex items-center">
-            <div class="w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg mr-4 flex items-center justify-center">
-              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-              </svg>
+    <!-- スキルカテゴリ。先頭の TOP_COUNT 個は常に見せ、残りは畳む -->
+    <div class="grid gap-4 items-start md:grid-cols-2 xl:grid-cols-4">
+      {columns.map((column) => (
+      <div class="contents md:flex md:flex-col md:gap-4">
+      {column.map(({ category, list: categorySkills, order }) => {
+        const look = lookOf(category);
+        const top = categorySkills.slice(0, TOP_COUNT);
+        const rest = categorySkills.slice(TOP_COUNT);
+        return (
+          <div id={`skills-${skillCategorySlug[category] ?? category}`} class="skill-card glass tinted rounded-2xl p-4 scroll-mt-28 flex flex-col md:min-h-71.5" style={`--ac: ${look.ac}; order: ${order}`}>
+            <div class="flex items-center gap-3 min-h-12">
+              <span class="tinted-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={look.icon}></path></svg>
+              </span>
+              <h3 class="flex-1 min-w-0 text-base xl:text-[0.9rem] font-bold text-white leading-snug break-keep wrap-anywhere">{category.replaceAll(' / ', '/').split(/(?<=[・/])(?!CD)/).map((part) => <>{part}<wbr /></>)}</h3>
+              <span class="tinted-text text-2xl font-bold tabular-nums shrink-0" aria-label={`${categorySkills.length}個`}>{categorySkills.length}</span>
             </div>
-            {category}
-          </h3>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {categorySkills.map((skill) => {
-              const config = levelConfig[skill.level as keyof typeof levelConfig];
-              return (
-                <div class="text-center group flex flex-col h-full">
-                  <div class="w-16 h-16 mx-auto mb-3 bg-white rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform p-1">
-                    {skill.icon ? (
-                      <img
-                        src={cmsImage(skill.icon.url, { w: 64, h: 64 })}
-                        alt={skill.name}
-                        class="w-full h-full object-contain rounded-lg"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div class="w-full h-full flex items-center justify-center text-gray-600 font-bold text-xs">
-                        {skill.name.substring(0, 2)}
-                      </div>
-                    )}
-                  </div>
-                  <h4 class="text-white font-semibold mb-2 leading-tight">
-                    {splitName(skill.name).main}
-                    {splitName(skill.name).note && (
-                      <span class="block mt-1 text-[10px] font-normal text-gray-400 leading-snug">
-                        {splitName(skill.name).note}
-                      </span>
-                    )}
-                  </h4>
-                  {/* 名前が何行になってもバーの位置が揃うよう、バーと数値はカード下端に寄せる */}
-                  <div class="mt-auto">
-                    <div class="w-full bg-gray-700 rounded-full h-3 mb-2">
-                      <div 
-                        class={`bg-gradient-to-r ${config.color} h-3 rounded-full transition-all duration-500`}
-                        style={`width: ${config.width}`}
-                      ></div>
+
+            <div class="flex-1 grid grid-cols-3 gap-2 content-start pt-4 pb-5">
+              {top.map((skill) => (
+                <div class="skill-top text-center">
+                  <div class="relative w-16 h-16 mx-auto mb-2.5">
+                    {skill.icon && <img class="skill-aura" src={cmsImage(skill.icon.url, { w: 64, h: 64 })} alt="" loading="lazy" decoding="async" />}
+                    <div class="skill-logo relative w-full h-full bg-white rounded-2xl p-2 flex items-center justify-center">
+                      {skill.icon ? (
+                        <img src={cmsImage(skill.icon.url, { w: 96, h: 96 })} alt="" class="w-full h-full object-contain rounded-lg" loading="lazy" decoding="async" />
+                      ) : (
+                        <span class="text-gray-600 font-bold text-sm">{skill.name.substring(0, 2)}</span>
+                      )}
                     </div>
-                    <span class="text-xs text-gray-400 block">{config.label}</span>
                   </div>
+                  <h4 class="text-white text-sm font-semibold leading-tight wrap-anywhere min-h-9 flex items-center justify-center"><span>{splitName(skill.name).main.split('/').map((part, n) => <>{n > 0 && <>/<wbr /></>}{part}</>)}</span></h4>
+                  <SkillMeter level={skill.level} class="w-14 mx-auto mt-1.5" />
                 </div>
-              );
-            })}
+              ))}
+            </div>
+
+            {/* 残りが1個だけなら、畳む帯と同じ高さにそのまま出す */}
+            {rest.length === 1 && (
+              <div class="flex items-center gap-2.5 min-h-11.5 px-3 rounded-xl" style="background: rgb(var(--ac) / 0.14)">
+                {rest[0].icon && <img src={cmsImage(rest[0].icon.url, { w: 64, h: 64 })} alt="" class="w-7 h-7 bg-white rounded-lg p-0.5 object-contain" loading="lazy" decoding="async" />}
+                <span class="flex-1 text-white text-sm font-semibold">{splitName(rest[0].name).main}</span>
+                <SkillMeter level={rest[0].level} class="w-12" />
+              </div>
+            )}
+            {rest.length > 1 && (
+              <Fold count={rest.length} unit="個" images={rest.filter((s) => s.icon).map((s) => cmsImage(s.icon!.url, { w: 64, h: 64 }))}>
+                <ul class="skill-rest grid gap-2 pt-3">
+                  {rest.map((skill, i) => (
+                    <li class="fold-item flex items-center gap-2 min-w-0" style={`--i: ${i}`}>
+                      <span class="w-9 h-9 shrink-0 bg-white rounded-lg p-1 flex items-center justify-center">
+                        {skill.icon ? (
+                          <img src={cmsImage(skill.icon.url, { w: 64, h: 64 })} alt="" class="w-full h-full object-contain rounded" loading="lazy" decoding="async" />
+                        ) : (
+                          <span class="text-gray-600 font-bold text-xs">{skill.name.substring(0, 2)}</span>
+                        )}
+                      </span>
+                      <span class="flex-1 min-w-0">
+                        <span class="block text-white text-xs font-semibold leading-tight wrap-anywhere">{splitName(skill.name).main}</span>
+                        <SkillMeter level={skill.level} class="w-12 mt-1.5" />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Fold>
+            )}
           </div>
-        </div>
+        );
+      })}
+      </div>
       ))}
     </div>
 
     <!-- スキル統計 -->
-    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="text-center glass p-6 rounded-2xl hover-lift">
-        <div class="text-3xl font-bold gradient-text-cyan mb-2">{skills.length}+</div>
-        <p class="text-gray-300">習得技術</p>
+    <div class="mt-8 grid grid-cols-3 gap-3 md:gap-8">
+      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
+        <div class="text-2xl md:text-3xl font-bold gradient-text-cyan mb-2">{skills.length}+</div>
+        <p class="text-gray-300 text-xs md:text-base">習得技術</p>
       </div>
-      <div class="text-center glass p-6 rounded-2xl hover-lift">
-        <div class="text-3xl font-bold gradient-text mb-2">{skills.filter(s => s.level >= 3).length}</div>
-        <p class="text-gray-300">上級スキル</p>
+      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
+        <div class="text-2xl md:text-3xl font-bold gradient-text mb-2">{skills.filter(s => s.level >= 3).length}</div>
+        <p class="text-gray-300 text-xs md:text-base">上級スキル</p>
       </div>
-      <div class="text-center glass p-6 rounded-2xl hover-lift">
-        <div class="text-3xl font-bold gradient-text-cyan mb-2">{Object.keys(skillsByCategory).length}</div>
-        <p class="text-gray-300">カテゴリ数</p>
+      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
+        <div class="text-2xl md:text-3xl font-bold gradient-text-cyan mb-2">{Object.keys(skillsByCategory).length}</div>
+        <p class="text-gray-300 text-xs md:text-base">カテゴリ数</p>
       </div>
     </div>
   </div>
@@ -206,3 +237,38 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
   <!-- セクション区切り線 -->
   <div class="section-divider"></div>
 </section>
+
+<script is:inline>
+  // 作品の技術名から #skills-… で来たら、畳んである残りも開く
+  (function () {
+    function openTarget() {
+      if (location.hash.indexOf('#skills-') !== 0) return;
+      const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const fold = card && card.querySelector('.fold');
+      if (fold) fold.open = true;
+    }
+    openTarget();
+    window.addEventListener('hashchange', openTarget);
+  })();
+</script>
+
+<style>
+  .skill-rest { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+  /* ロゴ自身の色をぼかして後ろに敷く */
+  .skill-aura {
+    position: absolute;
+    inset: -0.75rem;
+    width: calc(100% + 1.5rem);
+    max-width: none;
+    height: calc(100% + 1.5rem);
+    object-fit: cover;
+    filter: blur(16px) saturate(2) brightness(0.7);
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .skill-logo { box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.6); transition: translate 0.4s cubic-bezier(0.3, 1.45, 0.5, 1); }
+  .skill-top:hover .skill-logo { translate: 0 -4px; }
+  .skill-top:hover .skill-aura { opacity: 0.85; }
+  :global(body.light-mode) .skill-aura { filter: blur(16px) saturate(1.8); opacity: 0.45; }
+  @media (prefers-reduced-motion: reduce) { .skill-logo { transition: none; } }
+</style>

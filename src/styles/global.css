@@ -201,6 +201,12 @@ body {
   margin: 4rem 0;
 }
 
+/* スマホでは区画どうしの間が 220px ほど空いて長くなるので詰める */
+@media (width < 48rem) {
+  main > section[id]:not(#hero) { padding-block: 3rem 1rem; }
+  main > section[id] > .section-divider { margin: 3rem 0 0; }
+}
+
 /* テーマ切り替え - ライトモード */
 body.light-mode {
   background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 50%, #64748b 100%);

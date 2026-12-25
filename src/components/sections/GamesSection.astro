@@ -112,19 +112,19 @@ const allSNS = games.reduce((acc, game) => {
           <div class="glass rounded-2xl overflow-hidden hover-lift group">
             <div class="relative overflow-hidden">
               <div
-                class={`game-card-media w-full h-64 ${backgroundStyle ? '' : `bg-gradient-to-br ${colorPattern}`} flex items-center justify-center relative`}
+                class={`game-card-media w-full h-36 md:h-48 ${backgroundStyle ? '' : `bg-gradient-to-br ${colorPattern}`} flex items-center justify-center relative`}
                 style={backgroundStyle}
               >
                 {backgroundStyle && !isLightImage && (
                   <div class="absolute inset-0 bg-black/40"></div>
                 )}
-                <div class={`text-white text-center relative z-10 ${isLightImage ? 'rounded-2xl bg-black/60 px-6 py-4' : ''}`}>
-                  <div class="w-20 h-20 mx-auto mb-4 bg-white/20 rounded-2xl flex items-center justify-center">
+                <div class={`text-white text-center relative z-10 ${isLightImage ? 'rounded-2xl bg-black/60 px-6 py-2' : ''}`}>
+                  <div class="w-16 h-16 mx-auto mb-2 bg-white/20 rounded-2xl flex items-center justify-center">
                     {gameIcon ? (
                       <img
                         src={cmsImage(gameIcon.url, { w: 64, h: 64 })}
                         alt={`${game.title}アイコン`}
-                        class="w-16 h-16 rounded-xl object-cover"
+                        class="w-14 h-14 rounded-xl object-cover"
                         loading="lazy"
                         decoding="async"
                       />
@@ -212,12 +212,12 @@ const allSNS = games.reduce((acc, game) => {
 
     <!-- ゲーム統計（データから算出する値だけを表示。プレイ時間・SNS数は撤去: 2026-11-11 レビューで修正）。
          見出しの「ゲーム」は節の中なので省く（スマホで「ゲームアカウン／ト数」と語の途中で折れた） -->
-    <div class="mt-16 grid grid-cols-2 gap-6 max-w-xl mx-auto">
-      <div class="text-center glass p-6 rounded-2xl hover-lift">
+    <div class="mt-8 grid grid-cols-2 gap-3 md:gap-6 max-w-xl mx-auto">
+      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
         <div class="text-3xl font-bold gradient-text-cyan mb-2">{games.length}</div>
         <p class="text-gray-300 text-sm break-keep">タイトル数</p>
       </div>
-      <div class="text-center glass p-6 rounded-2xl hover-lift">
+      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
         <div class="text-3xl font-bold gradient-text mb-2">{games.reduce((acc, game) => acc + game.account.length, 0)}</div>
         <p class="text-gray-300 text-sm break-keep">アカウント数</p>
       </div>

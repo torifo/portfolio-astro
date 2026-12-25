@@ -1,0 +1,13 @@
+---
+// SkillMeter.astro - 技術のレベル（0〜4）を4つの目盛りで見せる
+interface Props {
+  level: number;
+  class?: string;
+}
+const { level, class: className = '' } = Astro.props;
+const colors = ['', 'from-orange-400 to-orange-600', 'from-yellow-400 to-yellow-600', 'from-green-400 to-green-600', 'from-blue-400 to-blue-600'];
+---
+
+<span class={`grid grid-cols-4 gap-0.5 ${className}`} role="img" aria-label={`レベル${level}`}>
+  {[1, 2, 3, 4].map((n) => <span class={`h-1.5 rounded-full ${n <= level ? `bg-linear-to-r ${colors[level]}` : 'bg-gray-500/40'}`}></span>)}
+</span>
