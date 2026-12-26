@@ -818,73 +818,6 @@
   "gpsPrefCode": "12"
  },
  {
-  "id": "18019229269808187",
-  "date": "2023-10-21",
-  "caption": "2023年10月21日 / 宇都宮散策",
-  "hashtags": [
-   "宇都宮",
-   "栃木県",
-   "ドライブ"
-  ],
-  "tagPrefCodes": [
-   "09"
-  ],
-  "tagMethod": "pref-name",
-  "tagEvidence": "栃木県",
-  "gpsPrefCode": "11"
- },
- {
-  "id": "17944711508713731",
-  "date": "2023-10-21",
-  "caption": "2023年10月21日 / 宇都宮餃子",
-  "hashtags": [
-   "宇都宮餃子",
-   "栃木県",
-   "ドライブ",
-   "グルメ"
-  ],
-  "tagPrefCodes": [
-   "09"
-  ],
-  "tagMethod": "pref-name",
-  "tagEvidence": "栃木県",
-  "gpsPrefCode": "11"
- },
- {
-  "id": "18287541799178141",
-  "date": "2023-10-07",
-  "caption": "2023年10月7日 鎌倉〜由比ヶ浜散歩 /  #由比ヶ浜  #由比ヶ浜駅  #江ノ電",
-  "hashtags": [
-   "由比ヶ浜",
-   "由比ヶ浜駅",
-   "江ノ電",
-   "神奈川",
-   "神奈川県"
-  ],
-  "tagPrefCodes": [
-   "14"
-  ],
-  "tagMethod": "pref-name",
-  "tagEvidence": "神奈川",
-  "gpsPrefCode": "13"
- },
- {
-  "id": "17971344692554916",
-  "date": "2023-09-14",
-  "caption": "2023年9月14日 河童橋 /  #河童橋  #上高地",
-  "hashtags": [
-   "河童橋",
-   "上高地",
-   "長野県"
-  ],
-  "tagPrefCodes": [
-   "20"
-  ],
-  "tagMethod": "pref-name",
-  "tagEvidence": "長野県",
-  "gpsPrefCode": "23"
- },
- {
   "id": "18045337780506338",
   "date": "2023-09-14",
   "caption": "2023年9月14日 あずさ（初の特急電車） /  #あずさ  #特急あずさ  #特急電車  #特急電車あずさ",
@@ -1079,30 +1012,6 @@
   ],
   "tagMethod": "pref-name-caption",
   "tagEvidence": "山口",
-  "gpsPrefCode": "13"
- },
- {
-  "id": "18001023796773137",
-  "date": "2023-03-28",
-  "caption": "2023年3月28日 山梨市の夜景",
-  "hashtags": [],
-  "tagPrefCodes": [
-   "19"
-  ],
-  "tagMethod": "pref-name-caption",
-  "tagEvidence": "山梨",
-  "gpsPrefCode": "22"
- },
- {
-  "id": "17968920974455079",
-  "date": "2023-03-01",
-  "caption": "2023年3月末の夜空IN山梨",
-  "hashtags": [],
-  "tagPrefCodes": [
-   "19"
-  ],
-  "tagMethod": "pref-name-caption",
-  "tagEvidence": "山梨",
   "gpsPrefCode": "13"
  },
  {

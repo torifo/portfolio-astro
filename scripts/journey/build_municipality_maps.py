@@ -38,6 +38,7 @@ OUT_MAPS = ROOT / "src" / "lib" / "prefecture-maps.json"
 
 ASSIGN_TOLERANCE = 0.0005  # 判定用の簡略化（度）。約50m
 NEAREST_LIMIT_KM = 15.0    # 海岸・港・船上で境界の外に落ちた点を寄せる上限
+OTHER_PREF_LIMIT_KM = 2.0  # 隣の県の陸の上に落ちた点を寄せる上限。県境の施設（よみうりランド）は 0.5km 以内、これより遠い点は写真の座標が違う
 KM_PER_DEGREE = 111.32
 VIEW = 1000                # 表示用の SVG の長辺
 DISPLAY_RATIO = 0.0025     # 表示用の簡略化。県の大きさに対する比
@@ -133,13 +134,14 @@ def distance_km(entry, lon, lat):
 
 
 def locate(munis, lat, lon, prefs):
-    """座標 → 市区町村コード。判定した県の中から探し、境界の外なら最近傍（15km 以内）に寄せる。"""
+    """座標 → 市区町村コード。判定した県の中から探し、境界の外なら最近傍（海の上は 15km、別の県の陸の上は 2km 以内）に寄せる。"""
     pool = [c for c, e in munis.items() if not prefs or e["pref"] in prefs]
     for code in pool:
         if contains(munis[code], lon, lat):
             return code
     near = [(distance_km(munis[c], lon, lat), c) for c in pool]
-    near = [n for n in near if n[0] <= NEAREST_LIMIT_KM]
+    limit = OTHER_PREF_LIMIT_KM if any(contains(e, lon, lat) for e in munis.values()) else NEAREST_LIMIT_KM
+    near = [n for n in near if n[0] <= limit]
     return min(near)[1] if near else None
 
 
@@ -151,6 +153,17 @@ def body_of(post):
     lines = (post.get("caption") or "").splitlines()
     kept = [line for line in lines if not re.match(r"^\s*\d{4}-\d{2}-\d{2}", line)]
     return re.sub(r"#\S+", " ", "\n".join(kept))
+
+
+# 日付の行の（）で、市ではなく地方の意味で書いている名前（下諏訪町の投稿にも「長野（諏訪）」と書いている）
+DATE_LINE_REGIONS = {"諏訪"}
+
+
+def date_line_place_of(post):
+    """日付の行の「2025-10-14 新潟（上越）」の（）の中。本人が書いた場所なので、本文に出てくる別の地名より先に見る。"""
+    lines = (post.get("caption") or "").splitlines()
+    found = re.match(r"^\s*\d{4}-\d{2}-\d{2}[^（(]*[（(]([^）)]+)[）)]", lines[0]) if lines else None
+    return found.group(1) if found and found.group(1) not in DATE_LINE_REGIONS else ""
 
 
 def short_tags_of(post):
@@ -265,6 +278,8 @@ def main():
             lat, lon = gps[pid]
             code = locate(munis, lat, lon, prefs)
             method = "gps"
+        if not code:
+            code, method = match_by_name(munis, date_line_place_of(post), prefs, pref_names), "name"
         if not code:
             code, method = match_by_name(munis, body_of(post), prefs, pref_names), "name"
         if not code:
