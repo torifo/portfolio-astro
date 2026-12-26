@@ -1,6 +1,7 @@
 ---
 // AboutSection.astro - 自己紹介セクション（microCMS連携）
-import { cmsImage, fetchProfile } from '../../lib/microcms';
+import { fetchProfile } from '../../lib/microcms';
+import { titleChunks } from '../../lib/journey';
 
 const profile = await fetchProfile();
 
@@ -41,22 +42,23 @@ const getTagBadgeColor = (tag: string) => {
 };
 ---
 
-<section id="about" class="py-20 relative">
-  <!-- スマホでは、絞り込みの札を経歴のすぐ上へ移す（order） -->
+<section id="about" class="relative">
+  <!-- スマホと PC では、絞り込みの札を経歴のすぐ上へ移す（order） -->
   <div class="container mx-auto px-6 max-md:flex max-md:flex-col">
     <!-- セクションタイトル -->
-    <div class="text-center mb-6 md:mb-10">
+    <div class="text-center mb-6 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">About Me</h2>
-      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
-        {profile?.introduction ?? 'プロフィールを読み込み中...'}
+      <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto md:break-keep md:wrap-anywhere">
+        {titleChunks(profile?.introduction ?? '').map((chunk) => <>{chunk}<wbr /></>)}
       </p>
     </div>
 
+    <div class="home-body">
     <!-- 経歴タグフィルター -->
-    <div class="max-md:order-2 mt-6 mb-3 md:mt-0 md:mb-12 text-center">
-      <div class="filter-tiles flex flex-wrap justify-center gap-3">
+    <div class="max-md:order-2 lg:order-2 mt-6 mb-3 md:mt-0 md:mb-5 lg:my-3.5 text-center">
+      <div class="filter-tiles flex flex-wrap justify-center gap-3 lg:gap-1.25 xl:gap-2">
         <button
-          class="px-4 py-2 bg-white/10 text-white rounded-full text-sm font-medium transition-all hover:bg-white/20 cursor-pointer about-tag-btn active-about-tag"
+          class="px-4 py-2 lg:px-1.5 xl:px-3 lg:py-1.5 lg:text-xs xl:text-[0.8125rem] bg-white/10 text-white rounded-full text-sm font-medium transition-all hover:bg-white/20 cursor-pointer about-tag-btn active-about-tag"
           data-tag="all"
           type="button"
           aria-pressed="true"
@@ -65,7 +67,7 @@ const getTagBadgeColor = (tag: string) => {
         </button>
         {(['Academic', 'Technology', 'Opus', 'Pulse', 'Community'] as const).map((tag) => (
           <button
-            class={`px-4 py-2 ${getTagBadgeColor(tag)} rounded-full text-sm font-medium transition-all cursor-pointer about-tag-btn`}
+            class={`px-4 py-2 lg:px-1.5 xl:px-3 lg:py-1.5 lg:text-xs xl:text-[0.8125rem] ${getTagBadgeColor(tag)} rounded-full text-sm font-medium transition-all cursor-pointer about-tag-btn`}
             data-tag={tag}
             type="button"
             aria-pressed="false"
@@ -76,35 +78,13 @@ const getTagBadgeColor = (tag: string) => {
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-md:contents">
-      <!-- 左側: プロフィール画像・基本情報 -->
-      <div class="max-md:order-1 space-y-3 md:space-y-6">
-        <!-- アバター。スマホでは Hero と同じ絵が続くので、下の名前の横に小さく出す -->
-        <div class="max-md:hidden relative w-56 h-56 mx-auto lg:mx-0">
-          <div class="absolute inset-0 bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 rounded-2xl animate-pulse-glow"></div>
-          <div class="absolute inset-2 bg-gray-800 rounded-2xl overflow-hidden">
-            {profile?.avatar ? (
-              <img
-                src={cmsImage(profile.avatar.url, { w: 208 })}
-                alt={`${profile.name} avatar`}
-                class="w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <img
-                src="/images/toriforium_circle.png"
-                alt="avatar"
-                class="w-full h-full object-cover"
-              />
-            )}
-          </div>
-        </div>
-
+    <div class="grid grid-cols-2 gap-5 max-md:contents lg:contents">
+      <!-- 名前と連絡先 -->
+      <div class="max-md:order-1 lg:order-1 space-y-3 md:space-y-4 lg:space-y-3.5">
         <!-- 名前・肩書き -->
-        <div class="glass p-4 md:p-6 rounded-2xl">
-          <div class="flex items-center gap-4 mb-3 md:mb-4">
-            <img src="/images/toriforium_circle.png" alt="" class="md:hidden w-14 h-14 rounded-full ring-2 ring-purple-400" loading="lazy" decoding="async" />
+        <div class="glass p-4 md:p-5 rounded-2xl">
+          <div class="flex items-center gap-4 mb-3">
+            <img src="/images/toriforium_circle.png" alt="" class="w-14 h-14 rounded-full ring-2 ring-purple-400" loading="lazy" decoding="async" />
             <div>
               <h3 class="text-xl md:text-2xl font-bold text-white md:mb-1">
                 {profile?.name ?? 'とりふぉりうむ'}
@@ -121,7 +101,7 @@ const getTagBadgeColor = (tag: string) => {
         </div>
 
         <!-- Connect -->
-        <div id="connect" class="glass p-4 md:p-6 rounded-2xl scroll-mt-24">
+        <div id="connect" class="glass p-4 md:p-5 rounded-2xl scroll-mt-6">
           <div class="flex items-center gap-4 mb-4">
             <h3 class="text-xl font-bold text-white flex items-center">
               <svg class="w-5 h-5 mr-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -200,13 +180,13 @@ const getTagBadgeColor = (tag: string) => {
                 </button>
               </div>
             ))}
-            <span id="copy-mail-status" class="sr-only" aria-live="polite"></span>
           </div>
+          <span id="copy-mail-status" class="sr-only" aria-live="polite"></span>
         </div>
       </div>
 
-      <!-- 右側: 経歴タイムライン -->
-      <div class="max-md:order-3 glass p-4 md:p-6 rounded-2xl">
+      <!-- 経歴。768px 以上では、隣の高さに合わせて伸び、入りきらない分は中で送る -->
+      <div class="max-md:order-3 lg:order-3 glass p-4 md:p-5 rounded-2xl md:flex md:flex-col lg:flex-1">
         <h3 class="text-xl font-bold text-white mb-2 flex items-center">
           <svg class="w-5 h-5 mr-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -214,10 +194,10 @@ const getTagBadgeColor = (tag: string) => {
           経歴
           <span class={`ml-3 px-2 py-0.5 ${getTagBadgeColor('Pulse')} rounded text-xs font-semibold`}>編集中</span>
         </h3>
-        <p class="text-gray-300 text-sm leading-relaxed mb-4 md:mb-6">いま書き足しているところです。<br class="sm:hidden" />抜けや日付違いがあるかもしれません。</p>
+        <p class="text-gray-300 text-sm leading-relaxed mb-4">いま書き足しているところです。<br class="sm:hidden" /><span class="md:inline-block">抜けや日付違いがあるかもしれません。</span></p>
 
         <!-- 編集中のあいだだけ grayscale opacity-70 で薄くする。書き終えたら、この2つと上の「編集中」を外す -->
-        <div class="space-y-4 max-h-80 md:max-h-[520px] overflow-y-auto pr-2 scrollbar-thin grayscale opacity-70" id="about-timeline">
+        <div class="space-y-4 max-md:max-h-80 md:flex-1 md:basis-0 md:min-h-72 overflow-y-auto pr-2 scrollbar-thin grayscale opacity-70" id="about-timeline">
           {[...(profile?.history ?? [])].sort((a, b) => a.date.localeCompare(b.date)).map((item) => (
             <div
               class={`border-l-2 ${getTagBorderColor(item.tag)} pl-4 about-history-item`}
@@ -238,6 +218,7 @@ const getTagBadgeColor = (tag: string) => {
           ))}
         </div>
       </div>
+    </div>
     </div>
   </div>
 

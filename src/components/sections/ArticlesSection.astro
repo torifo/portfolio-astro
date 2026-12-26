@@ -1,8 +1,11 @@
 ---
 // ArticlesSection.astro - 書いた記事（Zenn・Qiita）
 import articles from '../../../data/articles.json';
+import { titleChunks } from '../../lib/journey';
 
 const SHOWN = 3;
+// PC では Opus の隣に縦に並び、背が高くなるので多めに出す
+const SHOWN_PC = 4;
 // brand はそのサイトの色。text は昼の画面の地色でも読める濃さにした同じ系統の色
 const sites = [
   { name: 'Zenn', about: 'つくった理由と、つまずいたところ', url: 'https://zenn.dev/torifo', items: articles.zenn,
@@ -14,15 +17,16 @@ const total = sites.reduce((sum, site) => sum + site.items.length, 0);
 const formatDate = (iso: string) => iso.replaceAll('-', '/');
 ---
 
-<section id="articles" class="py-20 relative">
+<section id="articles" class="relative">
   <div class="container mx-auto px-6">
-    <div class="text-center mb-5 md:mb-16">
+    <div class="text-center mb-5 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Articles</h2>
-      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
+      <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto">
         作品をつくりながら書いた記事です。<span class="inline-block">合わせて{total}本。</span>
       </p>
     </div>
 
+    <div class="home-body">
     <!-- スマホではどちらか1つを選んで見せる -->
     <div class="md:hidden grid grid-cols-2 gap-2 mb-3">
       {sites.map((site, i) => (
@@ -33,20 +37,20 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
       ))}
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-3.5 lg:flex-1">
       {sites.map((site, i) => (
-        <div id={`articles-${site.name}`} class:list={['article-card glass rounded-2xl p-4 md:p-8', i > 0 && 'max-md:hidden']} style={`--brand: ${site.brand}; --brand-text: ${site.text}`}>
+        <div id={`articles-${site.name}`} class:list={['article-card glass rounded-2xl p-4 md:p-5 md:flex md:flex-col', i > 0 && 'max-md:hidden']} style={`--brand: ${site.brand}; --brand-text: ${site.text}`}>
           <h3 class="max-md:sr-only flex items-center gap-3 text-xl font-bold text-white">
             <svg class="brand-mark w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={site.logo} /></svg>
             {site.name}
           </h3>
-          <p class="text-gray-400 text-sm md:mt-1 mb-1 md:mb-4">{site.about}</p>
-          <ul class="divide-y divide-white/10">
-            {site.items.slice(0, SHOWN).map((item) => (
-              <li>
-                <a href={item.url} target="_blank" rel="noopener noreferrer" class="article-link flex flex-col sm:flex-row sm:gap-4 py-2.5 md:py-3">
+          <p class="text-gray-400 text-sm md:mt-1 mb-1 md:mb-2">{site.about}</p>
+          <ul class="divide-y divide-white/10 md:flex-1 lg:flex lg:flex-col lg:justify-between">
+            {site.items.slice(0, SHOWN_PC).map((item, n) => (
+              <li class:list={[n >= SHOWN && 'max-lg:hidden']}>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="article-link flex flex-col py-2.5">
                   <time datetime={item.date} class="shrink-0 text-gray-400 text-xs font-mono leading-6">{formatDate(item.date)}</time>
-                  <span class="article-title flex-1 min-w-0 text-gray-300 text-sm leading-6 transition-colors">{item.title}</span>
+                  <span class="article-title flex-1 min-w-0 text-gray-300 text-sm leading-6 transition-colors md:break-keep md:wrap-anywhere">{titleChunks(item.title).map((chunk) => <>{chunk}<wbr /></>)}</span>
                 </a>
               </li>
             ))}
@@ -55,7 +59,7 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
             href={site.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="brand-more group mt-1 md:mt-4 inline-flex items-center gap-2 min-h-11 text-sm font-medium"
+            class="brand-more group mt-1 inline-flex items-center gap-2 min-h-11 text-sm font-medium"
           >
             {site.name} の記事をすべて見る（{site.items.length}本）
             <svg class="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -64,6 +68,7 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
           </a>
         </div>
       ))}
+    </div>
     </div>
   </div>
 

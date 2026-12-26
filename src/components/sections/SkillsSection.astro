@@ -125,34 +125,35 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
 });
 ---
 
-<section id="skills" class="py-20 relative">
+<section id="skills" class="relative">
   <div class="container mx-auto px-6">
     <!-- セクションタイトル -->
-    <div class="text-center mb-3 md:mb-12">
+    <div class="text-center mb-5 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Skills</h2>
-      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto mb-5 md:mb-8">
-        最新の技術を追いつつ、様々な技術に挑戦して実際にプロダクト開発に活用しています。
-        それぞれの技術について、習得レベルに応じた実践経験をもとに評価しています。
+      <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto">
+        <span class="md:inline-block">最新の技術を追いつつ、様々な技術に挑戦して実際にプロダクト開発に活用しています。</span>
+        <span class="md:inline-block">それぞれの技術について、習得レベルに応じた実践経験をもとに評価しています。</span>
       </p>
-      
+    </div>
+
+    <div class="home-body">
       <!-- レベルの見かた -->
-      <div class="glass rounded-2xl max-w-4xl mx-auto px-2.5 py-3 md:p-5 grid grid-cols-5 gap-x-2.5 md:gap-x-4">
+      <div class="glass rounded-2xl max-w-4xl lg:max-w-none w-full mx-auto mb-3 md:mb-4 lg:mb-3.5 px-2.5 py-3 md:p-5 lg:px-4 lg:py-3 grid grid-cols-5 gap-x-2.5 md:gap-x-4">
         {levels.map((level) => (
           <div>
             <SkillMeter level={level} />
             <p class="text-white font-semibold text-sm mt-2 mb-1 max-md:hidden">{levelConfig[level].label}</p>
-            <p class="text-gray-400 text-xs mt-1.5 md:hidden"><span class="sr-only">{levelConfig[level].label}</span>{levelConfig[level].short[0]}<br />{levelConfig[level].short[1]}</p>
-            <p class="text-gray-400 text-xs hidden md:block">
+            <p class="text-gray-400 text-xs mt-1.5 md:hidden lg:block lg:mt-0"><span class="sr-only lg:hidden">{levelConfig[level].label}</span>{levelConfig[level].short[0]}<br class="lg:hidden" />{levelConfig[level].short[1]}</p>
+            <p class="text-gray-400 text-xs hidden md:block lg:hidden">
               {levelConfig[level].detail[0]}<br />{levelConfig[level].detail[1]}
             </p>
           </div>
         ))}
       </div>
-    </div>
 
     <!-- スキルカテゴリ。先頭の TOP_COUNT 個は常に見せ、残りは畳む。
          スマホでは2列のタイル（ロゴだけ）にし、押すと段の下に全部の名前とレベルを開く -->
-    <div class="grid grid-flow-dense gap-3 md:gap-4 grid-cols-2 xl:grid-cols-4" data-per-row="2">
+    <div class="grid grid-flow-dense gap-3 md:gap-4 lg:gap-3.5 grid-cols-2 lg:flex-1" data-per-row="2">
       {sortedCategories.map(([category, categorySkills], index) => {
         const row = Math.floor(index / 2); // スマホでの段。中身を段の下にそろえるのに使う
         const look = lookOf(category);
@@ -161,16 +162,16 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
         const rest = categorySkills.slice(TOP_COUNT);
         return (
           <>
-          <div id={`skills-${slug}`} class="skill-card glass tinted rounded-2xl p-3 md:p-4 scroll-mt-28 flex flex-col" style={`--ac: ${look.ac}; --row: ${row}`}>
+          <div id={`skills-${slug}`} class="skill-card glass tinted rounded-2xl p-3 md:p-4 scroll-mt-6 flex flex-col" style={`--ac: ${look.ac}; --row: ${row}`}>
             <div class="skill-head flex items-center gap-3 min-h-12">
               <span class="tinted-icon">
                 <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={look.icon}></path></svg>
               </span>
-              <h3 class="flex-1 min-w-0 text-[0.8125rem] md:text-base xl:text-[0.9rem] font-bold text-white leading-snug break-keep wrap-anywhere">{category.replaceAll(' / ', '/').split(/(?<=[・/])(?!CD)/).map((part) => <>{part}<wbr /></>)}</h3>
+              <h3 class="flex-1 min-w-0 text-[0.8125rem] md:text-base font-bold text-white leading-snug break-keep wrap-anywhere">{category.replaceAll(' / ', '/').split(/(?<=[・/])(?!CD)/).map((part) => <>{part}<wbr /></>)}</h3>
               <span class="tinted-text text-2xl font-bold tabular-nums shrink-0" aria-label={`${categorySkills.length}個`}>{categorySkills.length}</span>
             </div>
 
-            <div class="skill-tops flex-1 grid grid-cols-3 gap-2 content-start pt-4 pb-5">
+            <div class="skill-tops flex-1 grid grid-cols-3 gap-2 content-start pt-4 pb-5 lg:pt-3 lg:pb-3">
               {top.map((skill) => (
                 <div class="skill-top text-center">
                   <div class="relative w-9 h-9 md:w-16 md:h-16 mx-auto md:mb-2.5">
@@ -183,7 +184,7 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
                       )}
                     </div>
                   </div>
-                  <h4 class="text-white text-sm font-semibold leading-tight wrap-anywhere break-keep min-h-9 flex items-center justify-center max-md:sr-only"><span>{(topNames[skill.name] ?? splitName(skill.name).main.replaceAll('/', '/|')).split('|').map((part, n) => <>{n > 0 && <wbr />}{part}</>)}</span></h4>
+                  <h4 class="text-white text-sm lg:max-xl:text-xs font-semibold leading-tight wrap-anywhere break-keep min-h-9 flex items-center justify-center max-md:sr-only"><span>{(topNames[skill.name] ?? splitName(skill.name).main.replaceAll('/', '/|')).split('|').map((part, n) => <>{n > 0 && <wbr />}{part}</>)}</span></h4>
                   <SkillMeter level={skill.level} class="w-14 mx-auto mt-1.5 max-md:hidden" />
                 </div>
               ))}
@@ -225,19 +226,20 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
     </div>
 
     <!-- スキル統計 -->
-    <div class="mt-3 md:mt-8 grid grid-cols-3 gap-3 md:gap-8">
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{skills.length}+</div>
-        <p class="text-gray-300 text-xs md:text-base">習得技術</p>
+    <div class="mt-3 md:mt-4 lg:mt-3.5 grid grid-cols-3 gap-3 md:gap-4 lg:gap-3.5">
+      <div class="text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text-cyan">{skills.length}+</div>
+        <p class="text-gray-300 text-xs md:text-sm">習得技術</p>
       </div>
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text md:mb-2">{skills.filter(s => s.level >= 3).length}</div>
-        <p class="text-gray-300 text-xs md:text-base">上級スキル</p>
+      <div class="text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text">{skills.filter(s => s.level >= 3).length}</div>
+        <p class="text-gray-300 text-xs md:text-sm">上級スキル</p>
       </div>
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{Object.keys(skillsByCategory).length}</div>
-        <p class="text-gray-300 text-xs md:text-base">カテゴリ数</p>
+      <div class="text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text-cyan">{Object.keys(skillsByCategory).length}</div>
+        <p class="text-gray-300 text-xs md:text-sm">カテゴリ数</p>
       </div>
+    </div>
     </div>
   </div>
 

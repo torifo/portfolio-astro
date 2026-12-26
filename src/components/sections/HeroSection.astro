@@ -4,7 +4,7 @@ import { fetchProfile } from '../../lib/microcms';
 const profile = await fetchProfile();
 ---
 
-<section id="hero" class="relative min-h-screen max-md:min-h-[calc(100svh-5rem)] max-md:py-7 flex items-center justify-center">
+<section id="hero" class="relative min-h-[calc(100svh-5rem)] max-md:py-7 flex items-center justify-center">
   <!-- 背景エフェクト。上下の端は消えるようにぼかし、ヘッダーや次の節との間に線を出さない。
        はみ出しを切るのはここだけにする（section で切ると、アイコンの光まで切れる） -->
   <div class="hero-lights absolute inset-0 pointer-events-none overflow-hidden">
@@ -84,7 +84,7 @@ const profile = await fetchProfile();
   </div>
 
   <!-- スクロールインジケーター -->
-  <div class="hidden md:block absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float">
+  <div class="hidden md:block [@media(height<52rem)]:hidden absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float">
     <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
       <div class="w-1 h-3 bg-gradient-to-b from-cyan-400 to-transparent rounded-full mt-2 animate-pulse"></div>
     </div>

@@ -201,10 +201,13 @@ body {
   margin: 4rem 0;
 }
 
+/* 節へ飛んだとき、上に固定したヘッダーに見出しが隠れないようにする */
+html { scroll-padding-top: 4.5rem; }
+
 /* スマホでは区画どうしの間が 220px ほど空いて長くなるので詰める */
 @media (width < 48rem) {
   main > section[id]:not(#hero) { padding-block: 2.25rem 0.25rem; }
-  main > section[id] > .section-divider { margin: 2.25rem 0 0; }
+  main > :is(section[id], .opus-more) > .section-divider { margin: 2.25rem 0 0; }
   footer .section-divider { margin: 1.25rem 0; }
   /* 節の説明文。最後の行が「す。」だけになったり、「ソリューシ／ョン」と小さい字の前で折れたりしないように */
   main > section[id] { line-break: strict; }

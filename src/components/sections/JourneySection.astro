@@ -41,23 +41,24 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
 
 ---
 
-<section id="journey" class="py-20 relative">
+<section id="journey" class="relative">
   <div class="container mx-auto px-6">
     <!-- セクションタイトル -->
-    <div class="text-center mb-5 md:mb-16">
+    <div class="text-center mb-5 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Journey</h2>
-      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
+      <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto">
         日本各地を旅しながら出会った風景や自然を記録しています。<br>
         その土地にしかない空気感と光を求めて、今日も旅を続けてます！
       </p>
     </div>
 
+    <div class="home-body">
     <!-- 旅の帯。写真が目に入るように地方の一覧より先に置く。全部の旅を新しい順に横へ並べ、
          端まで行っても途切れないよう同じ並びを2周ぶん置く（1周目は複製で、読み上げとタブ移動から外す）。
          手でも横にスクロールでき、ふだんは時間で少しずつ左へ流れる（右から古い旅が出てくる）。動きは下の <script> -->
     {tripsByDate.length > 0 && (
-      <div class="mb-1 md:mb-8">
-        <div class="flex items-center justify-between gap-4 mb-1 md:mb-4">
+      <div class="mb-1">
+        <div class="flex items-center justify-between gap-4 mb-1">
           <h3 class="text-xl font-bold text-white">これまでの旅</h3>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" class="trip-reel-step glass rounded-full w-8 h-8 hidden sm:flex items-center justify-center text-gray-400 hover:text-cyan-400 transition-colors" data-step="-1" aria-label="前の旅へ">
@@ -75,7 +76,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
             </a>
           </div>
         </div>
-        <div class="trip-reel -mx-6 overflow-x-auto" data-trip-reel role="region" aria-label="これまでの旅（横にスクロールできます）">
+        <div class="trip-reel -mx-6 lg:mx-0 overflow-x-auto" data-trip-reel role="region" aria-label="これまでの旅（横にスクロールできます）">
           <!-- 上下の余白は、カーソルを乗せたカードが浮く分と影の分。横にスクロールする箱は上下もはみ出しを切るため（下の .trip-reel-track） -->
           <div class="trip-reel-track flex w-max gap-4 px-6">
             {[0, 1].map((copy) => (
@@ -96,33 +97,33 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
          以前は地方のグリッドの後ろにあり、スマホでは地方の9枚を全部送らないと届かず、その前に離れてしまうおそれがあった。
          旅の帯のすぐ下に移す。PC でも3枚が横一列のまま地方のグリッドと同じ幅に並ぶだけで崩れないので、
          幅で並びを変えずどの画面でも同じ順にする（2026-11-11 レビューで修正） -->
-    <div class="mb-4 md:mb-12 grid grid-cols-3 gap-2 md:gap-6">
-      <a href="/journey/trips/" class="glass rounded-2xl p-3 md:p-6 hover-lift relative flex items-center justify-between group">
+    <div class="mb-4 grid grid-cols-3 gap-2 md:gap-3.5">
+      <a href="/journey/trips/" class="glass rounded-2xl p-3 md:px-4 hover-lift relative flex items-center justify-between group">
         <div>
-          <div class="text-[0.9375rem] md:text-2xl font-bold gradient-text-cyan mb-1">旅の記録</div>
-          <div class="text-gray-400 text-xs md:text-sm"><span class="max-md:block">{trips.length}件の旅</span><span class="max-md:hidden">・</span><span class="max-md:block">{tripPostCount}件の投稿</span></div>
+          <div class="text-[0.9375rem] md:text-lg font-bold gradient-text-cyan mb-1">旅の記録</div>
+          <div class="text-gray-400 text-xs"><span class="max-md:block lg:max-xl:block">{trips.length}件の旅</span><span class="max-md:hidden lg:max-xl:hidden">・</span><span class="max-md:block lg:max-xl:block">{tripPostCount}件の投稿</span></div>
         </div>
-        <svg class="max-md:absolute max-md:top-3 max-md:right-1.5 w-4 h-4 md:w-6 md:h-6 text-gray-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="max-md:absolute max-md:top-3 max-md:right-1.5 w-4 h-4 md:w-5 md:h-5 text-gray-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </a>
 
-      <a href="/journey/pilgrimage/" class="glass rounded-2xl p-3 md:p-6 hover-lift relative flex items-center justify-between group border border-violet-500/20">
+      <a href="/journey/pilgrimage/" class="glass rounded-2xl p-3 md:px-4 hover-lift relative flex items-center justify-between group border border-violet-500/20">
         <div>
-          <div class="text-[0.9375rem] md:text-2xl font-bold gradient-text mb-1">聖地巡礼</div>
-          <div class="text-gray-400 text-xs md:text-sm"><span class="max-md:block">{workCount}作品</span><span class="max-md:hidden">・</span><span class="max-md:block">{workPostCount}件の投稿</span></div>
+          <div class="text-[0.9375rem] md:text-lg font-bold gradient-text mb-1">聖地巡礼</div>
+          <div class="text-gray-400 text-xs"><span class="max-md:block lg:max-xl:block">{workCount}作品</span><span class="max-md:hidden lg:max-xl:hidden">・</span><span class="max-md:block lg:max-xl:block">{workPostCount}件の投稿</span></div>
         </div>
-        <svg class="max-md:absolute max-md:top-3 max-md:right-1.5 w-4 h-4 md:w-6 md:h-6 text-gray-500 group-hover:text-violet-300 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="max-md:absolute max-md:top-3 max-md:right-1.5 w-4 h-4 md:w-5 md:h-5 text-gray-500 group-hover:text-violet-300 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </a>
 
-      <a href="/journey/themes/" class="glass rounded-2xl p-3 md:p-6 hover-lift relative flex items-center justify-between group">
+      <a href="/journey/themes/" class="glass rounded-2xl p-3 md:px-4 hover-lift relative flex items-center justify-between group">
         <div>
-          <div class="text-[0.9375rem] md:text-2xl font-bold gradient-text-cyan mb-1">テーマ</div>
-          <div class="text-gray-400 text-xs md:text-sm"><span class="max-md:block">{themes.length}のテーマ</span><span class="max-md:hidden">・</span><span class="max-md:block">{themePostCount}件の投稿</span></div>
+          <div class="text-[0.9375rem] md:text-lg font-bold gradient-text-cyan mb-1">テーマ</div>
+          <div class="text-gray-400 text-xs"><span class="max-md:block lg:max-xl:block">{themes.length}のテーマ</span><span class="max-md:hidden lg:max-xl:hidden">・</span><span class="max-md:block lg:max-xl:block">{themePostCount}件の投稿</span></div>
         </div>
-        <svg class="max-md:absolute max-md:top-3 max-md:right-1.5 w-4 h-4 md:w-6 md:h-6 text-gray-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="max-md:absolute max-md:top-3 max-md:right-1.5 w-4 h-4 md:w-5 md:h-5 text-gray-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </a>
@@ -158,7 +159,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
 
     <!-- 8地方＋海外のグリッド。47都道府県は増えないので畳まず、どの幅でも全部見せる（12/26 本人）。
          スマホでは見出しを左、バッジを右に置いて、縦に長くならないようにする -->
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3.5 lg:flex-1">
       {regions.map((region) => {
         const regionVisited = region.prefectures.filter(p => p.visited).length;
         const silhouette = silhouetteByRegion[region.name];
@@ -167,10 +168,10 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
           <div class="region-card glass rounded-2xl overflow-hidden hover-lift max-md:grid">
             <!-- ヘッダー。global.css がライトモードで bg-gradient-to-* を一色に、text-white を黒に
                  塗り替えるので、それらを使わず昼も夜も地方ごとの色と白文字のままにする -->
-            <div class={`region-head relative overflow-hidden bg-linear-to-r ${region.gradient} px-3 py-3 md:px-5 md:py-4 flex items-start md:items-center max-md:flex-col justify-between`}>
+            <div class={`region-head relative overflow-hidden bg-linear-to-r ${region.gradient} px-3 py-3 md:px-3.5 md:py-2.5 flex items-start md:items-center max-md:flex-col justify-between`}>
               {silhouette && (
                 <svg
-                  class="region-silhouette pointer-events-none absolute right-0 top-1/2 max-md:max-w-[88%] md:right-16 -translate-y-1/2 max-md:max-h-[88%] md:h-[118%]"
+                  class="region-silhouette pointer-events-none absolute right-0 top-1/2 max-md:max-w-[88%] md:right-1 -translate-y-1/2 max-md:max-h-[88%] md:h-[118%]"
                   style={`aspect-ratio: ${silW} / ${silH}`}
                   viewBox={silhouette.viewBox}
                   aria-hidden="true"
@@ -190,8 +191,8 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
 
             <!-- 都道府県バッジ。スマホ（1列の幅）では高さ約26px・間隔8pxで43個が並び押し間違えやすかったので、
                  md 未満だけ高さを36px以上にして間隔も広げる。md 以上（PC）は元のまま（2026-11-11 レビューで修正） -->
-            <div class="p-2.5 md:p-4 max-md:self-center">
-              <div class="grid grid-cols-3 gap-1.5 md:flex md:flex-wrap md:gap-2">
+            <div class="p-2.5 md:p-3 max-md:self-center">
+              <div class="grid grid-cols-3 gap-1.5 md:flex md:flex-wrap md:gap-1.5">
                 {region.prefectures.map((pref) => {
                   const count = postCountByPrefecture[pref.code] ?? 0;
                   const Tag = pref.visited ? 'a' : 'div';
@@ -201,7 +202,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
                     href={pref.visited ? `/journey/${pref.slug}/` : undefined}
                     title={pref.note ?? pref.name}
                   >
-                    <span class={`flex md:inline-flex items-center justify-center min-h-9 px-0.5 md:px-2.5 py-2 md:min-h-0 md:py-1 rounded-full text-xs font-medium transition-all ${
+                    <span class={`flex md:inline-flex items-center justify-center min-h-9 px-0.5 md:px-2 py-2 md:min-h-0 md:py-0.5 rounded-full text-xs font-medium transition-all ${
                       pref.visited ? `${badgeVisited} hover:bg-white/30` : badgeUnvisited
                     }`}>
                       {pref.shortName}
@@ -225,50 +226,32 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
         );
       })}
 
-      <!-- 9枠目は海外。投稿が出るまでは空のままリンクにしない。2列のときは1枚だけの行になるので横に広げる -->
+      <!-- 9枠目は海外。投稿が出るまでは空のままリンクにしない -->
       <!-- 宇宙から見た地球（右下から昇る）。背景は下の <style> の .overseas-earth -->
       <div
-        class="overseas-earth rounded-2xl overflow-hidden flex flex-col md:col-span-2 xl:col-span-1 cursor-default border border-sky-300/30 shadow-[0_0_28px_rgba(56,189,248,0.18)]"
+        class="overseas-earth rounded-2xl overflow-hidden flex flex-col cursor-default border border-sky-300/30 shadow-[0_0_28px_rgba(56,189,248,0.18)]"
         aria-disabled="true"
       >
-        <div class="px-3 py-3 md:px-5 md:py-4 flex items-center justify-between">
+        <div class="px-3 py-3 md:px-3.5 md:py-2.5 flex items-center justify-between">
           <div>
             <div class="text-sky-50 font-bold text-[0.8125rem] md:text-lg tracking-wide">海外</div>
             <div class="text-sky-100/70 text-xs tracking-[0.2em] uppercase max-md:hidden">Overseas</div>
           </div>
           <div class="text-right">
             <!-- 幅が狭いと地球の縁と重なるので下地を敷く -->
-            <div class="text-emerald-200 font-semibold text-xs md:text-sm rounded-full bg-[#060a1c]/70 backdrop-blur-sm px-2.5 py-0.5">準備中</div>
+            <div class="text-emerald-200 font-semibold text-xs md:text-sm rounded-full bg-[#060a1c]/70 backdrop-blur-sm px-2.5 py-0.5 whitespace-nowrap">準備中</div>
           </div>
-        </div>
-        <div class="max-md:hidden px-5 pb-4 flex-1 flex items-center justify-start gap-2 text-sky-100/60 min-h-[4.5rem]">
-          <svg
-            class="w-4 h-4 shrink-0"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-            <path d="M2 12h20" />
-          </svg>
-          <span class="text-xs">投稿はまだありません</span>
         </div>
       </div>
     </div>
 
     <!-- Instagram リンクバナー -->
-    <div class="mt-3 md:mt-12 text-center">
+    <div class="mt-3 md:mt-4 text-center">
       <a
         href="https://www.instagram.com/a_traveler_who_pursue_nature/"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex justify-between sm:inline-flex sm:justify-start max-w-full items-center gap-2 sm:gap-3 px-4 sm:px-8 py-3 md:py-4 glass rounded-2xl hover:bg-white/10 transition-colors group"
+        class="flex justify-between sm:inline-flex sm:justify-start max-w-full items-center gap-2 sm:gap-3 px-4 sm:px-8 py-3 glass rounded-2xl hover:bg-white/10 transition-colors group"
       >
         <svg class="w-6 h-6 shrink-0 text-pink-400 group-hover:text-pink-300 transition-colors" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
@@ -285,27 +268,28 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
     </div>
 
     <!-- 統計。見出しは狭い画面で「都道府 / 県」のように語の途中で折れたので、<wbr> の所でだけ折り返す（break-keep） -->
-    <div class="mt-3 md:mt-10 grid grid-cols-4 gap-2 md:gap-6">
-      <div class="text-center glass px-1 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{visitedCount}</div>
-        <p class="text-gray-300 text-xs md:text-sm break-keep">訪問済み<wbr />都道府県</p>
+    <div class="mt-3 md:mt-4 grid grid-cols-4 gap-2 md:gap-3.5">
+      <div class="text-center glass px-1 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text-cyan">{visitedCount}</div>
+        <p class="text-gray-300 text-xs break-keep">訪問済み<wbr />都道府県</p>
       </div>
-      <div class="text-center glass px-1 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text md:mb-2">{totalCount - visitedCount}</div>
-        <p class="text-gray-300 text-xs md:text-sm break-keep">まだ見ぬ<wbr />土地</p>
+      <div class="text-center glass px-1 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text">{totalCount - visitedCount}</div>
+        <p class="text-gray-300 text-xs break-keep">まだ見ぬ<wbr />土地</p>
       </div>
-      <div class="text-center glass px-1 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{visitedRegionCount}</div>
+      <div class="text-center glass px-1 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text-cyan">{visitedRegionCount}</div>
         <!-- 「訪問済み地方」から改名（上の visitedRegionCount のコメント）。390px 幅のタイルでも6文字で1行に収まる（2026-11-11 レビューで修正） -->
-        <p class="text-gray-300 text-xs md:text-sm break-keep">制覇した<wbr />地方</p>
+        <p class="text-gray-300 text-xs break-keep">制覇した<wbr />地方</p>
       </div>
-      <div class="text-center glass px-1 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text md:mb-2">{postCount}</div>
-        <p class="text-gray-300 text-xs md:text-sm break-keep">記録した<wbr />投稿</p>
+      <div class="text-center glass px-1 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text">{postCount}</div>
+        <p class="text-gray-300 text-xs break-keep">記録した<wbr />投稿</p>
       </div>
     </div>
     <!-- 投稿は Instagram から毎日取り込む（journey-sync.yml）。タイルの中に入れると高さがそろわなかったので、統計の下に置く（本人の指示） -->
-    <p class="mt-2 md:mt-4 text-center text-gray-400 text-xs break-keep">※ 投稿数は1日ごとに<wbr />自動で更新されます</p>
+    <p class="mt-2 text-center text-gray-400 text-xs break-keep">※ 投稿数は1日ごとに<wbr />自動で更新されます</p>
+    </div>
   </div>
 
   <!-- セクション区切り線 -->
@@ -318,6 +302,8 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
   .region-silhouette {
     opacity: 0.3;
   }
+  /* 3列では名前や数と重なるので、少し薄くする */
+  @media (width >= 48rem) { .region-silhouette { opacity: 0.22; } }
   .region-silhouette path {
     fill: #fff;
     stroke: #fff;

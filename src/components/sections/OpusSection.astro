@@ -4,16 +4,9 @@ import { cmsImage, fetchAllOpus, generateSlug, getCategoryColor } from '../../li
 import type { Opus } from '../../lib/microcms';
 import Fold from '../Fold.astro';
 import FoldPanel from '../FoldPanel.astro';
-import GameSNS from '../GameSNS.astro';
 import WorkLinks from '../WorkLinks.astro';
 import WorkName from '../WorkName.astro';
 import WorkRow from '../WorkRow.astro';
-
-// 開発用のアカウント（ゲーム用は microCMS にあり、Games に出す）
-const devSNS = [
-  { fieldId: 'devSNS', sns: ['Twitter'], link: 'https://x.com/140rium' },
-  { fieldId: 'devSNS', sns: ['Youtube'], link: 'https://www.youtube.com/@short_rium' },
-];
 
 let opus: Opus[] = [];
 let allCategories: string[] = [];
@@ -53,26 +46,27 @@ const isWide = (img?: { width?: number; height?: number }) => !img?.width || !im
 const getGridColumns = (itemCount: number) => {
   if (itemCount === 1) return 'grid-cols-1';
   if (itemCount === 2) return 'grid-cols-1 md:grid-cols-2';
-  if (itemCount === 3) return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+  if (itemCount === 3) return 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3';
   if (itemCount === 4) return 'grid-cols-1 md:grid-cols-2';
-  return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+  return 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3';
 };
 ---
 
-<section id="opus" class="py-20 relative">
+<section id="opus" class="relative">
   <div class="container mx-auto px-6">
     <!-- セクションタイトル -->
-    <div class="text-center mb-5 md:mb-12">
+    <div class="text-center mb-5 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Opus</h2>
-      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
+      <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto">
         これまでに手がけた主要な開発プロジェクトをご紹介します。<br class="max-md:hidden">
         技術選定から実装まで、一貫してこだわり抜いて制作しています。
       </p>
     </div>
 
+    <div class="home-body">
     <!-- カテゴリーフィルター。スマホでは線画と件数の付いたタイルにし、選んだ1種類だけを見せる（縦に6枚積むと長すぎる） -->
     {allCategories.length > 0 && (
-      <div class="mb-4 md:mb-8 text-center">
+      <div class="mb-4 md:mb-5 text-center">
         <div class="filter-tiles flex flex-wrap justify-center gap-3">
           <button
             class="max-md:hidden px-4 py-2 bg-white/10 text-white rounded-full text-sm font-medium transition-all hover:bg-white/20 cursor-pointer category-filter-btn active-filter"
@@ -106,7 +100,7 @@ const getGridColumns = (itemCount: number) => {
     )}
 
     <!-- プロジェクトグリッド -->
-    <div class={`opus-grid grid grid-flow-dense ${getGridColumns(visibleOpus.length)} gap-4 md:gap-6`} data-phone-first={phoneFirst}>
+    <div class={`opus-grid grid grid-flow-dense ${getGridColumns(visibleOpus.length)} gap-4 lg:gap-3.5 lg:flex-1`} data-phone-first={phoneFirst}>
       {visibleOpus.map((project) => {
         const look = lookOf(project.title);
         const works = project.relatedLinks.map((link, i) => ({
@@ -123,7 +117,7 @@ const getGridColumns = (itemCount: number) => {
 
         return (
           <>
-          <div class:list={['glass tinted rounded-2xl p-4 flex flex-col opus-project-card', !project.category.includes(phoneFirst) && 'max-md:hidden']} data-categories={project.category.join(',')} style={`--ac: ${look.ac}`}>
+          <div class:list={['glass tinted rounded-2xl p-4 lg:p-3.5 flex flex-col opus-project-card', !project.category.includes(phoneFirst) && 'max-md:hidden']} data-categories={project.category.join(',')} style={`--ac: ${look.ac}`}>
             <div class="flex items-center gap-3 mb-3">
               <span class="tinted-icon">
                 <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={look.icon}></path></svg>
@@ -155,7 +149,7 @@ const getGridColumns = (itemCount: number) => {
           </div>
           {rest.length > 0 && (
             <FoldPanel id={`fold-${project.id}`} title={project.title} summary={`ほか${rest.length}件`} ac={look.ac} data-categories={project.category.join(',')}>
-              <ul class="grid gap-1 md:gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+              <ul class="grid gap-1 md:gap-x-8 md:grid-cols-2 xl:grid-cols-3">
                 {rest.map((work, i) => (
                   <li class="work-row fold-item" style={`--i: ${i}`}><WorkRow work={work} /></li>
                 ))}
@@ -166,85 +160,9 @@ const getGridColumns = (itemCount: number) => {
         );
       })}
     </div>
-
-    <!-- 全体像への案内 -->
-    <div class="mt-3 md:mt-8">
-      <div class="glass rounded-2xl p-4 md:p-8">
-        <h3 class="text-white font-semibold md:text-lg mb-1 md:mb-3">ここに載せているのは一部です</h3>
-        <p class="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6">
-          <span class="max-md:hidden">このセクションで紹介しているのは、意図や過程まで書き残しておきたい作品です。</span>実際には100を超えるリポジトリを公開していて、公開中のサービスもここに並んでいるものだけではありません。<span class="max-md:hidden">全体を見たい場合は次の2つをどうぞ。</span>
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-4">
-          <a
-            href="https://opulse-monitor.torifo.deno.net/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="glass rounded-xl px-4 py-3 md:p-5 hover-lift block group border border-cyan-400/20"
-          >
-            <div class="flex items-center gap-2 mb-1 md:mb-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-white font-medium">opulse — 稼働モニター</span>
-            </div>
-            <p class="text-gray-300 text-xs leading-relaxed mb-1 md:mb-3">
-              公開中のリポジトリの稼働・更新状況を1画面で見るために自作したダッシュボードです。<span class="max-md:hidden">時刻と天候で背景が変わります。ポートフォリオとは別のインフラ（Deno Deploy）に置いてあるので、こちらのサーバーが落ちていても見られます。</span>
-            </p>
-            <span class="inline-flex items-center gap-1 text-xs text-cyan-300 group-hover:text-cyan-200 transition-colors">
-              opulse-monitor.torifo.deno.net
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </span>
-          </a>
-
-          <a
-            href="https://github.com/torifo?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="glass rounded-xl px-4 py-3 md:p-5 hover-lift block group border border-white/10"
-          >
-            <div class="flex items-center gap-2 mb-1 md:mb-2">
-              <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              <span class="text-white font-medium">リポジトリ一覧</span>
-            </div>
-            <p class="text-gray-300 text-xs leading-relaxed mb-1 md:mb-3">
-              作りかけのものや習作も含めて、公開しているコードはすべてここにあります。<span class="max-md:hidden">デザイン習作やアニメーションの実装など、単体では作品として並べていないものも多くあります。</span>
-            </p>
-            <span class="inline-flex items-center gap-1 text-xs text-gray-300 group-hover:text-white transition-colors">
-              github.com/torifo?tab=repositories
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </span>
-          </a>
-        </div>
-      </div>
     </div>
-
-    <!-- 統計情報。スマホでは縦に3つ積んで長くなっていたので、どの幅でも3列に並べる（2026-11-11 レビューで修正）。
-         390px では1枠の内側が約90pxしかないので、文字と余白を小さくし、見出しは <wbr> の所でだけ折り返す（break-keep）。
-         それでも入らない320px級の幅では、はみ出す代わりに語の途中で折る（wrap-anywhere）。数え方は変えていない -->
-    <div class="mt-3 md:mt-8 grid grid-cols-3 gap-3 md:gap-8">
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{opus.length}</div>
-        <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">開発<wbr />プロジェクト</p>
-      </div>
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text md:mb-2">{allCategories.length}</div>
-        <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">技術<wbr />カテゴリ</p>
-      </div>
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{opus.reduce((acc, project) => acc + project.relatedLinks.length, 0)}</div>
-        <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">関連<wbr />サービス</p>
-      </div>
-    </div>
-
-    <GameSNS snsItems={devSNS} title="関連SNS" description="作品のお知らせと紹介動画" />
   </div>
 
-  <!-- セクション区切り線 -->
-  <div class="section-divider"></div>
 </section>
 
 <script is:inline>
@@ -274,6 +192,7 @@ const getGridColumns = (itemCount: number) => {
         }
 
         // カードの表示/非表示を切り替え
+        document.querySelector('.opus-grid').toggleAttribute('data-filtered', selectedCategory !== 'all');
         projectCards.forEach(function(card) {
           card.classList.remove('max-md:hidden'); // 組み立てのときに付けた、スマホの最初の1種類だけを見せる印
           if (selectedCategory === 'all') {
@@ -283,6 +202,14 @@ const getGridColumns = (itemCount: number) => {
             card.style.display = categories.includes(selectedCategory) ? '' : 'none';
           }
         });
+
+        // 768px 以上では、選んだ種類の残りの作品を開いて右に並べる（下の style の data-filtered）。All に戻したら畳む
+        if (window.matchMedia('(width >= 48rem)').matches) {
+          document.querySelectorAll('.opus-grid .fold').forEach(function(fold) {
+            const want = selectedCategory !== 'all' && fold.closest('[data-categories]').style.display !== 'none';
+            if ((fold.getAttribute('aria-expanded') === 'true') !== want) fold.click();
+          });
+        }
       });
     });
 
@@ -315,10 +242,21 @@ const getGridColumns = (itemCount: number) => {
   .work-lead-image { transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   .work-lead:hover .work-lead-image { scale: 1.04; }
   @media (width >= 48rem) { .work-lead-media { min-height: 11rem; } }
+  @media (width >= 64rem) { .work-lead-media { min-height: 9rem; } .work-row :global(.work-thumb) { width: 4.75rem !important; } }
   /* 種類を選び直すと、選んだカードが下から浮かぶ */
   @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
     .opus-project-card { animation: work-in 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes work-in { from { opacity: 0; translate: 0 0.75rem; } }
+  }
+
+  /* 1種類に絞ったら、代表のカードの右に残りの作品を並べる（1枚だけが引き伸ばされたり、右が空いたりしないように） */
+  @media (width >= 48rem) {
+    .opus-grid[data-filtered] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+    .opus-grid[data-filtered] :global(.fold) { display: none; }
+    .opus-grid[data-filtered] .work-lead { flex: none; }
+    .opus-grid[data-filtered] .work-lead-media { flex: none; aspect-ratio: 16 / 10; }
+    .opus-grid[data-filtered] :global(.fold-panel) { grid-column: auto; }
+    .opus-grid[data-filtered] :global(.fold-panel ul) { grid-template-columns: minmax(0, 1fr); }
   }
 
   .work-row {

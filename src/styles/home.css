@@ -1,0 +1,63 @@
+/* トップの節の並び。
+   768px 以上は節の間を詰める。1024px 以上は About と Skills、Opus と Articles、Journey と Games を横に組む。
+   組にした節は、見出しの高さをそろえ、その下の中身も同じ高さで始まり同じ高さで終わる（subgrid） */
+.home { line-break: strict; } /* 小さい仮名や「ー」を行の頭に置かない */
+.home h2 + p { text-wrap: balance; }
+
+@media (width < 64rem) {
+  .home-body { display: contents; }
+}
+
+@media (width >= 48rem) {
+  .home > section:not(#hero) { padding-top: 2.5rem; }
+  .home .section-divider { margin: 2.75rem 0 0; }
+}
+
+@media (48rem <= width < 64rem) {
+  .home > .opus-more { padding-top: 1rem; }
+}
+
+@media (width < 48rem) {
+  .home > .opus-more { padding-top: 0.75rem; }
+}
+
+@media (width >= 64rem) {
+  .home {
+    /* 左右の端を、ヘッダーとフッターの container（px-6）にそろえる */
+    --home-width: 64rem;
+    display: grid;
+    grid-template-columns: minmax(1.5rem, 1fr) repeat(24, minmax(0, calc((var(--home-width) - 3rem) / 24))) minmax(1.5rem, 1fr);
+  }
+  .home > #hero { grid-column: 1 / -1; }
+  .home > section:not(#hero) {
+    display: grid;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    padding-top: 3.25rem;
+  }
+  .home > section:not(#hero) > .container {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    max-width: none;
+    padding: 0;
+  }
+  .home-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .home .section-divider { display: none; }
+
+  .home > #about { grid-area: 2 / 2 / span 2 / span 10; }
+  .home > #skills { grid-area: 2 / 12 / span 2 / span 14; }
+  .home > #opus { grid-area: 4 / 2 / span 2 / span 17; }
+  .home > #articles { grid-area: 4 / 19 / span 2 / span 7; }
+  .home > .opus-more { grid-area: 6 / 2 / auto / span 24; padding-top: 0.875rem; }
+  .home > .opus-more > .container { max-width: none; padding: 0; }
+  .home > #journey { grid-area: 7 / 2 / span 2 / span 14; }
+  .home > #games { grid-area: 7 / 16 / span 2 / span 10; }
+  .home > :is(#about, #opus, #journey) { padding-right: 1.5rem; }
+}
+@media (width >= 80rem) { .home { --home-width: 80rem; } }
+@media (width >= 96rem) { .home { --home-width: 96rem; } }

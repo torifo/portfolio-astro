@@ -39,7 +39,7 @@ portfolio-astro/
 │   │   ├── WorkRow・WorkName・WorkLinks  # 作品の一覧の行・題・リンク
 │   │   ├── GameSNS.astro             # 関連 SNS のカード（Games と Opus）
 │   │   ├── Footer.astro
-│   │   ├── sections/                 # トップの節（Hero・About・Skills・Opus・Articles・Journey・Games）
+│   │   ├── sections/                 # トップの節（Hero・About・Skills・Opus・Articles・Journey・Games）。OpusMore は Opus の下の案内と数
 │   │   └── journey/
 │   │       ├── TripTimeline.astro        # 旅のページの写真。日ごと・投稿順に並べ、選んだ写真を大きく見せる
 │   │       ├── PostGrid.astro            # 投稿の一覧（県・聖地巡礼・テーマ）
@@ -56,7 +56,9 @@ portfolio-astro/
 │   │   ├── prefecture-maps.json      # 県の形とエリア（build_municipality_maps.py が作る）
 │   │   └── region-silhouettes.json   # 地方の形（build_region_silhouettes.py が作る）
 │   ├── layouts/Layout.astro
-│   └── styles/global.css             # 昼の画面の色の上書きもここ
+│   └── styles/
+│       ├── global.css                # 昼の画面の色の上書きもここ
+│       └── home.css                  # トップの並び（1024px 以上で節を 2 つずつ横に組む）
 ├── public/journey/
 │   ├── thumbs/                       # 投稿のサムネ（480px の webp）
 │   ├── large/                        # 旅のページの大きい写真（1080px の webp）

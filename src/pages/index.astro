@@ -6,20 +6,23 @@ import HeroSection from '../components/sections/HeroSection.astro';
 import AboutSection from '../components/sections/AboutSection.astro';
 import SkillsSection from '../components/sections/SkillsSection.astro';
 import OpusSection from '../components/sections/OpusSection.astro';
+import OpusMore from '../components/sections/OpusMore.astro';
 import ArticlesSection from '../components/sections/ArticlesSection.astro';
 import JourneySection from '../components/sections/JourneySection.astro';
 import GamesSection from '../components/sections/GamesSection.astro';
+import '../styles/home.css';
 ---
 
 <Layout title="Toriforium Portfolio - Astro製ポートフォリオサイト | ゲーム・開発・旅の軌跡">
   <Header />
   
   <!-- メインコンテンツ -->
-  <main class="pt-20 relative z-10">
+  <main class="home pt-20 relative z-10">
     <HeroSection />
     <AboutSection />
     <SkillsSection />
     <OpusSection />
+    <OpusMore />
     <ArticlesSection />
     <JourneySection />
     <GamesSection />

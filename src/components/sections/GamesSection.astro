@@ -75,19 +75,20 @@ const allSNS = games.reduce((acc, game) => {
 }, [] as { fieldId: string; sns: string[]; link: string; icon?: { url: string; height: number; width: number; }[]; }[]);
 ---
 
-<section id="games" class="py-20 relative">
+<section id="games" class="relative">
   <div class="container mx-auto px-6">
     <!-- セクションタイトル -->
-    <div class="text-center mb-5 md:mb-16">
+    <div class="text-center mb-5 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Games</h2>
-      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
-        プレイしているゲームと関連アカウントを共有します。<br class="max-md:hidden">
-        ゲームを通じてコミュニティとつながり、新しい体験を楽しんでいます。
+      <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto">
+        <span class="md:block">プレイしているゲームと関連アカウントを共有します。</span>
+        <span class="md:inline-block">ゲームを通じてコミュニティとつながり、</span><span class="md:inline-block">新しい体験を楽しんでいます。</span>
       </p>
     </div>
 
+    <div class="home-body">
     <!-- ゲームグリッド。スマホでも2列に並べ、公式サイトへのリンクは下端でそろえる -->
-    <div class="grid grid-cols-2 gap-3 md:gap-8">
+    <div class="grid grid-cols-2 gap-3 md:gap-3.5 lg:flex-1">
       {games.map((game, index) => {
         const colorPattern = colorPatterns[index % colorPatterns.length];
         const gameIcon = game.gameIcon?.[0];
@@ -109,22 +110,22 @@ const allSNS = games.reduce((acc, game) => {
         const isLightImage = game.tags.includes('Yostar');
         
         return (
-          <div class="glass rounded-2xl overflow-hidden hover-lift group max-md:flex max-md:flex-col">
+          <div class="glass rounded-2xl overflow-hidden hover-lift group flex flex-col">
             <div class="relative overflow-hidden">
               <div
-                class={`game-card-media w-full h-28 md:h-48 ${backgroundStyle ? '' : `bg-gradient-to-br ${colorPattern}`} flex items-center justify-center relative`}
+                class={`game-card-media w-full h-28 md:h-36 lg:h-44 ${backgroundStyle ? '' : `bg-gradient-to-br ${colorPattern}`} flex items-center justify-center relative`}
                 style={backgroundStyle}
               >
                 {backgroundStyle && !isLightImage && (
                   <div class="absolute inset-0 bg-black/40"></div>
                 )}
                 <div class={`text-white text-center relative z-10 ${isLightImage ? 'rounded-2xl bg-black/60 px-2 md:px-6 py-2' : ''}`}>
-                  <div class="w-12 h-12 md:w-16 md:h-16 mx-auto mb-1.5 md:mb-2 bg-white/20 rounded-2xl flex items-center justify-center">
+                  <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-1.5 md:mb-2 bg-white/20 rounded-2xl flex items-center justify-center">
                     {gameIcon ? (
                       <img
                         src={cmsImage(gameIcon.url, { w: 64, h: 64 })}
                         alt={`${game.title}アイコン`}
-                        class="w-10 h-10 md:w-14 md:h-14 rounded-xl object-cover"
+                        class="w-10 h-10 md:w-12 md:h-12 rounded-xl object-cover"
                         loading="lazy"
                         decoding="async"
                       />
@@ -153,10 +154,10 @@ const allSNS = games.reduce((acc, game) => {
                 </div>
               </div>
             </div>
-            <div class="p-3 md:p-6 max-md:flex-1">
-              <h3 class="max-md:sr-only text-xl font-bold text-white mb-2">{game.title}</h3>
+            <div class="p-3 md:p-4 flex-1">
+              <h3 class="max-md:sr-only text-lg font-bold text-white mb-1.5">{game.title}</h3>
               {game.account.length > 0 && (
-                <div class="space-y-1 md:space-y-2 mb-2 md:mb-4">
+                <div class="space-y-1 mb-2 md:mb-3">
                   {game.account.map((acc) => (
                     <>
                       <div class="flex justify-between text-sm">
@@ -183,16 +184,16 @@ const allSNS = games.reduce((acc, game) => {
                   ))}
                 </div>
               )}
-              <div class="flex flex-wrap gap-1 md:gap-2">
+              <div class="flex flex-wrap gap-1 md:gap-1.5">
                 {game.tags.map((tag) => (
-                  <span class={`px-1.5 md:px-3 py-0.5 md:py-1 ${getTagColor(tag)} rounded-full text-[0.6875rem] md:text-xs`}>
+                  <span class={`px-1.5 md:px-2.5 py-0.5 ${getTagColor(tag)} rounded-full text-[0.6875rem] md:text-xs`}>
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
             <!-- 公式サイトリンクをカード下部にも追加 -->
-            <div class="px-3 md:px-6 pb-1 md:pb-6 text-center">
+            <div class="px-3 pb-1 md:pb-4 text-center">
               <a
                 href={game.officialUrl}
                 target="_blank"
@@ -212,19 +213,20 @@ const allSNS = games.reduce((acc, game) => {
 
     <!-- ゲーム統計（データから算出する値だけを表示。プレイ時間・SNS数は撤去: 2026-11-11 レビューで修正）。
          見出しの「ゲーム」は節の中なので省く（スマホで「ゲームアカウン／ト数」と語の途中で折れた） -->
-    <div class="mt-3 md:mt-8 grid grid-cols-2 gap-3 md:gap-6 max-w-xl mx-auto">
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{games.length}</div>
+    <div class="mt-3 md:mt-4 lg:mt-3.5 grid grid-cols-2 gap-3 md:gap-3.5">
+      <div class="text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text-cyan">{games.length}</div>
         <p class="text-gray-300 text-xs md:text-sm break-keep">タイトル数</p>
       </div>
-      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
-        <div class="text-xl md:text-3xl font-bold gradient-text md:mb-2">{games.reduce((acc, game) => acc + game.account.length, 0)}</div>
+      <div class="text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
+        <div class="text-xl md:text-2xl font-bold gradient-text">{games.reduce((acc, game) => acc + game.account.length, 0)}</div>
         <p class="text-gray-300 text-xs md:text-sm break-keep">アカウント数</p>
       </div>
     </div>
 
     <!-- 共通SNSセクション -->
     <GameSNS snsItems={allSNS} />
+    </div>
   </div>
 </section>
 
