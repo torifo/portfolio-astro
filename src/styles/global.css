@@ -308,6 +308,10 @@ body.light-mode .text-violet-300 {
   color: #5b21b6 !important;
 }
 
+/* 日の出・日没の時刻（ThemeToggle.astro と Header.astro の3か所）。#about・#opus の札と同じ濃い色 */
+body.light-mode [id^="sunriseTime"] { color: #9a3412 !important; }
+body.light-mode [id^="sunsetTime"] { color: #6b21a8 !important; }
+
 body.light-mode .text-amber-200 {
   color: #92400e !important;
 }
