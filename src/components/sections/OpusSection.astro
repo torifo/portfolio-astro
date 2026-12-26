@@ -20,6 +20,8 @@ try {
 
 // グリッドにはrelatedLinksがあるもののみ表示（Application等はフィルターには出るがグリッドに含めない）
 const visibleOpus = opus.filter(item => item.relatedLinks.length > 0);
+// 数だけを出すと、作ったものがそれで全部に見えるので、どこでも「紹介」と付けて出す（12/26 本人）
+const workCount = visibleOpus.reduce((sum, item) => sum + item.relatedLinks.length, 0);
 
 // 種類ごとの色（絞り込みの札と同じ色相）と線画。microCMS の作品名（title）で引く
 // 各カードで見せる作品は、大きな画像の1つと横並びの行の1つだけで、残りは畳む（12/26 本人）。
@@ -58,7 +60,7 @@ const getGridColumns = (itemCount: number) => {
     <div class="text-center mb-5 md:mb-7">
       <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Opus</h2>
       <p class="text-gray-400 md:text-lg lg:text-base max-w-2xl mx-auto">
-        これまでに手がけた主要な開発プロジェクトをご紹介します。<br class="max-md:hidden">
+        これまでにつくった中から、{workCount}件を選んで紹介しています。<br class="max-md:hidden">
         技術選定から実装まで、一貫してこだわり抜いて制作しています。
       </p>
     </div>
@@ -88,7 +90,7 @@ const getGridColumns = (itemCount: number) => {
               {project && (
                 <span class="md:hidden flex items-center justify-between w-full" aria-hidden="true">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={lookOf(project.title).icon}></path></svg>
-                  <span class="text-base font-bold tabular-nums">{project.relatedLinks.length}</span>
+                  <span class="text-xs">紹介<span class="ml-0.5 text-base font-bold tabular-nums">{project.relatedLinks.length}</span></span>
                 </span>
               )}
               {category}
@@ -122,8 +124,10 @@ const getGridColumns = (itemCount: number) => {
               <span class="tinted-icon">
                 <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={look.icon}></path></svg>
               </span>
-              <h3 class="flex-1 min-w-0 text-lg font-bold text-white leading-snug">{project.title}</h3>
-              <span class="tinted-text text-2xl font-bold tabular-nums shrink-0" aria-label={`${works.length}件`}>{works.length}</span>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-lg font-bold text-white leading-snug">{project.title}</h3>
+                <p class="tinted-text text-xs font-semibold tabular-nums">{works.length}件を紹介</p>
+              </div>
             </div>
 
             <div class="work-lead relative flex-1 flex flex-col rounded-xl overflow-hidden">
