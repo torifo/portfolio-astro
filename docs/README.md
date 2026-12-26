@@ -40,7 +40,7 @@
 
 - **[DEPLOYMENT.md](./deployment/DEPLOYMENT.md)** - デプロイ手順とワークフロー
   - main への push で本番が入れ替わる仕組み（GitHub Actions）
-  - Journey の同期（毎日 Instagram の新着を取り込んで PR にし、場所を書いた投稿は自動マージ）と、同期では更新されない県のページの地図
+  - Journey の同期（毎日 Instagram の新着を取り込んで PR にし、場所を書いた投稿は自動マージ）と、同期で一緒に更新される県のページの地図
   - 必要な GitHub Secrets とリポジトリ設定
   - 存在しない URL の 404
   - push 前に手元で CI と同じビルドを再現する方法

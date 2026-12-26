@@ -12,6 +12,7 @@ Journey（Instagram 連携）の都道府県判定に使う参照データ。い
 | `places.json` | 地名 98,320件・索引語 88,801語・県境またぎ 886件 | `scripts/ontology/build_places.py`（30〜40分・県ごとキャッシュで再開可） |
 | `places.json.gz` | 上の圧縮版。**Git に入っているのはこちら** | `places.json` を作り直したら `gzip -kf places.json`（`build_places.py` は作らない） |
 | `prefectures.geojson` | 県境ポリゴン 1,253個。GPS から県を引く。トップの地方シルエットの元にもなる | 下記 |
+| `municipality-shapes.json.gz` | 市区町村の形 1,747個（政令指定都市は市にまとめ、約50mに簡略化、約400m未満の岩礁は捨てる）。投稿の座標から市区町村を引くのと、県のページの地図に使う | 下記 |
 
 `places.json`（11.7MB）は `.git/info/exclude` で外してあり、無ければ `scripts/journey/gazetteer.py` が
 `places.json.gz` を読む。GitHub Actions の Journey 同期はこちらを使う。`places.json` を作り直したら
@@ -53,20 +54,20 @@ python3 scripts/journey/build_region_silhouettes.py   # → src/lib/region-silho
 
 ## 県のページの地図（投稿した場所）
 
-県のページの「投稿した場所」は、上と同じ N03 の zip に入っている**市区町村**の GeoJSON から作る。
+市区町村の形（`municipality-shapes.json.gz`）は、上と同じ N03 の zip に入っている**市区町村**の GeoJSON（553MB）から作る。
+N03 の版を上げるときだけ流す。
 
 ```bash
 cd ~/dev/data/kokudo
 unzip -o N03-20260101_GML.zip N03-20260101.geojson
 
 cd ~/dev/web/portfolio-astro
-python3 scripts/journey/build_municipality_maps.py ~/dev/data/kokudo/N03-20260101.geojson   # --report で決まらない投稿を出す
+python3 scripts/journey/build_municipality_maps.py --shapes ~/dev/data/kokudo/N03-20260101.geojson
 ```
 
-- 出力は `data/journey/post_municipalities.json`（投稿ID → 市区町村コード）と `src/lib/prefecture-maps.json`
-  （訪問済みの県ごとの県境とエリア）。撮影地の座標は公開しないので、市区町村に丸めたものだけを置く
-- `data/journey/gps.json`（Git に入っていない）を読むので、手元でしか動かない。Journey の同期では流れないため、
-  新しい投稿はこれを流してコミットするまで地図に入らない
+- `build_municipality_maps.py` は `journey:build` の最後に流れ、`data/journey/post_municipalities.json`（投稿ID → 市区町村コード）と
+  `data/journey/prefecture_maps.json`（訪問済みの県ごとの県境とエリア）を書く。撮影地の座標は公開しないので、市区町村に丸めたものだけを置く
+- `data/journey/gps.json`（Git に入っていない）が無い環境では、前に決まった市区町村を引き継ぎ、新しい投稿だけを決める
 - 座標の無い投稿は本文の地名・名所・短いタグから市区町村を引く（名所は `places.json(.gz)` の地名で探す）。
   名所の座標が `data/journey/place_coords.json` に無ければ Wikidata に問い合わせ、このファイルを書き換える
 - 政令指定都市の区は市にまとめ、東京23区は区のまま。エリアの中心は `data/journey/area_hubs.json`（人が書く）

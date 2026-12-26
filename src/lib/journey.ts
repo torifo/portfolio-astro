@@ -17,7 +17,7 @@ import highlightData from '../../data/journey/trip_highlights.json';
 import workCoverData from '../../data/journey/work_covers.json';
 import workLinkData from '../../data/journey/work_links.json';
 import postMunicipalityData from '../../data/journey/post_municipalities.json';
-import prefectureMapData from './prefecture-maps.json';
+import prefectureMapData from '../../data/journey/prefecture_maps.json';
 
 export interface Prefecture {
   code: string;

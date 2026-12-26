@@ -385,15 +385,14 @@ API が本文を空で返した投稿は上書きせずに飛ばし、一覧に�
 
 ### 新しい投稿が県のページの「投稿した場所」に出ない
 
-地図は同期では更新されない。投稿 → 市区町村（`data/journey/post_municipalities.json`）と、県の形・エリア
-（`src/lib/prefecture-maps.json`）は `scripts/journey/build_municipality_maps.py` が作り、`gps.json` を読むので手元でしか動かない。
-新しい投稿は、手元で次を流してコミットするまで地図に入らない（投稿の一覧には出る）。
+地図は同期で更新されるが、Actions では外に問い合わせないので、市区町村名が書いていない投稿（駅名だけなど）は決まらないことがある
+（投稿の一覧には出る）。日付の行に `2025-10-14 群馬（みなかみ）` のように書くと決まる。決まらなかった投稿は、手元で次を流して
+コミットすると入る。
 
 ```bash
-python3 scripts/journey/build_municipality_maps.py ~/dev/data/kokudo/N03-20260101.geojson --report
+python3 scripts/journey/build_municipality_maps.py --report
 ```
 
-- 入力の N03 市区町村 GeoJSON（リポジトリの外）の用意は [data/ontology/README.md](../../data/ontology/README.md)
 - 座標の無い投稿は、本文の地名・名所・短いタグから市区町村を引く。`--report` は決まらなかった投稿を出す
 - 名所の座標が `data/journey/place_coords.json` に無ければ Wikidata に問い合わせて、このファイルを書き換える
 - エリアの中心は `data/journey/area_hubs.json`（県コードごとの `hubs`・`radiusKm`）。変えたらこのスクリプトを流し直す

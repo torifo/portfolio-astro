@@ -53,7 +53,6 @@ portfolio-astro/
 │   │   ├── microcms.ts               # data/microcms/*.json を読む
 │   │   ├── journey.ts                # data/journey/*.json を読む
 │   │   ├── reel.ts                   # 流れる帯の動き
-│   │   ├── prefecture-maps.json      # 県の形とエリア（build_municipality_maps.py が作る）
 │   │   └── region-silhouettes.json   # 地方の形（build_region_silhouettes.py が作る）
 │   ├── layouts/Layout.astro
 │   └── styles/
@@ -161,17 +160,17 @@ npm run journey:build
 # 文字だけの県判定の精度を測る（判定の規則を変える前に --save、変えた後に --compare）
 python3 scripts/journey/eval_resolve.py
 
-# 県のページの「投稿した場所」の地図を作り直す（gps.json と N03 の市区町村 GeoJSON が要る。手元でだけ動く）
-python3 scripts/journey/build_municipality_maps.py ~/dev/data/kokudo/N03-20260101.geojson   # --report で決まらない投稿を出す
+# 県のページの「投稿した場所」の地図だけを作り直す（journey:build の最後にも流れる）
+python3 scripts/journey/build_municipality_maps.py   # --report で決まらない投稿を出す
 ```
 
 撮影地の座標（`data/journey/gps.json`）は公開しないため Git に入れていない。Actions など
 座標が無い環境では、GPS で決まった判定を前回の結果から引き継ぐ（座標がある環境と結果は同じ）。
-**「投稿した場所」の地図だけは引き継がない。** 投稿 → 市区町村（`data/journey/post_municipalities.json`）と
-県の形・エリア（`src/lib/prefecture-maps.json`）は上の `build_municipality_maps.py` が作り、同期にも
-`journey:build` にも入っていないため、新しい投稿はこれを手元で流してコミットするまで地図に入らない。
-座標の無い投稿は本文の地名・名所・短いタグから市区町村を引き、名所の座標が控え（`data/journey/place_coords.json`）に
-無ければ Wikidata に問い合わせて控えを書き換える。N03 の市区町村 GeoJSON の用意は [data/ontology/README.md](../data/ontology/README.md)。
+「投稿した場所」の地図も同じ。投稿 → 市区町村（`data/journey/post_municipalities.json`）と県の形・エリア
+（`data/journey/prefecture_maps.json`）は `journey:build` の最後の `build_municipality_maps.py` が作り、座標が無い環境では
+前に決まった市区町村を引き継いで、新しい投稿だけを本文の地名・控えのある名所・短いタグから決める。
+駅名だけの投稿のように、控えに無い名所しか手がかりが無いものは決まらない。手元で `journey:build` を流すと、Wikidata に
+問い合わせて控え（`data/journey/place_coords.json`）を足し、地図にも入る。市区町村の形の作り直しは [data/ontology/README.md](../data/ontology/README.md)。
 仕組みの詳細は [設計書の 2026-09-29・2026-10-04 改訂](superpowers/specs/2026-09-11-journey-instagram-design.md)、
 [精度改善の設計](superpowers/specs/2026-09-30-journey-accuracy-design.md)、
 [PR の分割の設計](superpowers/specs/2026-10-04-journey-sync-pr-split-design.md)、

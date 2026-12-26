@@ -7,15 +7,20 @@
 
 政令指定都市の区は市にまとめる（地名からは区まで決まらないため）。東京23区は区のまま。
 
-入力: 国土数値情報 N03 の市区町村ポリゴン（リポジトリの外。unzip で N03-20260101.geojson を出しておく）
-出力: data/journey/post_municipalities.json（投稿ID → 市区町村コード）
-      src/lib/prefecture-maps.json（県ごとの県境とエリア。近い市区町村をまとめた「札幌エリア」など）
+journey:build の最後に流れる（同期でも手元でも）。Actions には座標が無いので、前に決まった市区町村を引き継ぎ、
+新しい投稿だけを本文の地名と控えの座標で決める。新しく決まった投稿が無ければ何も書かない（中身の無い同期 PR を作らないため）。
 
-  python3 scripts/journey/build_municipality_maps.py ~/dev/data/kokudo/N03-20260101.geojson
+入力: data/ontology/municipality-shapes.json.gz（国土数値情報 N03 の市区町村ポリゴンを簡略化したもの。--shapes で作り直す）
+出力: data/journey/post_municipalities.json（投稿ID → 市区町村コード）
+      data/journey/prefecture_maps.json（県ごとの県境とエリア。近い市区町村をまとめた「札幌エリア」など）
+
+  python3 scripts/journey/build_municipality_maps.py            # --report で決まらない投稿を出す
+  python3 scripts/journey/build_municipality_maps.py --shapes ~/dev/data/kokudo/N03-20260101.geojson
 """
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import math
 import pathlib
@@ -34,9 +39,11 @@ from gazetteer import Gazetteer  # noqa: E402
 JOURNEY = ROOT / "data" / "journey"
 OUT_POSTS = JOURNEY / "post_municipalities.json"
 PLACE_COORDS = JOURNEY / "place_coords.json"  # 名所の Wikidata 座標の控え（公開の地名データ）
-OUT_MAPS = ROOT / "src" / "lib" / "prefecture-maps.json"
+OUT_MAPS = JOURNEY / "prefecture_maps.json"
+SHAPES = ROOT / "data" / "ontology" / "municipality-shapes.json.gz"
 
-ASSIGN_TOLERANCE = 0.0005  # 判定用の簡略化（度）。約50m
+ASSIGN_TOLERANCE = 0.0005  # 判定用の簡略化（度）。約50m（100m にすると、境ぎわの3件が隣の市に入った）
+MIN_ISLAND = 0.004         # 差し渡しがこれより小さい岩礁は捨てる（度）。約400m
 NEAREST_LIMIT_KM = 15.0    # 海岸・港・船上で境界の外に落ちた点を寄せる上限
 OTHER_PREF_LIMIT_KM = 2.0  # 隣の県の陸の上に落ちた点を寄せる上限。県境の施設（よみうりランド）は 0.5km 以内、これより遠い点は写真の座標が違う
 KM_PER_DEGREE = 111.32
@@ -74,7 +81,7 @@ def read_municipalities(path):
             if not found:
                 continue
             code, name, designated = found
-            polygons = simplify_polygons(feature["geometry"], ASSIGN_TOLERANCE)
+            polygons = simplify_polygons(feature["geometry"], ASSIGN_TOLERANCE, MIN_ISLAND)
             if designated:
                 ward = wards.setdefault((code[:2], name), {"codes": set(), "polygons": []})
                 ward["codes"].add(code)
@@ -85,8 +92,26 @@ def read_municipalities(path):
     for (pref, name), ward in wards.items():
         city = f"{int(min(ward['codes'])) // 10 * 10:05d}"
         munis[city] = {"name": name, "pref": pref, "polygons": ward["polygons"], "designated": True}
-    for entry in munis.values():
-        entry["bbox"] = bbox_of(ring for polygon in entry["polygons"] for ring in polygon[:1])
+    return munis
+
+
+def write_shapes(munis):
+    """N03（553MB）はリポジトリに置けないので、判定と表示に足りる粗さにした形を置き、Actions でも同じ形を使う。"""
+    data = {
+        code: [e["name"], e["designated"], [[[[round(x, 5), round(y, 5)] for x, y in ring] for ring in polygon] for polygon in e["polygons"]]]
+        for code, e in sorted(munis.items())
+    }
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    SHAPES.write_bytes(gzip.compress(text.encode("utf-8"), 9, mtime=0))
+    print(f"市区町村の形 {len(data)}・{SHAPES.stat().st_size / 1024:.0f}KB")
+
+
+def read_shapes():
+    """市区町村コード → {name, pref, polygons, designated, bbox}"""
+    munis = {}
+    for code, (name, designated, polygons) in json.loads(gzip.decompress(SHAPES.read_bytes())).items():
+        box = bbox_of(polygon[0] for polygon in polygons)
+        munis[code] = {"name": name, "pref": code[:2], "polygons": polygons, "designated": designated, "bbox": box}
     return munis
 
 
@@ -163,6 +188,7 @@ KNOWN_PLACES = {
     "東京ディズニー": "12227",  # 浦安市
     "奥入瀬": "02206",  # 十和田市
     "高徳院": "14204",  # 鎌倉市
+    "土渕海峡": "37322",  # 土庄町（本文の「瀬戸内海」の座標で観音寺市に入った）
     "走水": "14201",  # 横須賀市
     "河童橋": "20202",  # 松本市
     "新猿橋": "19206",  # 大月市
@@ -257,16 +283,21 @@ def wikidata_coords(qids, cache_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=pathlib.Path, help="N03 の市区町村 GeoJSON")
+    parser.add_argument("--shapes", type=pathlib.Path, metavar="N03", help="N03 の市区町村 GeoJSON から形を作り直す")
     parser.add_argument("--report", action="store_true", help="決まらなかった投稿を表示する")
     args = parser.parse_args()
 
-    munis = read_municipalities(args.source)
+    if args.shapes:
+        write_shapes(read_municipalities(args.shapes))
+    munis = read_shapes()
     print(f"市区町村 {len(munis)}")
 
     posts = json.loads((JOURNEY / "posts.json").read_text(encoding="utf-8"))["posts"]
     resolved = json.loads((JOURNEY / "resolved.json").read_text(encoding="utf-8"))["posts"]
-    gps = json.loads((JOURNEY / "gps.json").read_text(encoding="utf-8"))
+    gps_path = JOURNEY / "gps.json"
+    gps = json.loads(gps_path.read_text(encoding="utf-8")) if gps_path.exists() else {}
+    # 座標の無い環境（Actions）では、前に決まった市区町村を引き継ぐ。resolve.py の県の判定と同じ考え方
+    previous = {} if gps else json.loads(OUT_POSTS.read_text(encoding="utf-8"))["posts"]
 
     pref_names = {
         p["name"].removesuffix("都").removesuffix("府").removesuffix("県")
@@ -276,15 +307,22 @@ def main():
     gazetteer = Gazetteer()
 
     # 座標の無い投稿の名所を先に集め、Wikidata の座標をまとめて引く
-    prefs_of = {p["id"]: set(resolved.get(p["id"], {}).get("prefCodes", [])) for p in posts}
+    prefs_of = {p["id"]: set(resolved.get(p["id"], {}).get("prefCodes") or []) for p in posts}
     wanted = [q for p in posts if p["id"] not in gps for q in places_in(gazetteer, body_of(p), prefs_of[p["id"]], pref_names)]
-    coords = wikidata_coords(wanted, PLACE_COORDS)
+    # Actions では控えだけを使い、外へは問い合わせない（Wikidata が止まった日に投稿の取り込みまで止めないため）
+    coords = wikidata_coords(wanted, PLACE_COORDS) if gps else json.loads(PLACE_COORDS.read_text(encoding="utf-8"))
 
     assigned, unresolved = {}, []
-    counts = {"gps": 0, "name": 0, "place": 0, "tag": 0}
+    counts = {"previous": 0, "gps": 0, "name": 0, "place": 0, "tag": 0}
     for post in posts:
         pid = post["id"]
         prefs = prefs_of[pid]
+        if resolved.get(pid, {}).get("hidden"):
+            continue  # サイトに載せない投稿（趣味）の場所は、公開の表に入れない
+        if pid in previous and munis[previous[pid]]["pref"] in prefs:
+            assigned[pid] = previous[pid]
+            counts["previous"] += 1
+            continue
         code = None
         if pid in gps:
             lat, lon = gps[pid]
@@ -312,13 +350,17 @@ def main():
             unresolved.append(post)
 
     print(
-        f"座標から {counts['gps']}・地名から {counts['name']}・名所から {counts['place']}・タグから {counts['tag']}"
+        f"引き継ぎ {counts['previous']}・座標から {counts['gps']}・地名から {counts['name']}・名所から {counts['place']}・タグから {counts['tag']}"
         f"・決まらない {len(unresolved)} / {len(posts)}"
     )
     if args.report:
         for post in unresolved:
             first = next((l for l in body_of(post).splitlines() if l.strip()), "")
             print(" ", post["id"], sorted(prefs_of[post["id"]]), first[:40])
+
+    if not gps and assigned == previous:
+        print("新しく決まった投稿は無い。何も書かない")
+        return
 
     OUT_POSTS.write_text(
         json.dumps(

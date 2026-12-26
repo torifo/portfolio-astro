@@ -96,7 +96,7 @@ jobs:
         branch="journey/sync-$(TZ=Asia/Tokyo date +%Y%m%d-%H%M)"
         git checkout -q -b "$branch" "$BASE"
         # 試すときもデータだけ古いコミットから取り、取り込みの手順は main のものを使う
-        [ "$BASE" = "origin/main" ] || git checkout -q origin/main -- scripts package.json
+        [ "$BASE" = "origin/main" ] || git checkout -q origin/main -- scripts package.json data/ontology
         count() { python3 -c 'import json;print(len(json.load(open("data/journey/posts.json"))["posts"]))'; }
         before="$(count)"
         npm run journey:sync

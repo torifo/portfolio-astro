@@ -87,10 +87,9 @@ PR の新着の表は、旅ごと・旅に入らない投稿は撮影日ごと�
   （トークンも延命しない）。`base` に古いコミットを渡すと、そこから新着がある状態を再現できる。
   古い `base` で `dry_run` を外すと、古いデータの PR ができてマージで巻き戻るので必ず付けること
 - Actions には撮影地の座標（`gps.json`、公開しない）が無い。GPS で決まった判定は前回の結果を引き継ぐ
-- **県のページの「投稿した場所」の地図は同期では更新されない。** 投稿 → 市区町村（`data/journey/post_municipalities.json`）と
-  県の形・エリア（`src/lib/prefecture-maps.json`）は `scripts/journey/build_municipality_maps.py` が作るが、`gps.json` と
-  リポジトリの外の N03 市区町村 GeoJSON が要るので手元でしか動かない。新しい投稿は、これを手元で流してコミットするまで
-  地図に入らない（名所の座標が `data/journey/place_coords.json` に無ければ Wikidata に問い合わせて書き換える）。
+- 県のページの「投稿した場所」の地図も同期で更新される。Actions では前に決まった市区町村を引き継ぎ、新しい投稿だけを本文の地名と
+  控えのある名所から決める。Wikidata には問い合わせない（止まった日に取り込みまで止めないため）。駅名だけの投稿など、決まらなかったものは
+  手元で `npm run journey:build` を流してコミットすると入る。新しく決まった投稿が無い日は何も書かない（中身の無い同期 PR を作らないため）。
   手順は [development.md の「Journey の更新」](../development.md#journey-の更新) と [data/ontology/README.md](../../data/ontology/README.md)
 - サムネイル変換のため、実行のたびに ImageMagick と ffmpeg を apt で入れる
 - **公開リポジトリの定時実行は、60日間コミットが無いと GitHub が自動で止めます。** 止まる前にメールが来て、
