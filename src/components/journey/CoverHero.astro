@@ -24,7 +24,7 @@ const { cover, credit, creditUrl, plain = false, class: className } = Astro.prop
   class:list={[
     'trip-hero relative overflow-hidden rounded-2xl aspect-[4/3] md:aspect-auto md:h-[30rem]',
     className,
-    { 'is-wide': cover?.shape === 'wide', 'is-plain': plain },
+    { 'is-wide': cover?.shape === 'wide', 'is-plain': plain, 'is-full': plain && (cover?.ratio ?? 0) >= 2 },
   ]}
   style={cover?.ratio ? `--r: ${cover.ratio}` : undefined}
 >
@@ -190,6 +190,15 @@ const { cover, credit, creditUrl, plain = false, class: className } = Astro.prop
   }
 
   @media (min-width: 768px) {
+    /* 画像だけを出すとき、2:1 より横長の画像は帯を画像と同じ形にして、左右に鏡のつなぎ目を出さない */
+    .trip-hero.is-plain {
+      height: auto;
+      aspect-ratio: max(var(--r, 2), 2);
+    }
+    .trip-hero.is-plain.is-full .hero-img {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
     /* PC の帯は画像より横長なので、横長の画像も高さに合わせて中央に置く */
     .trip-hero.is-wide .hero-media {
       top: 0;
