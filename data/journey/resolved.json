@@ -2464,12 +2464,12 @@
   },
   "18122846408488318": {
    "prefCodes": [
-    "37"
+    "36"
    ],
    "method": "date-line-place",
-   "evidence": "香川",
+   "evidence": "徳島",
    "tagPrefCodes": [
-    "37"
+    "36"
    ],
    "gpsPrefCode": null
   },
@@ -5274,8 +5274,8 @@
    "prefCodes": [
     "13"
    ],
-   "method": "ontology",
-   "evidence": "あきる野市",
+   "method": "ontology-substring",
+   "evidence": "運転練習助手席鳩ノ巣奥多摩払沢の滝神戸岩車旅編 ⊃ 払沢の滝",
    "tagPrefCodes": [
     "13"
    ],
@@ -5285,8 +5285,8 @@
    "prefCodes": [
     "13"
    ],
-   "method": "ontology",
-   "evidence": "あきる野市",
+   "method": "ontology-substring",
+   "evidence": "運転練習助手席鳩ノ巣奥多摩払沢の滝神戸岩車旅編 ⊃ 払沢の滝",
    "tagPrefCodes": [
     "13"
    ],
@@ -9693,7 +9693,7 @@
    "prefCodes": [
     "21"
    ],
-   "method": "pref-name-caption",
+   "method": "pref-name",
    "evidence": "岐阜県",
    "tagPrefCodes": [
     "21"
@@ -10285,9 +10285,11 @@
    "prefCodes": [
     "37"
    ],
-   "method": "gps",
-   "evidence": "37",
-   "tagPrefCodes": null,
+   "method": "pref-name",
+   "evidence": "香川県",
+   "tagPrefCodes": [
+    "37"
+   ],
    "gpsPrefCode": "37"
   },
   "17972075819556205": {
@@ -10327,9 +10329,11 @@
    "prefCodes": [
     "37"
    ],
-   "method": "gps",
-   "evidence": "37",
-   "tagPrefCodes": null,
+   "method": "pref-name",
+   "evidence": "香川県",
+   "tagPrefCodes": [
+    "37"
+   ],
    "gpsPrefCode": "37"
   },
   "17999957525310014": {
@@ -10495,33 +10499,6 @@
    "tagPrefCodes": null,
    "gpsPrefCode": "13"
   },
-  "18364280353067874": {
-   "prefCodes": [
-    "13"
-   ],
-   "method": "gps",
-   "evidence": "13",
-   "tagPrefCodes": null,
-   "gpsPrefCode": "13"
-  },
-  "18004899139947298": {
-   "prefCodes": [
-    "11"
-   ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
-   "gpsPrefCode": "11"
-  },
-  "18024566458625141": {
-   "prefCodes": [
-    "11"
-   ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
-   "gpsPrefCode": "11"
-  },
   "17971812740580654": {
    "prefCodes": [
     "12"
@@ -10620,15 +10597,6 @@
     "12"
    ],
    "gpsPrefCode": "12"
-  },
-  "18009486427889121": {
-   "prefCodes": [
-    "13"
-   ],
-   "method": "gps",
-   "evidence": "13",
-   "tagPrefCodes": null,
-   "gpsPrefCode": "13"
   },
   "17991157610485697": {
    "prefCodes": [
@@ -11044,7 +11012,34 @@
    "tagPrefCodes": null,
    "gpsPrefCode": "13"
   },
+  "18364280353067874": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "gps",
+   "evidence": "13",
+   "tagPrefCodes": null,
+   "gpsPrefCode": "13"
+  },
   "17890384178887413": {
+   "prefCodes": [
+    "11"
+   ],
+   "method": "gps",
+   "evidence": "11",
+   "tagPrefCodes": null,
+   "gpsPrefCode": "11"
+  },
+  "18004899139947298": {
+   "prefCodes": [
+    "11"
+   ],
+   "method": "gps",
+   "evidence": "11",
+   "tagPrefCodes": null,
+   "gpsPrefCode": "11"
+  },
+  "18024566458625141": {
    "prefCodes": [
     "11"
    ],
@@ -11344,6 +11339,15 @@
    "gpsPrefCode": "13"
   },
   "18008206084745316": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "gps",
+   "evidence": "13",
+   "tagPrefCodes": null,
+   "gpsPrefCode": "13"
+  },
+  "18009486427889121": {
    "prefCodes": [
     "13"
    ],
@@ -12770,7 +12774,7 @@
     "13"
    ],
    "method": "ontology",
-   "evidence": "渋谷",
+   "evidence": "菅刈街かど公園",
    "tagPrefCodes": [
     "13"
    ],
@@ -12803,7 +12807,7 @@
     "13"
    ],
    "method": "ontology",
-   "evidence": "渋谷",
+   "evidence": "西郷山公園",
    "tagPrefCodes": [
     "13"
    ],
