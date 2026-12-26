@@ -158,6 +158,17 @@ def body_of(post):
 # 日付の行の（）で、市ではなく地方の意味で書いている名前（下諏訪町の投稿にも「長野（諏訪）」と書いている）
 DATE_LINE_REGIONS = {"諏訪"}
 
+# 写真の座標が使えず、地名の辞書でも市区町村が決まらない名所。本文か短いタグにあれば、この市区町村にする
+KNOWN_PLACES = {
+    "東京ディズニー": "12227",  # 浦安市
+    "奥入瀬": "02206",  # 十和田市
+    "高徳院": "14204",  # 鎌倉市
+    "走水": "14201",  # 横須賀市
+    "河童橋": "20202",  # 松本市
+    "新猿橋": "19206",  # 大月市
+    "ドレミファ橋": "11209",  # 飯能市
+}
+
 
 def date_line_place_of(post):
     """日付の行の「2025-10-14 新潟（上越）」の（）の中。本人が書いた場所なので、本文に出てくる別の地名より先に見る。"""
@@ -279,6 +290,9 @@ def main():
             lat, lon = gps[pid]
             code = locate(munis, lat, lon, prefs)
             method = "gps"
+        if not code:
+            text = body_of(post) + short_tags_of(post)
+            code, method = next((c for word, c in KNOWN_PLACES.items() if word in text), None), "place"
         if not code:
             code, method = match_by_name(munis, date_line_place_of(post), prefs, pref_names), "name"
         if not code:
