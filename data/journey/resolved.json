@@ -9675,7 +9675,7 @@
     "21"
    ],
    "method": "ontology-substring",
-   "evidence": "飛騨高山バスターミナル ⊃ 飛騨高山",
+   "evidence": "あずさとバス乗り継ぎ上高地付知峡飛騨高山ガッタンゴー旅 ⊃ 飛騨高山",
    "tagPrefCodes": [
     "21"
    ],
@@ -9707,8 +9707,8 @@
    "prefCodes": [
     "21"
    ],
-   "method": "pref-name",
-   "evidence": "岐阜県",
+   "method": "ontology",
+   "evidence": "高山市",
    "tagPrefCodes": [
     "21"
    ],
@@ -9751,8 +9751,8 @@
    "prefCodes": [
     "21"
    ],
-   "method": "pref-name",
-   "evidence": "岐阜県",
+   "method": "ontology",
+   "evidence": "高山",
    "tagPrefCodes": [
     "21"
    ],
@@ -9773,9 +9773,11 @@
    "prefCodes": [
     "21"
    ],
-   "method": "gps",
-   "evidence": "21",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "あずさとバス乗り継ぎ上高地付知峡飛騨高山ガッタンゴー旅 ⊃ 飛騨高山",
+   "tagPrefCodes": [
+    "21"
+   ],
    "gpsPrefCode": "21"
   },
   "17995711685482399": {
