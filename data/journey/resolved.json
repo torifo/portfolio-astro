@@ -11440,15 +11440,6 @@
    "tagPrefCodes": null,
    "gpsPrefCode": "13"
   },
-  "17925115256708801": {
-   "prefCodes": [
-    "13"
-   ],
-   "method": "gps",
-   "evidence": "13",
-   "tagPrefCodes": null,
-   "gpsPrefCode": "13"
-  },
   "17986353878101097": {
    "prefCodes": [
     "12"
@@ -11803,15 +11794,6 @@
    "tagPrefCodes": null,
    "gpsPrefCode": "13"
   },
-  "18052582507420524": {
-   "prefCodes": [
-    "19"
-   ],
-   "method": "gps",
-   "evidence": "19",
-   "tagPrefCodes": null,
-   "gpsPrefCode": "19"
-  },
   "18010432045704098": {
    "prefCodes": [
     "13"
@@ -12027,12 +12009,12 @@
   },
   "17966482457347062": {
    "prefCodes": [
-    "23"
+    "13"
    ],
-   "method": "caption-place",
-   "evidence": "あま",
+   "method": "override",
+   "evidence": "17966482457347062",
    "tagPrefCodes": [
-    "23"
+    "13"
    ],
    "gpsPrefCode": null
   },
@@ -12454,6 +12436,15 @@
    "gpsPrefCode": "19"
   },
   "17976923582230872": {
+   "prefCodes": [
+    "19"
+   ],
+   "method": "gps",
+   "evidence": "19",
+   "tagPrefCodes": null,
+   "gpsPrefCode": "19"
+  },
+  "18052582507420524": {
    "prefCodes": [
     "19"
    ],
@@ -13047,6 +13038,15 @@
    "evidence": "14",
    "tagPrefCodes": null,
    "gpsPrefCode": "14"
+  },
+  "17925115256708801": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "gps",
+   "evidence": "13",
+   "tagPrefCodes": null,
+   "gpsPrefCode": "13"
   },
   "17968920974455079": {
    "prefCodes": [
