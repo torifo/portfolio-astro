@@ -26,7 +26,8 @@ main に push（または Actions から workflow_dispatch）
 
 配信は nginx（`nginx.conf`）。**存在しない URL には 404 を返し、`404.astro` を表示します。**
 以前はどの URL にもトップを 200 で返していたため、リンク切れに気づけませんでした。
-webp は、投稿のサムネ（`/journey/thumbs/`、名前は投稿 ID で中身は変わらない）を1年、旅・作品の背景など
+ページ（HTML）は毎回サーバーに確かめさせます（`no-cache`）。
+webp は、投稿のサムネと大きい写真（`/journey/thumbs/`・`/journey/large/`、名前は投稿 ID で中身は変わらない）を1年、旅・作品の背景など
 同じ名前のまま差し替えるものを1時間キャッシュさせます。背景画像を差し替えた直後は、最大1時間古い画像が出ることがあります。
 
 ビルドは Node 22 です（`Dockerfile` の `node:22-alpine`、`deploy.yml` の setup-node）。Astro 7.4 は Node 22.22 以上が要るので、
@@ -90,13 +91,18 @@ PR の新着の表は、旅ごと・旅に入らない投稿は撮影日ごと�
   県の形・エリア（`src/lib/prefecture-maps.json`）は `scripts/journey/build_municipality_maps.py` が作るが、`gps.json` と
   リポジトリの外の N03 市区町村 GeoJSON が要るので手元でしか動かない。新しい投稿は、これを手元で流してコミットするまで
   地図に入らない（名所の座標が `data/journey/place_coords.json` に無ければ Wikidata に問い合わせて書き換える）。
-  手順は [README の「手元で回す場合」](../../README.md) と [data/ontology/README.md](../../data/ontology/README.md)
+  手順は [development.md の「Journey の更新」](../development.md#journey-の更新) と [data/ontology/README.md](../../data/ontology/README.md)
 - サムネイル変換のため、実行のたびに ImageMagick と ffmpeg を apt で入れる
 - **公開リポジトリの定時実行は、60日間コミットが無いと GitHub が自動で止めます。** 止まる前にメールが来て、
   Actions の「Journey sync」から再開できます（手動実行は止まっていても使えます）
 
 手元から同じことをするなら `bash scripts/journey/auto_sync.sh`（`--dry-run` あり）。
 別の作業ツリーで行うので、手元の変更には触りません。
+
+## 記事の同期（Zenn・Qiita）
+
+`.github/workflows/articles-sync.yml` が毎日 3:23 JST（または Run workflow）に記事の一覧を取り直し、`data/articles.json` が
+変わった日だけ `main` に入れて本番へ出します。取れなかったサイトは前回の分を残し、気づけるようにワークフローを失敗で終わらせます。
 
 ## 手元での確認
 
@@ -122,7 +128,7 @@ cd /home/ubuntu/Web/portfolio-astro
 ```
 
 タグの一覧は
-[GHCR のパッケージ画面](https://github.com/torifo/portfolio-astro/pkgs/container/portfolio-astro)
+[GHCR のパッケージ画面](https://github.com/torifo/portfolio-astro/pkgs/container/portfolio-astro)（持ち主のアカウントでだけ開ける）
 か、Actions の各実行のジョブサマリーで確認できます。
 
 ## イメージ容量に注意

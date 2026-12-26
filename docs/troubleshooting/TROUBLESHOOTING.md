@@ -8,7 +8,6 @@
 - [ビルド時の問題](#ビルド時の問題)
 - [Docker関連の問題](#docker関連の問題)
 - [API関連の問題](#api関連の問題)
-- [コンポーネントの問題](#コンポーネントの問題)
 - [テーマ機能の問題](#テーマ機能の問題)
 - [Journey（Instagram 同期）の問題](#journeyinstagram-同期の問題)
 
@@ -23,7 +22,7 @@
 # Node.jsのバージョンを確認
 node --version
 
-# 必要なバージョン: 22.22 以上（Astro 7.4 の要件。本番のビルドも Node 22。2026-11-09 時点）
+# 必要なバージョン: 22.22 以上（Astro 7.4 の要件。本番のビルドも Node 22。2026-12-26 時点）
 # nvm使用時
 nvm install 22
 nvm use 22
@@ -35,15 +34,8 @@ nvm use 22
 
 **解決方法**:
 ```bash
-# node_modulesとlock fileを削除
-rm -rf node_modules package-lock.json
-
-# 依存関係を再インストール
-npm install
-
-# または yarn使用時
-rm -rf node_modules yarn.lock
-yarn install
+# package-lock.json のとおりに入れ直す（ロックファイルは消さない。消すと版が変わり、本番のビルドと食い違う）
+npm ci
 ```
 
 ## ビルド時の問題
@@ -162,73 +154,6 @@ fetch('https://api.sunrise-sunset.org/json?lat=35.6762&lng=139.6503&formatted=0&
   .then(response => response.json())
   .then(data => console.log(data));
 ```
-
-## コンポーネントの問題
-
-### OpusSection - モバイル端末での開閉機能が動作しない
-
-**症状**: 関連プロジェクトの開閉ボタンをクリックしても反応がない
-
-**原因**:
-動的に生成されたIDを含むCSSクラスセレクタが正しく動作しない問題が発生しました。
-```javascript
-// 動作しないコード例
-const container = document.querySelector('.related-projects-' + projectId);
-// projectId = "mocnp48jpl81" の場合
-// document.querySelector('.related-projects-mocnp48jpl81') は null を返す
-```
-
-ハイフンを含む複雑な動的クラス名は、JavaScriptの`querySelector()`で信頼性の低い動作を引き起こします。
-
-**解決方法**:
-CSSクラスセレクタの代わりに**data属性セレクタ**を使用します。
-
-```astro
-<!-- 修正前（動作しない） -->
-<div class="related-projects-{project.id}">...</div>
-<script>
-const container = document.querySelector('.related-projects-' + projectId);
-</script>
-
-<!-- 修正後（動作する） -->
-<div data-related-container={project.id}>...</div>
-<script is:inline>
-const container = document.querySelector('[data-related-container="' + projectId + '"]');
-</script>
-```
-
-**重要なポイント**:
-
-1. **data属性を使用**:
-   - `class="related-projects-{id}"` → `data-related-container={id}`
-   - `class="related-toggle-icon-{id}"` → `data-related-icon={id}`
-
-2. **属性セレクタ構文**:
-   ```javascript
-   // クラスセレクタ（推奨されない）
-   document.querySelector('.related-projects-' + projectId)
-
-   // 属性セレクタ（推奨）
-   document.querySelector('[data-related-container="' + projectId + '"]')
-   ```
-
-3. **`is:inline`ディレクティブの追加**:
-   ```astro
-   <script is:inline>
-   // TypeScript処理をスキップしてプレーンなJavaScriptとして実行
-   </script>
-   ```
-
-**関連エラー**: SVGパスエラー
-```
-Error: <path> attribute d: Expected arc flag ('0' or '1')
-```
-このエラーはテンプレートリテラルとTypeScriptがJSX内のインラインイベントハンドラで競合した場合に発生します。`is:inline`ディレクティブを使用してプレーンJavaScriptに変更することで解決します。
-
-**関連ファイル**:
-- `/src/components/sections/OpusSection.astro` - 560-590行目（JavaScript実装。`<script is:inline>` の「関連プロジェクト折りたたみ機能」）
-- 244-254行目（data属性を使用したHTML。`related-toggle-btn` のボタンと `data-related-container`）
-- 行番号は 2026-11-09 時点
 
 ## テーマ機能の問題
 
@@ -426,6 +351,19 @@ Instagram API は位置情報を返さないので、新着の県は本文とタ
 - 差し替えて本番に出たのに古い画像が見える：nginx は旅・作品の背景の webp を1時間キャッシュさせる（投稿のサムネは1年）。
   1時間待つか、ブラウザのキャッシュを消して確かめる
 
+### 旅のページの写真が全部小さい・大きい写真を替えたい
+
+大きく見せる写真は人が選び、`data/journey/trip_highlights.json` に投稿 ID で書く。書いていない旅は全部小さく出る。
+書いたら次を回し、`public/journey/large/` の画像と一緒にコミットする。
+
+```bash
+npm run journey:large
+```
+
+- トークンは同期と同じ（環境変数か `~/dev/.env.dev`）。すでにある画像は取り直さず、選ばれなくなったものは消す
+- 回し忘れても表示はされるが、480px のサムネを引き伸ばすのでぼやける
+- 日ごとの並びは投稿した時刻で決まるので、並べ替えのために直すファイルは無い
+
 ### Instagram でキャプション・タグを直した
 
 同期は新着しか読み込まないため、取り込み済みの投稿には反映されない。`npm run journey:refresh` で全ページを読み直し、
@@ -483,8 +421,7 @@ docker compose logs -f portfolio-frontend
 ### 2. 環境のリセット
 ```bash
 # 開発環境のリセット
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Dockerのリセット
 docker compose down
@@ -496,8 +433,8 @@ docker compose up -d
 # ブラウザキャッシュのクリア
 # Ctrl+Shift+Delete または Cmd+Shift+Delete
 
-# Dockerイメージのキャッシュクリア
-docker system prune -a
+# このサイトのイメージだけを取り直す（docker system prune -a は、同じマシンのほかのサイトのイメージまで消す）
+docker compose pull
 ```
 
 ## サポート情報

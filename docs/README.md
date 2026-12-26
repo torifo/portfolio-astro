@@ -4,6 +4,10 @@
 
 ## 📁 ディレクトリ構成
 
+### 作業する人向けの説明
+
+- **[development.md](./development.md)** - 手元での動かし方、構成、中身の出どころ、Journey の更新のしかた（同期の PR・直すファイル・手元で回すコマンド）
+
 ### superpowers/specs/
 機能の設計書
 
@@ -40,6 +44,7 @@
   - 必要な GitHub Secrets とリポジトリ設定
   - 存在しない URL の 404
   - push 前に手元で CI と同じビルドを再現する方法
+  - 記事（Zenn・Qiita）の同期
   - ロールバック手順とイメージ容量の注意
 
 ### troubleshooting/
@@ -50,7 +55,6 @@
   - ビルド時の問題
   - Docker関連の問題
   - API関連の問題
-  - コンポーネントの問題
   - テーマ機能の問題（ライトモードで色が上書きされる件を含む）
   - Journey（Instagram 同期）の問題
 
@@ -67,5 +71,7 @@ Journey の決定事項
 
 ルートディレクトリにある関連ドキュメント：
 
-- **[README.md](../README.md)** - プロジェクトのメインREADME
+- **[README.md](../README.md)** - サイトの紹介（英語版は [README.en.md](../README.en.md)）
 - **[data/ontology/README.md](../data/ontology/README.md)** - 地名オントロジーと県境データの再生成手順・地方シルエットと県のページの地図の作り方
+
+`images/` は README に載せる画面の画像。
