@@ -179,7 +179,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
                 </svg>
               )}
               <div class="relative">
-                <div class="text-slate-50 font-bold text-sm md:text-lg">{region.name}</div>
+                <div class="text-slate-50 font-bold text-[0.8125rem] md:text-lg whitespace-nowrap">{region.name}</div>
                 <div class="text-slate-50/75 text-xs max-md:hidden">{region.en}</div>
               </div>
               <div class="relative md:text-right">
@@ -233,7 +233,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
       >
         <div class="px-3 py-3 md:px-5 md:py-4 flex items-center justify-between">
           <div>
-            <div class="text-sky-50 font-bold text-sm md:text-lg tracking-wide">海外</div>
+            <div class="text-sky-50 font-bold text-[0.8125rem] md:text-lg tracking-wide">海外</div>
             <div class="text-sky-100/70 text-xs tracking-[0.2em] uppercase max-md:hidden">Overseas</div>
           </div>
           <div class="text-right">
@@ -325,7 +325,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
     stroke-linejoin: round;
   }
   /* スマホは左に地方の名前、右に都道府県。左の幅はどの地方も同じにそろえる */
-  @media (width < 48rem) { .region-card { grid-template-columns: 5.5rem 1fr; } }
+  @media (width < 48rem) { .region-card { grid-template-columns: 5.75rem 1fr; } }
   /* 都道府県バッジと凡例の見本の ✓。ダークは text-green-400 のまま。ライトモードの薄い灰色の地では
      green-400 が溶けて見えなかったので、ライトモードだけ濃い緑（green-900）にする。
      バッジの地は半透明で、セクションのあたりの背景は濃い側の灰色になる。green-800（global.css のほかの緑）では
