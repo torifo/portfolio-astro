@@ -105,8 +105,13 @@ export interface Skill {
   usedIn?: { id: string; title: string }[];
 }
 
+// microCMS の画像が横長のバナーで、小さく出すとロゴに見えないもの。公式のロゴを public に置いて差し替える
+const skillLogos: Record<string, string> = { Astro: '/images/skills/astro.svg' };
+
 export function loadSkills(): Skill[] {
-  return ((skillsData as { contents?: Skill[] }).contents ?? []) as Skill[];
+  return ((skillsData as { contents?: Skill[] }).contents ?? []).map((skill) =>
+    skillLogos[skill.name] ? { ...skill, icon: { url: skillLogos[skill.name], width: 128, height: 128 } } : skill,
+  );
 }
 
 export function loadGames<T>(): T[] {
@@ -118,7 +123,7 @@ export function loadGames<T>(): T[] {
 // 使うなど、トップだけで約46MB を読んでいた（2026-10-29）。
 // SVG は変換しても同じものが返り、GIF は動きを保って webp にするとかえって大きくなることがあるので、どちらも元のまま
 export function cmsImage(url: string, size: { w: number; h?: number }): string {
-  if (/\.(svg|gif)$/i.test(new URL(url).pathname)) return url;
+  if (url.startsWith('/') || /\.(svg|gif)$/i.test(new URL(url).pathname)) return url;
   const params = new URLSearchParams({ w: String(size.w * 2), fit: 'max', fm: 'webp' });
   if (size.h) params.set('h', String(size.h * 2));
   return `${url}${url.includes('?') ? '&' : '?'}${params}`;

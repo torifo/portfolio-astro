@@ -40,18 +40,19 @@ const levels = [4, 3, 2, 1, 0] as const;
 // 各分野で最初から見せる数。残りは畳む
 const TOP_COUNT = 3;
 
-// 分野ごとの色（作品の詳細ページの技術の札と同じ色相）と線画
-const categoryLook: Record<string, { ac: string; icon: string }> = {
-  'プログラミング言語': { ac: '59 130 246', icon: 'm8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14' },
-  'フレームワーク・ライブラリ': { ac: '168 85 247', icon: 'm12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5' },
+// 分野ごとの色（作品の詳細ページの技術の札と同じ色相）と線画。
+// pin は先頭に固定する3つ（本人が選ぶ。名前は括弧の前まで）。無い分野はレベルの高い順
+const categoryLook: Record<string, { ac: string; icon: string; pin?: string[] }> = {
+  'プログラミング言語': { ac: '59 130 246', icon: 'm8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14', pin: ['TypeScript', 'Go', 'Kotlin'] },
+  'フレームワーク・ライブラリ': { ac: '168 85 247', icon: 'm12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5', pin: ['Svelte', 'Astro', 'Three.js'] },
   'データベース': { ac: '34 197 94', icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
   'マークアップ・スタイルシート': { ac: '249 115 22', icon: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M10.5 12 8.5 14.5l2 2.5M13.5 12l2 2.5-2 2.5' },
-  'Web技術 / アーキテクチャ / ネットワーク': { ac: '6 182 212', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z' },
-  'デプロイ・インフラ・OS': { ac: '239 68 68', icon: 'M5 4h14a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 19 11H5a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 5 4zM5 13h14a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 5 13zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6' },
+  'Web技術 / アーキテクチャ / ネットワーク': { ac: '6 182 212', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z', pin: ['PWA', 'MCP', 'REST API'] },
+  'デプロイ・インフラ・OS': { ac: '239 68 68', icon: 'M5 4h14a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 19 11H5a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 5 4zM5 13h14a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 5 13zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6', pin: ['VPS', 'GHCR', "Let's Encrypt / nginx-proxy"] },
   '開発ツール・CI/CD': { ac: '234 179 8', icon: 'M6 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM18 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 8.5v7M18 10.5c0 4-5 3.5-9.7 6' },
   '数値解析・自動化(マクロ)': { ac: '236 72 153', icon: 'M4 4v16h16M8 16v-4M12.5 16V8M17 16v-6' },
 };
-const lookOf = (category: string) => categoryLook[category] ?? { ac: '148 163 184', icon: 'M5 5h14v14H5z' };
+const lookOf = (category: string) => categoryLook[category] ?? { ac: '148 163 184', icon: 'M5 5h14v14H5z', pin: undefined };
 
 // 「PostgreSQL (PostGIS / pg_bigm / ltree)」のように括弧で補足を持つ名前は、
 // そのまま1行に流すとカードの中で不格好に折れる。括弧の中は2行目に落として小さく出す。
@@ -59,6 +60,9 @@ const splitName = (name: string) => {
   const m = name.match(/^(.+?)\s*[（(]\s*(.+?)\s*[)）]\s*$/);
   return m ? { main: m[1], note: m[2] } : { main: name, note: null };
 };
+
+// 先頭の3つはロゴの下の狭い所に名前を出す。長い名前は、意味の通る短い呼び名に替える（| は折り返してよい所）
+const topNames: Record<string, string> = { "Let's Encrypt / nginx-proxy": 'リバース|プロキシ' };
 
 // カテゴリ別にスキルをグループ化
 const skillsByCategory = skills.reduce((acc, skill) => {
@@ -69,10 +73,19 @@ const skillsByCategory = skills.reduce((acc, skill) => {
   return acc;
 }, {} as Record<string, Skill[]>);
 
-// 各カテゴリ内のスキルをレベル降順・作成日昇順でソート
-Object.values(skillsByCategory).forEach(arr => {
+// 各カテゴリ内のスキルを、固定した3つ・レベル降順・作成日昇順でソート
+Object.entries(skillsByCategory).forEach(([category, arr]) => {
+  const pin = lookOf(category).pin ?? [];
+  const pinAt = (skill: Skill) => {
+    const i = pin.indexOf(splitName(skill.name).main);
+    return i < 0 ? pin.length : i;
+  };
+  // 名前を直して合わなくなっても公開は止めず、組み立ての記録に残す
+  pin.filter((name) => !arr.some((skill) => splitName(skill.name).main === name)).forEach((name) => console.warn(`[skills] 固定する技術が見つからない: ${category} / ${name}`));
   arr.sort((a, b) =>
-    b.level !== a.level
+    pinAt(a) !== pinAt(b)
+      ? pinAt(a) - pinAt(b)
+      : b.level !== a.level
       ? b.level - a.level
       : new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
   );
@@ -169,7 +182,7 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
                       )}
                     </div>
                   </div>
-                  <h4 class="text-white text-sm font-semibold leading-tight wrap-anywhere min-h-9 flex items-center justify-center max-md:sr-only"><span>{splitName(skill.name).main.split('/').map((part, n) => <>{n > 0 && <>/<wbr /></>}{part}</>)}</span></h4>
+                  <h4 class="text-white text-sm font-semibold leading-tight wrap-anywhere break-keep min-h-9 flex items-center justify-center max-md:sr-only"><span>{(topNames[skill.name] ?? splitName(skill.name).main.replaceAll('/', '/|')).split('|').map((part, n) => <>{n > 0 && <wbr />}{part}</>)}</span></h4>
                   <SkillMeter level={skill.level} class="w-14 mx-auto mt-1.5 max-md:hidden" />
                 </div>
               ))}
