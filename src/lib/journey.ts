@@ -429,6 +429,7 @@ function breakableBetween(a: string, b: string): boolean {
   if (HIRAGANA_START.test(b) && lengthOf(b) <= 2) return false; // 助詞・送り仮名は前の言葉に付ける
   if (lengthOf(b) < 2) return false; // 1文字の断片（旅・編・巻・市、割れた語）は前に付ける
   if (PARTICLES.has(a)) return true; // 助詞の後は区切ってよい（松島への / 往復）
+  if (/[ァ-ンー]$/.test(a) && !/[ノヶヵ]$/.test(a) && !KATAKANA_START.test(b)) return true; // カタカナの語は途中で割れていても、その終わりでは区切ってよい（ニッコ|ー / 東京）
   if (lengthOf(a) < 2) return false; // 1文字の断片は後ろにも付ける（鳩ノ巣、初首都高）
   if (KATAKANA_END.test(a) && KATAKANA_START.test(b) && (lengthOf(a) < 3 || lengthOf(b) < 3)) return false; // 短いカタカナどうし（インスパ）
   return true;
