@@ -310,14 +310,10 @@
    "gpsPrefCode": null
   },
   "18119640734029128": {
-   "prefCodes": [
-    "15"
-   ],
-   "method": "ontology-substring",
-   "evidence": "秋の3日間きっぷで巡る群馬新潟聖地巡礼とローカル線旅 ⊃ 新潟",
-   "tagPrefCodes": [
-    "15"
-   ],
+   "prefCodes": [],
+   "method": "override",
+   "evidence": "18119640734029128",
+   "tagPrefCodes": [],
    "gpsPrefCode": null
   },
   "18036069512882778": {
