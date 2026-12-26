@@ -18,7 +18,8 @@ const section = (id: string) => (isTop ? `#${id}` : `/#${id}`);
         <div class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center">
           <img src="/images/toriforium_circle.png" alt="Toriforiumu Logo" class="w-full h-full object-cover">
         </div>
-        <span class="text-white font-semibold text-lg">Toriforiumu</span>
+        <!-- iPad の幅では時計やメニューと並んで入りきらず、時計とくっつくので名前を出さない -->
+        <span class="text-white font-semibold text-lg md:max-lg:sr-only">Toriforiumu</span>
       </a>
       
       <!-- タブレット・デスクトップナビゲーション -->
