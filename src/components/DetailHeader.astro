@@ -29,7 +29,8 @@ const { title, backHref = '/#opus', backLabel = 'ポートフォリオに戻る'
     </a>
     </div>
 
-    <span class="text-white font-semibold text-base truncate text-center min-w-0">{title}</span>
+    <!-- スマホは時計で幅が埋まり、長い題は「フ…」の1文字だけになるので出さない（題はすぐ下の見出しにある） -->
+    <span class:list={['text-white font-semibold text-base truncate text-center min-w-0', { 'max-sm:hidden': title.length > 3 }]}>{title}</span>
 
     <div class="flex-1 min-w-fit flex justify-end">
       <ThemeToggle />

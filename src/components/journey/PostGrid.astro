@@ -5,6 +5,7 @@ import {
   prefectureByCode,
   thumbUrl,
   formatDate,
+  headline,
   instagramUrl,
   hasPermalink,
   municipalityOf,
@@ -19,11 +20,6 @@ interface Props {
 
 const { posts, omitPrefCode } = Astro.props;
 
-// 先頭行が日付だけの投稿が多いので、その場合は次の行を見出しにする。
-const headline = (caption: string) => {
-  const lines = caption.split('\n').map((line) => line.trim()).filter(Boolean);
-  return lines.find((line) => !/^20\d{2}[-/.年]\s*\d{1,2}/.test(line)) ?? lines[0] ?? '';
-};
 ---
 
 <!-- data-muni は県のページのヒートマップで市区町村ごとに絞り込むための印（PrefectureHeatmap.astro） -->

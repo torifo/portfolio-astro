@@ -12,6 +12,7 @@ import pilgrimageData from '../../data/journey/pilgrimages.json';
 import permalinkData from '../../data/journey/permalinks.json';
 import themeData from '../../data/journey/themes.json';
 import coverData from '../../data/journey/trip_covers.json';
+import highlightData from '../../data/journey/trip_highlights.json';
 import workCoverData from '../../data/journey/work_covers.json';
 import workLinkData from '../../data/journey/work_links.json';
 import postMunicipalityData from '../../data/journey/post_municipalities.json';
@@ -150,10 +151,16 @@ export function prefectureMapFor(code: string): PrefectureMap | undefined {
   return (prefectureMapData as Record<string, PrefectureMap>)[code];
 }
 
+/**
+ * 旅の投稿。立ち寄り先のタグ（spots）は「70周年」「花火大会」のようにほかの時期にも付くので、旅の期間の中だけを入れる
+ * （府中の花火大会の旅に、翌年の長野のホテルが混ざっていた）。
+ */
 export function postsForTrip(trip: Trip): Post[] {
-  const tags = new Set([trip.tag, ...trip.spots]);
-  const inWindow = (p: Post) => !trip.window || (p.date >= trip.start && p.date <= trip.end);
-  return posts.filter((p) => p.hashtags.some((t) => tags.has(t)) && inWindow(p));
+  const spots = new Set(trip.spots);
+  const inPeriod = (p: Post) => p.date >= trip.start && p.date <= trip.end;
+  return posts.filter((p) =>
+    inPeriod(p) ? p.hashtags.some((t) => t === trip.tag || spots.has(t)) : !trip.window && p.hashtags.includes(trip.tag)
+  );
 }
 
 export function postsForWork(work: Work): Post[] {
@@ -258,6 +265,19 @@ export function instagramUrl(post: Post): string {
 
 export function hasPermalink(post: Post): boolean {
   return Boolean(permalinks[post.id]);
+}
+
+/** 投稿の見出し。先頭行が日付だけの投稿が多いので、その場合は次の行にする。 */
+export function headline(caption: string): string {
+  const lines = caption.split('\n').map((line) => line.trim()).filter(Boolean);
+  return lines.find((line) => !/^20\d{2}[-/.年]\s*\d{1,2}/.test(line)) ?? lines[0] ?? '';
+}
+
+const highlightIds = new Set(Object.values(highlightData.trips as Record<string, string[]>).flat());
+
+/** 旅のページで大きく見せる写真か（人が選ぶ。trip_highlights.json）。 */
+export function isHighlight(post: Post): boolean {
+  return highlightIds.has(post.id);
 }
 
 /** 表紙サムネのURL。scripts/ingest/build_thumbs.py が public/journey/thumbs へ出す。 */
