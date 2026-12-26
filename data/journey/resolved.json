@@ -4228,14 +4228,14 @@
   },
   "18090836750172951": {
    "prefCodes": [
-    "13"
+    "08"
    ],
-   "method": "gps-over-tag",
-   "evidence": "ひたち海浜公園",
+   "method": "override",
+   "evidence": "18090836750172951",
    "tagPrefCodes": [
     "08"
    ],
-   "gpsPrefCode": "13"
+   "gpsPrefCode": null
   },
   "18589690492003303": {
    "prefCodes": [
@@ -4261,14 +4261,14 @@
   },
   "18051821768039862": {
    "prefCodes": [
-    "13"
+    "08"
    ],
-   "method": "gps-over-tag",
-   "evidence": "ひたち海浜公園",
+   "method": "override",
+   "evidence": "18051821768039862",
    "tagPrefCodes": [
     "08"
    ],
-   "gpsPrefCode": "13"
+   "gpsPrefCode": null
   },
   "18051232016198208": {
    "prefCodes": [
@@ -7217,14 +7217,10 @@
    "gpsPrefCode": "22"
   },
   "18011609627299267": {
-   "prefCodes": [
-    "22"
-   ],
-   "method": "ontology",
-   "evidence": "月",
-   "tagPrefCodes": [
-    "22"
-   ],
+   "prefCodes": [],
+   "method": "override",
+   "evidence": "18011609627299267",
+   "tagPrefCodes": [],
    "gpsPrefCode": null
   },
   "18061194421609627": {
@@ -7830,25 +7826,25 @@
   },
   "18085950082445542": {
    "prefCodes": [
-    "13"
+    "04"
    ],
-   "method": "gps-over-tag",
-   "evidence": "宮城",
+   "method": "override",
+   "evidence": "18085950082445542",
    "tagPrefCodes": [
     "04"
    ],
-   "gpsPrefCode": "13"
+   "gpsPrefCode": null
   },
   "18004195664295007": {
    "prefCodes": [
-    "13"
+    "04"
    ],
-   "method": "gps-over-tag",
-   "evidence": "宮城",
+   "method": "override",
+   "evidence": "18004195664295007",
    "tagPrefCodes": [
     "04"
    ],
-   "gpsPrefCode": "13"
+   "gpsPrefCode": null
   },
   "17843501280214319": {
    "prefCodes": [
@@ -7995,14 +7991,14 @@
   },
   "17883186899979823": {
    "prefCodes": [
-    "13"
+    "02"
    ],
-   "method": "gps-over-tag",
-   "evidence": "青森",
+   "method": "override",
+   "evidence": "17883186899979823",
    "tagPrefCodes": [
     "02"
    ],
-   "gpsPrefCode": "13"
+   "gpsPrefCode": null
   },
   "17860901667118649": {
    "prefCodes": [
@@ -10808,16 +10804,12 @@
   },
   "17944693577535734": {
    "prefCodes": [
-    "13",
-    "14",
-    "19"
+    "13"
    ],
-   "method": "caption-place",
-   "evidence": "多摩川",
+   "method": "override",
+   "evidence": "17944693577535734",
    "tagPrefCodes": [
-    "13",
-    "14",
-    "19"
+    "13"
    ],
    "gpsPrefCode": null
   },
