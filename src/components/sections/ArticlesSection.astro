@@ -37,15 +37,16 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
       ))}
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-3.5 lg:flex-1">
+    <!-- 左右に並ぶ幅（768〜1023px）では段を共有し、題の行数が違っても線をそろえる。row-span は見出し・説明・記事 SHOWN 本・リンク -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 md:max-lg:gap-y-0 lg:gap-3.5 lg:flex-1">
       {sites.map((site, i) => (
-        <div id={`articles-${site.name}`} class:list={['article-card glass rounded-2xl p-4 md:p-5 md:flex md:flex-col', i > 0 && 'max-md:hidden']} style={`--brand: ${site.brand}; --brand-text: ${site.text}`}>
+        <div id={`articles-${site.name}`} class:list={['article-card glass rounded-2xl p-4 md:p-5 md:max-lg:grid md:max-lg:grid-rows-subgrid md:max-lg:row-span-6 lg:flex lg:flex-col', i > 0 && 'max-md:hidden']} style={`--brand: ${site.brand}; --brand-text: ${site.text}`}>
           <h3 class="max-md:sr-only flex items-center gap-3 text-xl font-bold text-white">
             <svg class="brand-mark w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={site.logo} /></svg>
             {site.name}
           </h3>
           <p class="text-gray-400 text-sm md:mt-1 mb-1 md:mb-2">{site.about}</p>
-          <ul class="divide-y divide-white/10 md:flex-1 lg:flex lg:flex-col lg:justify-between">
+          <ul class="divide-y divide-white/10 md:max-lg:grid md:max-lg:grid-rows-subgrid md:max-lg:row-span-3 lg:flex-1 lg:flex lg:flex-col lg:justify-between">
             {site.items.slice(0, SHOWN_PC).map((item, n) => (
               <li class:list={[n >= SHOWN && 'max-lg:hidden']}>
                 <a href={item.url} target="_blank" rel="noopener noreferrer" class="article-link flex flex-col py-2.5">
