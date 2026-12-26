@@ -13,7 +13,7 @@ interface Props {
 const { panel, count, unit, images, label, class: className } = Astro.props;
 ---
 
-<button type="button" class:list={['fold', className]} data-fold aria-expanded="false" aria-controls={panel}>
+<button type="button" class:list={['fold', className]} aria-expanded="false" aria-controls={panel}>
   {label && <span class="sr-only">{label}</span>}
   <span class="fold-peek" aria-hidden="true">
     {images.slice(0, 5).map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}
@@ -23,13 +23,21 @@ const { panel, count, unit, images, label, class: className } = Astro.props;
 </button>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-fold]').forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>('.fold').forEach((button) => {
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
-      // Journey の地方は PC ではいつも開いているので、CSS が aria-expanded を見て開け閉めする
-      const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
-      if (panel.matches('.fold-panel')) panel.hidden = !open;
+      document.getElementById(button.getAttribute('aria-controls')!)!.hidden = !open;
+
+      // スマホのタイル：同じ段で2つ以上開いたら、中身を上下に積まず、段の幅を分け合って横に並べる（CSS が data-share を見る）
+      const grid = button.closest<HTMLElement>('[data-per-row]');
+      if (!grid) return;
+      const perRow = Number(grid.dataset.perRow);
+      const all = [...grid.querySelectorAll<HTMLButtonElement>('.fold')];
+      const start = Math.floor(all.indexOf(button) / perRow) * perRow;
+      const row = all.slice(start, start + perRow);
+      const share = row.filter((b) => b.getAttribute('aria-expanded') === 'true').length;
+      row.forEach((b) => { document.getElementById(b.getAttribute('aria-controls')!)!.dataset.share = String(share); });
     });
   });
 

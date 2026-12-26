@@ -207,12 +207,16 @@ body {
   main > section[id] > .section-divider { margin: 2.25rem 0 0; }
   footer .section-divider { margin: 1.25rem 0; }
   /* 節の説明文。最後の行が「す。」だけになったり、「ソリューシ／ョン」と小さい字の前で折れたりしないように */
-  main > section[id] h2 + p { text-wrap: balance; line-break: strict; }
+  main > section[id] { line-break: strict; }
+  main > section[id] p { text-wrap: pretty; }
+  main > section[id] h2 + p { text-wrap: balance; }
   #about h2 + p { text-wrap: pretty; } /* 7行になる幅があり、balance は6行までしか効かない */
 
   /* 絞り込みの札（About の経歴・Opus の種類）。折り返すと行ごとにずれるので、3列のタイルにそろえる */
   .filter-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .filter-tiles > .category-filter-btn { text-align: left; }
+  /* 押したときの動きは部品ごとに付けてあるので、ブラウザの既定の色を重ねない */
+  main button { -webkit-tap-highlight-color: transparent; }
   .filter-tiles > button { min-height: 2.75rem; padding: 0.5rem; border-radius: 0.75rem; font-size: 0.8125rem; }
 }
 

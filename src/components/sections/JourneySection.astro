@@ -156,22 +156,21 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
       </span>
     </p>
 
-    <!-- 8地方＋海外のグリッド。スマホでは見出しだけを3×3のタイルにし、押すと段の下に都道府県のバッジを開く
-         （カードを contents にして、見出しと中身を別々にグリッドへ並べる。開け閉めは Fold.astro のスクリプト） -->
-    <div class="grid grid-flow-dense grid-cols-3 md:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-6">
+    <!-- 8地方＋海外のグリッド。47都道府県は増えないので畳まず、どの幅でも全部見せる（12/26 本人）。
+         スマホでは見出しを左、バッジを右に置いて、縦に長くならないようにする -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-6">
       {regions.map((region) => {
         const regionVisited = region.prefectures.filter(p => p.visited).length;
         const silhouette = silhouetteByRegion[region.name];
-        const bodyId = `region-${region.en.split(' ')[0].toLowerCase()}`;
         const [, , silW, silH] = silhouette ? silhouette.viewBox.split(' ').map(Number) : [0, 0, 1, 1];
         return (
-          <div class="glass rounded-2xl overflow-hidden hover-lift max-md:contents">
+          <div class="region-card glass rounded-2xl overflow-hidden hover-lift max-md:grid">
             <!-- ヘッダー。global.css がライトモードで bg-gradient-to-* を一色に、text-white を黒に
                  塗り替えるので、それらを使わず昼も夜も地方ごとの色と白文字のままにする -->
-            <div class={`region-head relative overflow-hidden bg-linear-to-r ${region.gradient} px-3 py-2.5 md:px-5 md:py-4 flex items-start md:items-center max-md:flex-col justify-between`}>
+            <div class={`region-head relative overflow-hidden bg-linear-to-r ${region.gradient} px-3 py-3 md:px-5 md:py-4 flex items-start md:items-center max-md:flex-col justify-between`}>
               {silhouette && (
                 <svg
-                  class="region-silhouette pointer-events-none absolute right-0 top-1/2 max-md:max-w-[80%] md:right-16 -translate-y-1/2 h-[96%] md:h-[118%]"
+                  class="region-silhouette pointer-events-none absolute right-0 top-1/2 max-md:max-w-[88%] md:right-16 -translate-y-1/2 max-md:max-h-[88%] md:h-[118%]"
                   style={`aspect-ratio: ${silW} / ${silH}`}
                   viewBox={silhouette.viewBox}
                   aria-hidden="true"
@@ -187,17 +186,12 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
                 <div class="text-slate-50 font-semibold text-sm">{regionVisited} / {region.prefectures.length}</div>
                 <div class="text-slate-50/75 text-xs max-md:hidden">都道府県</div>
               </div>
-              <button type="button" class="region-open md:hidden" data-fold aria-expanded="false" aria-controls={bodyId}>
-                <span class="sr-only">{region.name}の都道府県</span>
-                <svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
-              </button>
             </div>
 
             <!-- 都道府県バッジ。スマホ（1列の幅）では高さ約26px・間隔8pxで43個が並び押し間違えやすかったので、
                  md 未満だけ高さを36px以上にして間隔も広げる。md 以上（PC）は元のまま（2026-11-11 レビューで修正） -->
-            <div id={bodyId} class="region-body"><div class="p-4">
-              <p class="md:hidden mb-3 text-white font-bold">{region.name}</p>
-              <div class="flex flex-wrap gap-2.5 md:gap-2">
+            <div class="p-2.5 md:p-4 max-md:self-center">
+              <div class="grid grid-cols-3 gap-1.5 md:flex md:flex-wrap md:gap-2">
                 {region.prefectures.map((pref) => {
                   const count = postCountByPrefecture[pref.code] ?? 0;
                   const Tag = pref.visited ? 'a' : 'div';
@@ -207,7 +201,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
                     href={pref.visited ? `/journey/${pref.slug}/` : undefined}
                     title={pref.note ?? pref.name}
                   >
-                    <span class={`inline-flex items-center min-h-9 px-2.5 py-2 md:min-h-0 md:py-1 rounded-full text-xs font-medium transition-all ${
+                    <span class={`flex md:inline-flex items-center justify-center min-h-9 px-0.5 md:px-2.5 py-2 md:min-h-0 md:py-1 rounded-full text-xs font-medium transition-all ${
                       pref.visited ? `${badgeVisited} hover:bg-white/30` : badgeUnvisited
                     }`}>
                       {pref.shortName}
@@ -226,7 +220,7 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
                   );
                 })}
               </div>
-            </div></div>
+            </div>
           </div>
         );
       })}
@@ -237,14 +231,14 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
         class="overseas-earth rounded-2xl overflow-hidden flex flex-col md:col-span-2 xl:col-span-1 cursor-default border border-sky-300/30 shadow-[0_0_28px_rgba(56,189,248,0.18)]"
         aria-disabled="true"
       >
-        <div class="px-3 py-2.5 md:px-5 md:py-4 flex-1 md:flex-none flex items-start md:items-center max-md:flex-col justify-between">
+        <div class="px-3 py-3 md:px-5 md:py-4 flex items-center justify-between">
           <div>
             <div class="text-sky-50 font-bold text-sm md:text-lg tracking-wide">海外</div>
             <div class="text-sky-100/70 text-xs tracking-[0.2em] uppercase max-md:hidden">Overseas</div>
           </div>
           <div class="text-right">
             <!-- 幅が狭いと地球の縁と重なるので下地を敷く -->
-            <div class="text-emerald-200 font-semibold text-xs md:text-sm rounded-full bg-[#060a1c]/70 backdrop-blur-sm px-1.5 md:px-2.5 py-0.5">準備中</div>
+            <div class="text-emerald-200 font-semibold text-xs md:text-sm rounded-full bg-[#060a1c]/70 backdrop-blur-sm px-2.5 py-0.5">準備中</div>
           </div>
         </div>
         <div class="max-md:hidden px-5 pb-4 flex-1 flex items-center justify-start gap-2 text-sky-100/60 min-h-[4.5rem]">
@@ -330,29 +324,8 @@ const badgeUnvisited = 'bg-white/5 text-gray-500 border border-white/10';
     stroke-width: 0.8;
     stroke-linejoin: round;
   }
-  /* スマホの地方のタイル。どこを押しても開き、矢印が回る。中身は段の下に高さを伸ばして出る */
-  @media (width < 48rem) {
-    .region-head { min-height: 5.25rem; border-radius: 1rem; }
-    .region-open { position: absolute; inset: 0; border-radius: inherit; cursor: pointer; color: #f8fafc; }
-    .region-open:active { background: rgb(0 0 0 / 0.15); }
-    .region-open:focus-visible { outline: 2px solid #f8fafc; outline-offset: -4px; }
-    .region-open svg { position: absolute; right: 0.5rem; bottom: 0.5rem; width: 1.375rem; height: 1.375rem; padding: 0.1875rem; border-radius: 999px; background: rgb(0 0 0 / 0.28); transition: rotate 0.4s cubic-bezier(0.3, 1.45, 0.5, 1); }
-    .region-open[aria-expanded='true'] svg { rotate: 180deg; }
-    .region-head:has([aria-expanded='true']) { box-shadow: 0 0 0 2px #f8fafc; }
-    .region-body {
-      grid-column: 1 / -1;
-      overflow: clip;
-      border: 1px solid rgb(255 255 255 / 0.18);
-      border-radius: 1rem;
-      background: rgb(255 255 255 / 0.07);
-      interpolate-size: allow-keywords;
-      transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s, display 0.35s allow-discrete;
-    }
-    :global(body.light-mode) .region-body { border-color: rgb(0 0 0 / 0.2); background: rgb(255 255 255 / 0.4); }
-    .region-head:has([aria-expanded='false']) + .region-body { display: none; height: 0; opacity: 0; }
-    @starting-style { .region-body { height: 0; opacity: 0; } }
-  }
-  @media (prefers-reduced-motion: reduce) { .region-open svg, .region-body { transition: none; } }
+  /* スマホは左に地方の名前、右に都道府県。左の幅はどの地方も同じにそろえる */
+  @media (width < 48rem) { .region-card { grid-template-columns: 5.5rem 1fr; } }
   /* 都道府県バッジと凡例の見本の ✓。ダークは text-green-400 のまま。ライトモードの薄い灰色の地では
      green-400 が溶けて見えなかったので、ライトモードだけ濃い緑（green-900）にする。
      バッジの地は半透明で、セクションのあたりの背景は濃い側の灰色になる。green-800（global.css のほかの緑）では

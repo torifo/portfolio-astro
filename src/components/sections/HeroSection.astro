@@ -4,9 +4,10 @@ import { fetchProfile } from '../../lib/microcms';
 const profile = await fetchProfile();
 ---
 
-<section id="hero" class="relative min-h-screen max-md:min-h-[calc(100svh-5rem)] flex items-center justify-center overflow-hidden">
-  <!-- 背景エフェクト -->
-  <div class="absolute inset-0 pointer-events-none">
+<section id="hero" class="relative min-h-screen max-md:min-h-[calc(100svh-5rem)] max-md:py-7 flex items-center justify-center">
+  <!-- 背景エフェクト。上下の端は消えるようにぼかし、ヘッダーや次の節との間に線を出さない。
+       はみ出しを切るのはここだけにする（section で切ると、アイコンの光まで切れる） -->
+  <div class="hero-lights absolute inset-0 pointer-events-none overflow-hidden">
     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob"></div>
     <div class="absolute top-3/4 right-1/4 w-96 h-96 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
     <div class="absolute bottom-1/4 left-1/2 w-96 h-96 bg-gradient-to-r from-emerald-400 to-cyan-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
@@ -15,8 +16,8 @@ const profile = await fetchProfile();
   <div class="container mx-auto px-6 relative z-10">
     <div class="text-center max-w-4xl mx-auto">
       <!-- アバター -->
-      <div class="mb-8 animate-fade-in-up">
-        <div class="w-32 h-32 mx-auto mb-6 relative">
+      <div class="mb-4 md:mb-8 animate-fade-in-up">
+        <div class="w-24 h-24 md:w-32 md:h-32 mx-auto md:mb-6 relative">
           <div class="w-full h-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 rounded-full animate-pulse-glow"></div>
           <div class="absolute inset-2 bg-gray-800 rounded-full flex items-center justify-center">
             <img src="/images/toriforium_circle.png" alt="torifo Avatar" class="w-full h-full rounded-full object-cover" />
@@ -25,8 +26,8 @@ const profile = await fetchProfile();
       </div>
 
       <!-- メインタイトル -->
-      <div class="mb-6 animate-fade-in-up hero-delay-100">
-        <h1 class="hero-title font-bold mb-4">
+      <div class="mb-4 md:mb-6 animate-fade-in-up hero-delay-100">
+        <h1 class="hero-title font-bold mb-2 md:mb-4">
           <span class="gradient-text-cyan">とりふぉりうむ</span>
           <br>
           <span class="text-white">ポートフォリオ</span>
@@ -37,7 +38,7 @@ const profile = await fetchProfile();
       </div>
 
       <!-- サブタイトル -->
-      <div class="mb-8 animate-fade-in-up hero-delay-250">
+      <div class="mb-5 md:mb-8 animate-fade-in-up hero-delay-250">
         <p class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto">
           <!-- 句読点は「、。」に統一。強調句を inline-block にして途中で割れないようにし、
                390px 幅で「多様な」だけが1行目に残る崩れを防ぐ（2026-11-11 レビューで修正）。
@@ -48,8 +49,8 @@ const profile = await fetchProfile();
       </div>
 
       <!-- キーワード -->
-      <div class="mb-10 animate-fade-in-up hero-delay-400">
-        <div class="flex flex-wrap justify-center gap-3">
+      <div class="mb-6 md:mb-10 animate-fade-in-up hero-delay-400">
+        <div class="flex flex-wrap justify-center gap-2 md:gap-3">
           <a href="#games" class="px-4 py-2 glass rounded-full text-sm text-cyan-300 border border-cyan-400/30 hover:bg-cyan-400/10 transition-all duration-300">原神</a>
           <a href="#games" class="px-4 py-2 glass rounded-full text-sm text-emerald-300 border border-emerald-400/30 hover:bg-emerald-400/10 transition-all duration-300">ゼンゼロ</a>
           <a href="#games" class="px-4 py-2 glass rounded-full text-sm text-sky-300 border border-sky-400/30 hover:bg-sky-400/10 transition-all duration-300">ブルアカ</a>
@@ -91,6 +92,7 @@ const profile = await fetchProfile();
 </section>
 
 <style>
+  .hero-lights { mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent); }
   /* セクション固有のスタイル */
   #hero {
     background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%);

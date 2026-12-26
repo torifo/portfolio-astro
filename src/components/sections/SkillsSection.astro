@@ -152,15 +152,16 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
 
     <!-- スキルカテゴリ。先頭の TOP_COUNT 個は常に見せ、残りは畳む。
          スマホでは2列のタイル（ロゴだけ）にし、押すと段の下に全部の名前とレベルを開く -->
-    <div class="grid grid-flow-dense gap-3 md:gap-4 grid-cols-2 xl:grid-cols-4">
-      {sortedCategories.map(([category, categorySkills]) => {
+    <div class="grid grid-flow-dense gap-3 md:gap-4 grid-cols-2 xl:grid-cols-4" data-per-row="2">
+      {sortedCategories.map(([category, categorySkills], index) => {
+        const row = Math.floor(index / 2); // スマホでの段。中身を段の下にそろえるのに使う
         const look = lookOf(category);
         const slug = skillCategorySlug[category] ?? category;
         const top = categorySkills.slice(0, TOP_COUNT);
         const rest = categorySkills.slice(TOP_COUNT);
         return (
           <>
-          <div id={`skills-${slug}`} class="skill-card glass tinted rounded-2xl p-3 md:p-4 scroll-mt-28 flex flex-col" style={`--ac: ${look.ac}`}>
+          <div id={`skills-${slug}`} class="skill-card glass tinted rounded-2xl p-3 md:p-4 scroll-mt-28 flex flex-col" style={`--ac: ${look.ac}; --row: ${row}`}>
             <div class="skill-head flex items-center gap-3 min-h-12">
               <span class="tinted-icon">
                 <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={look.icon}></path></svg>
@@ -198,7 +199,7 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
             )}
             <Fold panel={`fold-${slug}`} label={`${category} ${categorySkills.length}個`} class={rest.length > 1 ? undefined : 'fold-phone'} count={rest.length} unit="個" images={rest.filter((s) => s.icon).map((s) => cmsImage(s.icon!.url, { w: 64, h: 64 }))} />
           </div>
-          <FoldPanel id={`fold-${slug}`} title={category} summary={`ほか${rest.length}個`} ac={look.ac} tile class={rest.length > 1 ? undefined : 'fold-phone'}>
+          <FoldPanel id={`fold-${slug}`} title={category} summary={`ほか${rest.length}個`} ac={look.ac} tile row={row} class={rest.length > 1 ? undefined : 'fold-phone'}>
               <ul class="skill-rest grid gap-2 md:gap-3">
                 {/* スマホではタイルにロゴしか出ないので、先頭の3個もここに名前つきで出す */}
                 {[...top, ...rest].map((skill, i) => (
@@ -264,6 +265,17 @@ const sortedCategories = Object.entries(skillsByCategory).sort(([a], [b]) => {
   .skill-top:hover .skill-aura { opacity: 0.85; }
   :global(body.light-mode) .skill-aura { filter: blur(16px) saturate(1.8); opacity: 0.45; }
   @media (prefers-reduced-motion: reduce) { .skill-logo { transition: none; } }
+
+  /* 開いた中身は段の下に置く。1つなら横いっぱい、両方開いたら半分ずつ、それぞれのタイルの真下に並べる */
+  @media (width < 48rem) {
+    .skill-card { order: calc(var(--row) * 2); }
+    :global(#skills .fold-panel) { order: calc(var(--row) * 2 + 1); }
+    :global(#skills .fold-panel[data-share='2']) { grid-column: span 1; }
+    :global(#skills .fold-panel[data-share='2'] > div) { padding: 0.75rem 0.625rem; }
+    :global(#skills .fold-panel[data-share='2'] .panel-title) { display: none; }
+    :global(#skills .fold-panel[data-share='2']) .skill-rest { grid-template-columns: 1fr; }
+    :global(#skills .fold-panel[data-share='2']) .skill-rest li > span:first-child { width: 1.875rem; height: 1.875rem; }
+  }
 
   /* スマホのタイル。上の段に線画・数・矢印、次に分野の名前、下にロゴ3つ。どこを押しても開く */
   @media (width < 48rem) {

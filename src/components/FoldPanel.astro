@@ -9,15 +9,16 @@ interface Props {
   summary: string;
   ac: string;
   tile?: boolean;
+  row?: number;
   class?: string;
   [key: `data-${string}`]: string;
 }
-const { id, title, summary, ac, tile = false, class: className, ...rest } = Astro.props;
+const { id, title, summary, ac, tile = false, row, class: className, ...rest } = Astro.props;
 ---
 
-<div id={id} class:list={['fold-panel glass tinted rounded-2xl', tile && 'from-tile', className]} style={`--ac: ${ac}`} hidden {...rest}>
+<div id={id} class:list={['fold-panel glass tinted rounded-2xl', tile && 'from-tile', className]} style={`--ac: ${ac}${row === undefined ? '' : `; --row: ${row}`}`} hidden {...rest}>
   <div class:list={[tile ? 'p-4' : 'px-4 pt-2 pb-4', 'md:p-5']}>
-    <p class:list={[tile ? 'flex' : 'hidden md:flex', 'items-baseline gap-3 mb-4']}><span class="text-white font-bold">{title}</span><span class="tinted-text text-sm font-semibold max-md:hidden">{summary}</span></p>
+    <p class:list={['panel-title', tile ? 'flex' : 'hidden md:flex', 'items-baseline gap-3 mb-4']}><span class="text-white font-bold">{title}</span><span class="tinted-text text-sm font-semibold max-md:hidden">{summary}</span></p>
     <slot />
   </div>
 </div>
