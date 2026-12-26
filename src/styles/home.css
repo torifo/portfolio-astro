@@ -2,6 +2,7 @@
    768px 以上は節の間を詰める。1024px 以上は About と Skills、Opus と Articles、Journey と Games を横に組む。
    組にした節は、見出しの高さをそろえ、その下の中身も同じ高さで始まり同じ高さで終わる（subgrid） */
 .home { line-break: strict; } /* 小さい仮名や「ー」を行の頭に置かない */
+.home p, .home .article-title { text-wrap: pretty; } /* 最後の行を 1 文字だけにしない */
 .home h2 + p { text-wrap: balance; }
 
 @media (width < 64rem) {

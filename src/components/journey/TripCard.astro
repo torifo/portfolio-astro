@@ -7,7 +7,7 @@
 // 足りない部分には、端を鏡に映して延ばした画像（cover.fill）を手前の画像とぴったり重なる位置に敷いてぼかし、
 // 手前の画像の端を透明にしてつなぐ（global.css の cover-*）。投稿のサムネで代えた旅は、同じ画像を広げてぼかす。
 // 手前と余白がずれないよう、ホバーの拡大は両方をまとめた枠にかける。
-import { coverFor, formatRange, prefectureByCode, type Trip } from '../../lib/journey';
+import { coverFor, formatRange, prefectureByCode, titleChunks, type Trip } from '../../lib/journey';
 
 interface Props {
   trip: Trip;
@@ -73,8 +73,8 @@ const sizes = compact ? '(min-width: 768px) 310px, (min-width: 640px) 50vw, 100v
   )}
   <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
   <div class:list={['absolute inset-x-0 bottom-0', compact ? 'p-3' : 'p-4']}>
-    <div class:list={['photo-title font-semibold leading-snug line-clamp-2', compact ? 'text-xs' : 'text-sm']}>
-      {trip.title}
+    <div class:list={['photo-title font-semibold leading-snug line-clamp-2 break-keep wrap-anywhere', compact ? 'text-xs' : 'text-sm']}>
+      {titleChunks(trip.title).map((chunk) => <>{chunk}<wbr /></>)}
     </div>
     <div class="photo-meta text-[11px] mt-1">{formatRange(trip.start, trip.end)}・{trip.postCount}件</div>
     {prefectures.length > 0 && (
