@@ -63,6 +63,11 @@
  ],
  "qiita": [
   {
+   "title": "Macの統合ログで、AndroidからのAirDropが0バイトで止まった場所を確かめる手順",
+   "url": "https://qiita.com/qiitarium/items/7ced7202d21bc87b537c",
+   "date": "2026-12-26"
+  },
+  {
    "title": "Node.jsのwsで、何も保存しない中継サーバーを作り、触れた場所をほかの人の画面に届ける",
    "url": "https://qiita.com/qiitarium/items/e7c9b3bda7a58afa1844",
    "date": "2026-12-24"
