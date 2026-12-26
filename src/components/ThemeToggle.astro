@@ -6,10 +6,10 @@
   <!-- 現在時刻表示 -->
   <div class="current-time text-cyan-400 font-mono text-sm"></div>
   
-  <!-- 日の出・日没時間表示 -->
-  <div class="sun-times text-xs space-y-1">
-    <div id="sunriseTime" class="text-orange-300 font-medium shadow-text">Sunrise: --:--</div>
-    <div id="sunsetTime" class="text-purple-400 font-medium shadow-text">Sunset: --:--</div>
+  <!-- 日の出・日没時間表示。名前の長さが違っても時刻が縦にそろうよう、時刻を右端に寄せる -->
+  <div class="text-xs space-y-1">
+    <div id="sunriseTime" class="text-orange-300 font-medium shadow-text flex justify-between gap-x-1.5 tabular-nums"><span>Sunrise:</span> <span data-time>--:--</span></div>
+    <div id="sunsetTime" class="text-purple-400 font-medium shadow-text flex justify-between gap-x-1.5 tabular-nums"><span>Sunset:</span> <span data-time>--:--</span></div>
   </div>
   
   <!-- テーマ切り替えボタン -->
@@ -258,20 +258,20 @@
       const sunsetTime = formatTime(sunsetUTC);
 
       // 日の出・日没時間を表示
-      const sunriseElement = document.getElementById('sunriseTime');
-      const sunsetElement = document.getElementById('sunsetTime');
+      const sunriseElement = document.querySelector('#sunriseTime [data-time]');
+      const sunsetElement = document.querySelector('#sunsetTime [data-time]');
 
-      if (sunriseElement) sunriseElement.textContent = `Sunrise: ${sunriseTime}`;
-      if (sunsetElement) sunsetElement.textContent = `Sunset: ${sunsetTime}`;
+      if (sunriseElement) sunriseElement.textContent = sunriseTime;
+      if (sunsetElement) sunsetElement.textContent = sunsetTime;
 
     } catch (error) {
       console.error('日の出・日没時間の取得エラー:', error);
 
-      const sunriseElement = document.getElementById('sunriseTime');
-      const sunsetElement = document.getElementById('sunsetTime');
+      const sunriseElement = document.querySelector('#sunriseTime [data-time]');
+      const sunsetElement = document.querySelector('#sunsetTime [data-time]');
 
-      if (sunriseElement) sunriseElement.textContent = 'Sunrise: 未取得';
-      if (sunsetElement) sunsetElement.textContent = 'Sunset: 未取得';
+      if (sunriseElement) sunriseElement.textContent = '未取得';
+      if (sunsetElement) sunsetElement.textContent = '未取得';
     }
   }
 
@@ -331,11 +331,11 @@
       const sunsetTime = formatTime(sunsetUTC);
 
       // 日の出・日没時間を表示（正しい順序で）
-      const sunriseElement = document.getElementById('sunriseTime');
-      const sunsetElement = document.getElementById('sunsetTime');
+      const sunriseElement = document.querySelector('#sunriseTime [data-time]');
+      const sunsetElement = document.querySelector('#sunsetTime [data-time]');
 
-      if (sunriseElement) sunriseElement.textContent = `Sunrise: ${sunriseTime}`;
-      if (sunsetElement) sunsetElement.textContent = `Sunset: ${sunsetTime}`;
+      if (sunriseElement) sunriseElement.textContent = sunriseTime;
+      if (sunsetElement) sunsetElement.textContent = sunsetTime;
 
       // テーマ切り替えロジック（UTCで統一して比較）
       // 日の出後から日没前の場合：ライトモード
@@ -372,11 +372,11 @@
       // アイコンを更新
       updateThemeIcon();
 
-      const sunriseElement = document.getElementById('sunriseTime');
-      const sunsetElement = document.getElementById('sunsetTime');
+      const sunriseElement = document.querySelector('#sunriseTime [data-time]');
+      const sunsetElement = document.querySelector('#sunsetTime [data-time]');
 
-      if (sunriseElement) sunriseElement.textContent = 'Sunrise: 未取得';
-      if (sunsetElement) sunsetElement.textContent = 'Sunset: 未取得';
+      if (sunriseElement) sunriseElement.textContent = '未取得';
+      if (sunsetElement) sunsetElement.textContent = '未取得';
     }
   }
 

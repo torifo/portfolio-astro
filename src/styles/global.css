@@ -478,10 +478,6 @@ body {
 }
 
 /* 時間表示のスタイル調整 */
-.sun-times {
-  min-width: 100px;
-}
-
 .current-time {
   min-width: 60px;
   text-align: center;
