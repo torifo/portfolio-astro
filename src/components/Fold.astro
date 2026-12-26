@@ -1,16 +1,20 @@
 ---
 // Fold.astro - 先頭の数件だけ見せて、残りを開くボタン（Skills と Opus で共用）。中身は FoldPanel に置く。
 // 畳んだ中身の絵を重ねて見せ、何が入っているかが開く前に分かるようにする。色は親の --ac を使う
+// スマホの Skills では、このボタンがタイル全体を覆い、右上の矢印だけを見せる（SkillsSection の .skill-card）
 interface Props {
   panel: string;
   count: number;
   unit: string;
   images: string[];
+  label?: string;
+  class?: string;
 }
-const { panel, count, unit, images } = Astro.props;
+const { panel, count, unit, images, label, class: className } = Astro.props;
 ---
 
-<button type="button" class="fold" aria-expanded="false" aria-controls={panel}>
+<button type="button" class:list={['fold', className]} data-fold aria-expanded="false" aria-controls={panel}>
+  {label && <span class="sr-only">{label}</span>}
   <span class="fold-peek" aria-hidden="true">
     {images.slice(0, 5).map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}
   </span>
@@ -19,11 +23,13 @@ const { panel, count, unit, images } = Astro.props;
 </button>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.fold').forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-fold]').forEach((button) => {
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
-      document.getElementById(button.getAttribute('aria-controls')!)!.hidden = !open;
+      // Journey の地方は PC ではいつも開いているので、CSS が aria-expanded を見て開け閉めする
+      const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+      if (panel.matches('.fold-panel')) panel.hidden = !open;
     });
   });
 
@@ -127,11 +133,12 @@ const { panel, count, unit, images } = Astro.props;
   /* どのカードの中身かが分かるように、開いたカードと帯を同じ濃さの枠にする */
   .tinted:has(.fold[aria-expanded='true']), body .fold-panel.tinted { border-color: rgb(var(--ac) / 0.75); }
   @media (width < 48rem) {
-    .tinted:has(.fold[aria-expanded='true']) { padding-bottom: 0.5rem; border-bottom-width: 0 !important; border-end-start-radius: 0; border-end-end-radius: 0; }
-    .fold-panel { margin-top: -1rem; border-top-width: 0 !important; border-start-start-radius: 0; border-start-end-radius: 0; }
-    body .fold-panel.tinted { background-image: none; }
-    .fold-panel::before { display: none; }
+    .tinted:not(.skill-card):has(.fold[aria-expanded='true']) { padding-bottom: 0.5rem; border-bottom-width: 0 !important; border-end-start-radius: 0; border-end-end-radius: 0; }
+    .fold-panel:not(.from-tile) { margin-top: -1rem; border-top-width: 0 !important; border-start-start-radius: 0; border-start-end-radius: 0; }
+    body .fold-panel.tinted:not(.from-tile) { background-image: none; }
+    .fold-panel:not(.from-tile)::before { display: none; }
   }
+  @media (width >= 48rem) { .fold-phone { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .fold, .fold *, .fold-panel, .fold-panel * { transition: none !important; animation: none !important; }
   }

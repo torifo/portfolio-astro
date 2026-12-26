@@ -1,20 +1,23 @@
 ---
 // FoldPanel.astro - Fold を押すと出る中身。グリッドの中で、開いたカードのすぐ後ろに置く。
 // PC では横いっぱいの帯になり、grid-flow-dense で後ろのカードが前の段の空きに詰まるので、
-// 帯は必ず開いたカードの段のすぐ下に出る（隣の列に空きができない）。スマホではカードの続きに見せる
+// 帯は必ず開いたカードの段のすぐ下に出る（隣の列に空きができない）。スマホではカードの続きに見せる。
+// tile はスマホで2列のタイルから開くとき（Skills）。続きでなく、題の付いた帯にする
 interface Props {
   id: string;
   title: string;
   summary: string;
   ac: string;
+  tile?: boolean;
+  class?: string;
   [key: `data-${string}`]: string;
 }
-const { id, title, summary, ac, ...rest } = Astro.props;
+const { id, title, summary, ac, tile = false, class: className, ...rest } = Astro.props;
 ---
 
-<div id={id} class="fold-panel glass tinted rounded-2xl" style={`--ac: ${ac}`} hidden {...rest}>
-  <div class="px-4 pt-2 pb-4 md:p-5">
-    <p class="hidden md:flex items-baseline gap-3 mb-4"><span class="text-white font-bold">{title}</span><span class="tinted-text text-sm font-semibold">{summary}</span></p>
+<div id={id} class:list={['fold-panel glass tinted rounded-2xl', tile && 'from-tile', className]} style={`--ac: ${ac}`} hidden {...rest}>
+  <div class:list={[tile ? 'p-4' : 'px-4 pt-2 pb-4', 'md:p-5']}>
+    <p class:list={[tile ? 'flex' : 'hidden md:flex', 'items-baseline gap-3 mb-4']}><span class="text-white font-bold">{title}</span><span class="tinted-text text-sm font-semibold max-md:hidden">{summary}</span></p>
     <slot />
   </div>
 </div>

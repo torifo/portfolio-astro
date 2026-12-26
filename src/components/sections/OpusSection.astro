@@ -44,6 +44,9 @@ const kindLook: Record<string, { ac: string; icon: string; lead?: string }> = {
 };
 const lookOf = (title: string) => kindLook[title] ?? { ac: '148 163 184', icon: 'M5 5h14v14H5z', lead: undefined };
 
+// スマホで最初に見せる種類（作品がいちばん多いもの）
+const phoneFirst = visibleOpus.reduce((a, b) => (b.relatedLinks.length > a.relatedLinks.length ? b : a), visibleOpus[0])?.category[0];
+
 // ロゴやアイコンのような正方形に近い絵は、枠に合わせて切ると顔や字が欠けるので全体を見せる
 const isWide = (img?: { width?: number; height?: number }) => !img?.width || !img?.height || img.width / img.height > 1.3;
 
@@ -61,42 +64,51 @@ const getGridColumns = (itemCount: number) => {
 <section id="opus" class="py-20 relative">
   <div class="container mx-auto px-6">
     <!-- セクションタイトル -->
-    <div class="text-center mb-8 md:mb-12">
-      <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Opus</h2>
-      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
-        これまでに手がけた主要な開発プロジェクトをご紹介します。<br>
+    <div class="text-center mb-5 md:mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Opus</h2>
+      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
+        これまでに手がけた主要な開発プロジェクトをご紹介します。<br class="max-md:hidden">
         技術選定から実装まで、一貫してこだわり抜いて制作しています。
       </p>
     </div>
 
-    <!-- カテゴリーフィルター -->
+    <!-- カテゴリーフィルター。スマホでは線画と件数の付いたタイルにし、選んだ1種類だけを見せる（縦に6枚積むと長すぎる） -->
     {allCategories.length > 0 && (
-      <div class="mb-8 text-center">
-        <div class="flex flex-wrap justify-center gap-3">
+      <div class="mb-4 md:mb-8 text-center">
+        <div class="filter-tiles flex flex-wrap justify-center gap-3">
           <button
-            class="px-4 py-2 bg-white/10 text-white rounded-full text-sm font-medium transition-all hover:bg-white/20 cursor-pointer category-filter-btn active-filter"
+            class="max-md:hidden px-4 py-2 bg-white/10 text-white rounded-full text-sm font-medium transition-all hover:bg-white/20 cursor-pointer category-filter-btn active-filter"
             data-category="all"
             type="button"
             aria-pressed="true"
           >
             All
           </button>
-          {allCategories.map((category) => (
+          {allCategories.map((category) => {
+            const project = visibleOpus.find((item) => item.category.includes(category));
+            return (
             <button
               class={`px-4 py-2 ${getCategoryColor(category)} rounded-full text-sm font-medium transition-all cursor-pointer category-filter-btn`}
               data-category={category}
               type="button"
               aria-pressed="false"
             >
+              {project && (
+                <span class="md:hidden flex items-center justify-between w-full" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={lookOf(project.title).icon}></path></svg>
+                  <span class="text-base font-bold tabular-nums">{project.relatedLinks.length}</span>
+                </span>
+              )}
               {category}
             </button>
-          ))}
+            );
+          })}
         </div>
       </div>
     )}
 
     <!-- プロジェクトグリッド -->
-    <div class={`opus-grid grid grid-flow-dense ${getGridColumns(visibleOpus.length)} gap-4 md:gap-6`}>
+    <div class={`opus-grid grid grid-flow-dense ${getGridColumns(visibleOpus.length)} gap-4 md:gap-6`} data-phone-first={phoneFirst}>
       {visibleOpus.map((project) => {
         const look = lookOf(project.title);
         const works = project.relatedLinks.map((link, i) => ({
@@ -117,7 +129,7 @@ const getGridColumns = (itemCount: number) => {
 
         return (
           <>
-          <div class="glass tinted rounded-2xl p-4 flex flex-col opus-project-card" data-categories={project.category.join(',')} style={`--ac: ${look.ac}`}>
+          <div class:list={['glass tinted rounded-2xl p-4 flex flex-col opus-project-card', !project.category.includes(phoneFirst) && 'max-md:hidden']} data-categories={project.category.join(',')} style={`--ac: ${look.ac}`}>
             <div class="flex items-center gap-3 mb-3">
               <span class="tinted-icon">
                 <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={look.icon}></path></svg>
@@ -168,25 +180,25 @@ const getGridColumns = (itemCount: number) => {
     </div>
 
     <!-- 全体像への案内 -->
-    <div class="mt-8">
-      <div class="glass rounded-2xl p-6 md:p-8">
-        <h3 class="text-white font-semibold text-lg mb-3">ここに載せているのは一部です</h3>
-        <p class="text-gray-400 text-sm leading-relaxed mb-6">
-          このセクションで紹介しているのは、意図や過程まで書き残しておきたい作品です。実際には100を超えるリポジトリを公開していて、公開中のサービスもここに並んでいるものだけではありません。全体を見たい場合は次の2つをどうぞ。
+    <div class="mt-3 md:mt-8">
+      <div class="glass rounded-2xl p-4 md:p-8">
+        <h3 class="text-white font-semibold md:text-lg mb-1 md:mb-3">ここに載せているのは一部です</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6">
+          <span class="max-md:hidden">このセクションで紹介しているのは、意図や過程まで書き残しておきたい作品です。</span>実際には100を超えるリポジトリを公開していて、公開中のサービスもここに並んでいるものだけではありません。<span class="max-md:hidden">全体を見たい場合は次の2つをどうぞ。</span>
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-4">
           <a
             href="https://opulse-monitor.torifo.deno.net/"
             target="_blank"
             rel="noopener noreferrer"
-            class="glass rounded-xl p-5 hover-lift block group border border-cyan-400/20"
+            class="glass rounded-xl px-4 py-3 md:p-5 hover-lift block group border border-cyan-400/20"
           >
-            <div class="flex items-center gap-2 mb-2">
+            <div class="flex items-center gap-2 mb-1 md:mb-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span class="text-white font-medium">opulse — 稼働モニター</span>
             </div>
-            <p class="text-gray-300 text-xs leading-relaxed mb-3">
-              公開中のリポジトリの稼働・更新状況を1画面で見るために自作したダッシュボードです。時刻と天候で背景が変わります。ポートフォリオとは別のインフラ（Deno Deploy）に置いてあるので、こちらのサーバーが落ちていても見られます。
+            <p class="text-gray-300 text-xs leading-relaxed mb-1 md:mb-3">
+              公開中のリポジトリの稼働・更新状況を1画面で見るために自作したダッシュボードです。<span class="max-md:hidden">時刻と天候で背景が変わります。ポートフォリオとは別のインフラ（Deno Deploy）に置いてあるので、こちらのサーバーが落ちていても見られます。</span>
             </p>
             <span class="inline-flex items-center gap-1 text-xs text-cyan-300 group-hover:text-cyan-200 transition-colors">
               opulse-monitor.torifo.deno.net
@@ -200,16 +212,16 @@ const getGridColumns = (itemCount: number) => {
             href="https://github.com/torifo?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            class="glass rounded-xl p-5 hover-lift block group border border-white/10"
+            class="glass rounded-xl px-4 py-3 md:p-5 hover-lift block group border border-white/10"
           >
-            <div class="flex items-center gap-2 mb-2">
+            <div class="flex items-center gap-2 mb-1 md:mb-2">
               <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
               </svg>
               <span class="text-white font-medium">リポジトリ一覧</span>
             </div>
-            <p class="text-gray-300 text-xs leading-relaxed mb-3">
-              作りかけのものや習作も含めて、公開しているコードはすべてここにあります。デザイン習作やアニメーションの実装など、単体では作品として並べていないものも多くあります。
+            <p class="text-gray-300 text-xs leading-relaxed mb-1 md:mb-3">
+              作りかけのものや習作も含めて、公開しているコードはすべてここにあります。<span class="max-md:hidden">デザイン習作やアニメーションの実装など、単体では作品として並べていないものも多くあります。</span>
             </p>
             <span class="inline-flex items-center gap-1 text-xs text-gray-300 group-hover:text-white transition-colors">
               github.com/torifo?tab=repositories
@@ -225,17 +237,17 @@ const getGridColumns = (itemCount: number) => {
     <!-- 統計情報。スマホでは縦に3つ積んで長くなっていたので、どの幅でも3列に並べる（2026-11-11 レビューで修正）。
          390px では1枠の内側が約90pxしかないので、文字と余白を小さくし、見出しは <wbr> の所でだけ折り返す（break-keep）。
          それでも入らない320px級の幅では、はみ出す代わりに語の途中で折る（wrap-anywhere）。数え方は変えていない -->
-    <div class="mt-8 grid grid-cols-3 gap-3 md:gap-8">
-      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
-        <div class="text-2xl md:text-3xl font-bold gradient-text-cyan mb-1 md:mb-2">{opus.length}</div>
+    <div class="mt-3 md:mt-8 grid grid-cols-3 gap-3 md:gap-8">
+      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
+        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{opus.length}</div>
         <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">開発<wbr />プロジェクト</p>
       </div>
-      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
-        <div class="text-2xl md:text-3xl font-bold gradient-text mb-1 md:mb-2">{allCategories.length}</div>
+      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
+        <div class="text-xl md:text-3xl font-bold gradient-text md:mb-2">{allCategories.length}</div>
         <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">技術<wbr />カテゴリ</p>
       </div>
-      <div class="text-center glass px-2 py-4 md:p-6 rounded-2xl hover-lift">
-        <div class="text-2xl md:text-3xl font-bold gradient-text-cyan mb-1 md:mb-2">{opus.reduce((acc, project) => acc + project.relatedLinks.length, 0)}</div>
+      <div class="text-center glass px-2 py-2.5 md:p-6 rounded-2xl hover-lift">
+        <div class="text-xl md:text-3xl font-bold gradient-text-cyan md:mb-2">{opus.reduce((acc, project) => acc + project.relatedLinks.length, 0)}</div>
         <p class="text-gray-300 text-xs md:text-base break-keep wrap-anywhere">関連<wbr />サービス</p>
       </div>
     </div>
@@ -275,6 +287,7 @@ const getGridColumns = (itemCount: number) => {
 
         // カードの表示/非表示を切り替え
         projectCards.forEach(function(card) {
+          card.classList.remove('max-md:hidden'); // 組み立てのときに付けた、スマホの最初の1種類だけを見せる印
           if (selectedCategory === 'all') {
             card.style.display = '';
           } else {
@@ -283,6 +296,21 @@ const getGridColumns = (itemCount: number) => {
           }
         });
       });
+    });
+
+    // スマホでは1種類だけ選んだ状態から始める。画面を回して幅が広くなったら全部に戻す
+    const phone = window.matchMedia('(width < 48rem)');
+    const pick = function(category) {
+      const btn = document.querySelector('.category-filter-btn[data-category="' + category + '"]');
+      if (btn) btn.click();
+    };
+    const first = document.querySelector('.opus-grid').getAttribute('data-phone-first');
+    let narrow = phone.matches;
+    if (narrow) pick(first);
+    phone.addEventListener('change', function(e) {
+      if (e.matches === narrow) return; // 幅が変わっていないのに届くことがある
+      narrow = e.matches;
+      pick(narrow ? first : 'all');
     });
   });
 </script>
@@ -299,6 +327,11 @@ const getGridColumns = (itemCount: number) => {
   .work-lead-image { transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   .work-lead:hover .work-lead-image { scale: 1.04; }
   @media (width >= 48rem) { .work-lead-media { min-height: 11rem; } }
+  /* 種類を選び直すと、選んだカードが下から浮かぶ */
+  @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+    .opus-project-card { animation: work-in 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes work-in { from { opacity: 0; translate: 0 0.75rem; } }
+  }
 
   .work-row {
     position: relative;

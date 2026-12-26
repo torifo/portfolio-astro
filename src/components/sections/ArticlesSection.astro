@@ -15,25 +15,35 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
 
 <section id="articles" class="py-20 relative">
   <div class="container mx-auto px-6">
-    <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Articles</h2>
-      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+    <div class="text-center mb-5 md:mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-2 md:mb-4">Articles</h2>
+      <p class="text-gray-400 md:text-lg max-w-2xl mx-auto">
         作品をつくりながら書いた記事です。
       </p>
     </div>
 
+    <!-- スマホではどちらか1つを選んで見せる -->
+    <div class="md:hidden grid grid-cols-2 gap-2 mb-3">
+      {sites.map((site, i) => (
+        <button type="button" class="site-tab glass rounded-xl min-h-12 flex items-center justify-center gap-2 font-bold text-white cursor-pointer" style={`--brand: ${site.brand}; --brand-text: ${site.text}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`articles-${site.name}`}>
+          <svg class="brand-mark w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={site.logo} /></svg>
+          {site.name}
+        </button>
+      ))}
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-      {sites.map((site) => (
-        <div class="article-card glass rounded-2xl p-6 md:p-8" style={`--brand: ${site.brand}; --brand-text: ${site.text}`}>
-          <h3 class="flex items-center gap-3 text-xl font-bold text-white">
+      {sites.map((site, i) => (
+        <div id={`articles-${site.name}`} class:list={['article-card glass rounded-2xl p-4 md:p-8', i > 0 && 'max-md:hidden']} style={`--brand: ${site.brand}; --brand-text: ${site.text}`}>
+          <h3 class="max-md:sr-only flex items-center gap-3 text-xl font-bold text-white">
             <svg class="brand-mark w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={site.logo} /></svg>
             {site.name}
           </h3>
-          <p class="text-gray-400 text-sm mt-1 mb-4">{site.about}</p>
+          <p class="text-gray-400 text-sm md:mt-1 mb-1 md:mb-4">{site.about}</p>
           <ul class="divide-y divide-white/10">
             {site.items.slice(0, SHOWN).map((item) => (
               <li>
-                <a href={item.url} target="_blank" rel="noopener noreferrer" class="article-link flex flex-col sm:flex-row sm:gap-4 py-3">
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="article-link flex flex-col sm:flex-row sm:gap-4 py-2.5 md:py-3">
                   <time datetime={item.date} class="shrink-0 text-gray-400 text-xs font-mono leading-6">{formatDate(item.date)}</time>
                   <span class="article-title flex-1 min-w-0 text-gray-300 text-sm leading-6 transition-colors">{item.title}</span>
                 </a>
@@ -44,7 +54,7 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
             href={site.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="brand-more group mt-4 inline-flex items-center gap-2 min-h-11 text-sm font-medium"
+            class="brand-more group mt-1 md:mt-4 inline-flex items-center gap-2 min-h-11 text-sm font-medium"
           >
             {site.name} の記事をすべて見る（{site.items.length}本）
             <svg class="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -59,7 +69,24 @@ const formatDate = (iso: string) => iso.replaceAll('-', '/');
   <div class="section-divider"></div>
 </section>
 
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.site-tab');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((other) => {
+      other.setAttribute('aria-pressed', String(other === tab));
+      document.getElementById(other.getAttribute('aria-controls')!)!.classList.toggle('max-md:hidden', other !== tab);
+    });
+  }));
+</script>
+
 <style>
+  .site-tab { transition: scale 0.2s cubic-bezier(0.3, 1.45, 0.5, 1), background-color 0.2s; }
+  .site-tab:active { scale: 0.97; }
+  .site-tab[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--brand); background: color-mix(in srgb, var(--brand) 22%, transparent) !important; }
+  @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+    .article-card { animation: article-in 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes article-in { from { opacity: 0; translate: 0 0.75rem; } }
+  }
   .article-card {
     position: relative;
     overflow: hidden;

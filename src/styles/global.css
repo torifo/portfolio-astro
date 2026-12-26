@@ -203,8 +203,17 @@ body {
 
 /* スマホでは区画どうしの間が 220px ほど空いて長くなるので詰める */
 @media (width < 48rem) {
-  main > section[id]:not(#hero) { padding-block: 3rem 1rem; }
-  main > section[id] > .section-divider { margin: 3rem 0 0; }
+  main > section[id]:not(#hero) { padding-block: 2.25rem 0.25rem; }
+  main > section[id] > .section-divider { margin: 2.25rem 0 0; }
+  footer .section-divider { margin: 1.25rem 0; }
+  /* 節の説明文。最後の行が「す。」だけになったり、「ソリューシ／ョン」と小さい字の前で折れたりしないように */
+  main > section[id] h2 + p { text-wrap: balance; line-break: strict; }
+  #about h2 + p { text-wrap: pretty; } /* 7行になる幅があり、balance は6行までしか効かない */
+
+  /* 絞り込みの札（About の経歴・Opus の種類）。折り返すと行ごとにずれるので、3列のタイルにそろえる */
+  .filter-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .filter-tiles > .category-filter-btn { text-align: left; }
+  .filter-tiles > button { min-height: 2.75rem; padding: 0.5rem; border-radius: 0.75rem; font-size: 0.8125rem; }
 }
 
 /* テーマ切り替え - ライトモード */

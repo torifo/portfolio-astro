@@ -13,11 +13,11 @@ const buildTime = new Date().toLocaleString('ja-JP', {
 const section = (id: string) => (Astro.url.pathname === '/' ? `#${id}` : `/#${id}`);
 ---
 
-<footer class="relative bg-black/20 backdrop-blur-md border-t border-white/10 mt-20">
-  <div class="container mx-auto px-6 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<footer class="relative bg-black/20 backdrop-blur-md border-t border-white/10 mt-8 md:mt-20">
+  <div class="container mx-auto px-6 py-8 md:py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
       <!-- ブランド情報 -->
-      <div class="space-y-4">
+      <div class="space-y-2 md:space-y-4">
         <div class="flex items-center space-x-2">
           <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-full flex items-center justify-center">
             <span class="text-white font-bold text-sm">T</span>
@@ -31,9 +31,9 @@ const section = (id: string) => (Astro.url.pathname === '/' ? `#${id}` : `/#${id
       </div>
       
       <!-- ナビゲーション -->
-      <div class="space-y-4">
+      <div class="space-y-2 md:space-y-4">
         <h3 class="text-white font-semibold">ナビゲーション</h3>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-4 md:grid-cols-2 md:gap-2 max-md:[&>a]:py-2.5">
           <a href={section('hero')} class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 text-sm">Home</a>
           <a href={section('about')} class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 text-sm">About</a>
           <a href={section('skills')} class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 text-sm">Skills</a>
@@ -45,7 +45,7 @@ const section = (id: string) => (Astro.url.pathname === '/' ? `#${id}` : `/#${id
       </div>
       
       <!-- ソーシャルリンク -->
-      <div class="space-y-4">
+      <div class="space-y-2 md:space-y-4">
         <h3 class="text-white font-semibold">Connect</h3>
         <div class="relative grid grid-cols-6 gap-3.5 md:gap-2 lg:gap-3.5 max-w-78">
           <a href="https://github.com/torifo" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新しいタブ）"
