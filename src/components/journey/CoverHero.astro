@@ -176,12 +176,10 @@ const { cover, credit, creditUrl, plain = false, class: className } = Astro.prop
     mask-composite: intersect;
   }
 
-  /* 画像だけを出すとき、スマホでは画像と同じ形の枠にして画面の端まで広げる（px-6 の分） */
+  /* 画像だけを出すとき、スマホでは画像と同じ形の枠にする */
   @media (max-width: 767.98px) {
     .trip-hero.is-plain {
       aspect-ratio: var(--r, 4 / 3);
-      margin-inline: -1.5rem;
-      border-radius: 0;
     }
     .trip-hero.is-plain .hero-img {
       -webkit-mask-image: none;

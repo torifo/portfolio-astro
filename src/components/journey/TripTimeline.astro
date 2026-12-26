@@ -5,6 +5,7 @@ import {
   prefCodesFor,
   prefectureByCode,
   thumbUrl,
+  largeUrl,
   formatDate,
   headline,
   isHighlight,
@@ -140,7 +141,7 @@ const days = [...new Set(posts.map((post) => post.date))].map((date) => {
             title={hasPermalink(post) ? 'Instagramで開く' : 'Instagramのプロフィールを開く'}
           >
             <span class="trip-photo-frame bg-white/5">
-              <img src={thumbUrl(post)} alt={title ? '' : formatDate(post.date, post.datePrecision)} loading="lazy" decoding="async" />
+              <img src={(size === 'is-big' && largeUrl(post)) || thumbUrl(post)} alt={title ? '' : formatDate(post.date, post.datePrecision)} loading="lazy" decoding="async" />
               {post.kind === 'reel' && <span class="trip-photo-reel">Reel</span>}
             </span>
             {title && (
@@ -252,10 +253,7 @@ const days = [...new Set(posts.map((post) => post.date))].map((date) => {
     .is-half .trip-photo-frame {
       aspect-ratio: 4 / 3;
     }
-    /* 景色の写真は画面の端まで広げる（container の px-6 の分） */
     .is-big .trip-photo-frame {
-      margin-inline: -1.5rem;
-      border-radius: 0;
       aspect-ratio: 4 / 3;
     }
     .trip-photo.is-line {

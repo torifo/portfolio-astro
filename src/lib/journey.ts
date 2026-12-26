@@ -4,6 +4,7 @@
 // ビルドは外部サービスを一切呼ばない。data/journey/*.json を作り直す手順は
 // data/ontology/README.md を参照。
 
+import { existsSync } from 'node:fs';
 import prefectureData from '../../data/journey/prefectures.json';
 import postData from '../../data/journey/posts.json';
 import resolvedData from '../../data/journey/resolved.json';
@@ -283,6 +284,12 @@ export function isHighlight(post: Post): boolean {
 /** 表紙サムネのURL。scripts/ingest/build_thumbs.py が public/journey/thumbs へ出す。 */
 export function thumbUrl(post: Post): string {
   return `/journey/thumbs/${post.id}.webp`;
+}
+
+/** 大きく見せる写真の 1080px 版。scripts/ingest/build_large.py（npm run journey:large）が public/journey/large へ出す。まだ無ければ undefined。 */
+export function largeUrl(post: Post): string | undefined {
+  const url = `/journey/large/${post.id}.webp`;
+  return existsSync(`public${url}`) ? url : undefined;
 }
 
 export interface TripCover {
