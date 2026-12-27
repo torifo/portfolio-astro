@@ -8760,7 +8760,7 @@
     "10"
    ],
    "method": "pref-name",
-   "evidence": "群馬",
+   "evidence": "群馬県",
    "tagPrefCodes": [
     "10"
    ],
@@ -8914,7 +8914,7 @@
     "27"
    ],
    "method": "curated",
-   "evidence": "USJ",
+   "evidence": "ユニバーサルスタジオジャパン",
    "tagPrefCodes": [
     "27"
    ],
@@ -8925,7 +8925,7 @@
     "27"
    ],
    "method": "curated",
-   "evidence": "USJ",
+   "evidence": "ユニバーサルスタジオジャパン",
    "tagPrefCodes": [
     "27"
    ],
@@ -9394,18 +9394,22 @@
    "prefCodes": [
     "20"
    ],
-   "method": "gps",
-   "evidence": "20",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "善光寺から白馬八方温泉で年越し松本城へ信州めぐり家族旅 ⊃ 白馬八方温泉",
+   "tagPrefCodes": [
+    "20"
+   ],
    "gpsPrefCode": "20"
   },
   "18332580436109215": {
    "prefCodes": [
     "20"
    ],
-   "method": "gps",
-   "evidence": "20",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "善光寺から白馬八方温泉で年越し松本城へ信州めぐり家族旅 ⊃ 白馬八方温泉",
+   "tagPrefCodes": [
+    "20"
+   ],
    "gpsPrefCode": "20"
   },
   "17925971408763114": {
@@ -11388,18 +11392,22 @@
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "ヤマノススメ聖地巡礼天覧山とドレミファ橋の飯能編 ⊃ 天覧山",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17993176139021822": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "ヤマノススメ聖地巡礼天覧山とドレミファ橋の飯能編 ⊃ 天覧山",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17946543185580980": {
@@ -11428,36 +11436,44 @@
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "ヤマノススメ聖地巡礼天覧山とドレミファ橋の飯能編 ⊃ 天覧山",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "18004899139947298": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "ヤマノススメ聖地巡礼天覧山とドレミファ橋の飯能編 ⊃ 天覧山",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "18024566458625141": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "ヤマノススメ聖地巡礼天覧山とドレミファ橋の飯能編 ⊃ 天覧山",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17858917569000973": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "ヤマノススメ聖地巡礼天覧山とドレミファ橋の飯能編 ⊃ 天覧山",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17896543043854365": {
@@ -11792,135 +11808,165 @@
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17990625548180289": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17935306757619145": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18092590387324629": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17941956587596534": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17962173326480282": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18004381630794140": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18010862104715490": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17965287161422178": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18297502987119572": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18073816345367027": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17978524646234521": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18004957414913737": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17990997833023626": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "17890515662813916": {
    "prefCodes": [
     "12"
    ],
-   "method": "gps",
-   "evidence": "12",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東葉ローズチケットで巡る京成バラ園バラ尽くし旅 ⊃ 京成バラ園",
+   "tagPrefCodes": [
+    "12"
+   ],
    "gpsPrefCode": "12"
   },
   "18000478942996997": {
@@ -12390,18 +12436,22 @@
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17923273298635760": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18006417526704945": {
