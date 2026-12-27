@@ -57,7 +57,7 @@ portfolio-astro/
 │   ├── layouts/Layout.astro
 │   └── styles/
 │       ├── global.css                # 昼の画面の色の上書きもここ
-│       └── home.css                  # トップの並び（1024px 以上で About と Skills、Opus と Articles を横に組む）
+│       └── home.css                  # トップの並び（1024px 以上で Opus と Articles だけを横に組む）
 ├── public/journey/
 │   ├── thumbs/                       # 投稿のサムネ（480px の webp）
 │   ├── large/                        # 旅のページの大きい写真（1080px の webp）

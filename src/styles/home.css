@@ -1,5 +1,5 @@
 /* トップの節の並び。
-   768px 以上は節の間を詰める。1024px 以上は About と Skills、Opus と Articles を横に組む。Journey と Games は中身が違うので分けて、それぞれ横幅いっぱいに置く。
+   768px 以上は節の間を詰める。1024px 以上は、中身が近い Opus と Articles だけを横に組み、ほかの節はそれぞれ横幅いっぱいに置く。
    組にした節は、見出しの高さをそろえ、その下の中身も同じ高さで始まり同じ高さで終わる（subgrid） */
 .home { line-break: strict; } /* 小さい仮名や「ー」を行の頭に置かない */
 .home p, .home .article-title { text-wrap: pretty; } /* 最後の行を 1 文字だけにしない */
@@ -50,15 +50,23 @@
   }
   .home .section-divider { display: none; }
 
-  .home > #about { grid-area: 2 / 2 / span 2 / span 10; }
-  .home > #skills { grid-area: 2 / 12 / span 2 / span 14; }
-  .home > #opus { grid-area: 4 / 2 / span 2 / span 17; }
-  .home > #articles { grid-area: 4 / 19 / span 2 / span 7; }
-  .home > .opus-more { grid-area: 6 / 2 / auto / span 24; padding-top: 0.875rem; }
+  .home > #about { grid-area: 2 / 2 / span 2 / span 24; }
+  .home > #skills { grid-area: 4 / 2 / span 2 / span 24; }
+  .home > #opus { grid-area: 6 / 2 / span 2 / span 17; }
+  .home > #articles { grid-area: 6 / 19 / span 2 / span 7; }
+  .home > .opus-more { grid-area: 8 / 2 / auto / span 24; padding-top: 0.875rem; }
   .home > .opus-more > .container { max-width: none; padding: 0; }
-  .home > #journey { grid-area: 7 / 2 / span 2 / span 24; }
-  .home > #games { grid-area: 9 / 2 / span 2 / span 24; }
-  .home > :is(#about, #opus) { padding-right: 1.5rem; }
+  .home > #journey { grid-area: 9 / 2 / span 2 / span 24; }
+  .home > #games { grid-area: 11 / 2 / span 2 / span 24; }
+  .home > #opus { padding-right: 1.5rem; }
+
+  /* About は左に名前と連絡先、右に経歴。絞り込みの札は、効く相手の経歴のすぐ上に置く */
+  .home > #about .home-body {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.25rem;
+  }
 }
 @media (width >= 80rem) { .home { --home-width: 80rem; } }
 @media (width >= 96rem) { .home { --home-width: 96rem; } }
