@@ -4392,9 +4392,9 @@
     {
      "id": "ca9bwrj88j28",
      "createdAt": "2025-08-23T17:10:22.433Z",
-     "updatedAt": "2026-12-21T14:55:44.983Z",
+     "updatedAt": "2026-12-27T06:50:43.051Z",
      "publishedAt": "2026-02-18T04:44:25.037Z",
-     "revisedAt": "2026-12-21T14:55:44.983Z",
+     "revisedAt": "2026-12-27T06:50:43.051Z",
      "title": "Game",
      "galleryTypes": [
       {
@@ -4431,15 +4431,15 @@
       },
       {
        "fieldId": "relatedLinks",
-       "service": "JGeo - 日本版ジオゲッサー",
+       "service": "JGeo - 日本の場所当てゲーム",
        "thumbnail": [
         {
-         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/8b9a5a573d9e4a74a655421b307bfa98/jgeo.png",
-         "height": 991,
-         "width": 1852
+         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/175804e1378343faaa8bac7da6febc0d/jgeo-play.jpg",
+         "height": 1080,
+         "width": 1920
         }
        ],
-       "context": "# JGeo - 日本版ジオゲッサー\n\n日本全国47都道府県の街角の景色（ストリートビューの画像）を見て、その場所を地図の上で当てる位置推測ゲームです。無料で遊べます。\n\n## 主な機能\n- **ソロプレイ**: 1人で5ラウンド\n- **ローカルマルチ**: 2〜4人が1台の端末で順番に回答\n- **オンラインマルチ**: リンクを共有して最大100人で対戦（WebSocket）\n- **タイマー**: なし・15秒・30秒・60秒から選択\n\n## 仕組み\n- 景色のパノラマには Mapillary の画像を、回答用の地図には国土地理院の標準地図を使っています\n- 回答した地点と正解の地点の距離を計算します（Turf.js）\n- オンライン対戦は Express と WebSocket（ws）のサーバーで動かしています\n- main ブランチへの push で GitHub Actions が Docker イメージを作って GHCR に置き、VPS で配備します\n\n## 技術構成\n- React 19・Vite 7・Tailwind CSS v4\n- Mapillary JS・React-Leaflet / Leaflet・国土地理院 標準地図・Turf.js\n- Express・ws\n- Docker・GitHub Actions・GHCR・VPS",
+       "context": "# JGeo\n\n街角の360度写真を見回して、そこが日本のどこかを地図で当てるゲームです。47都道府県の2,772か所から5問が出ます。無料で、登録はいりません。\n\n## 主な機能\n- **ソロプレイ**: 5問の合計点を競います。終わると、5問の正解と自分のピンを1枚の地図で見返せます\n- **同じ5問で勝負**: 結果のリンクを送ると、受け取った人が同じ5問に答えて、1問ずつ比べられます\n- **きょうの5問**: 毎日0時に替わる、全員が同じ5問です\n- **ローカルマルチ**: 1台を順番に使って、2〜4人で遊べます\n- **ルーム**: IDかリンクで集まって、100人まで同時に答えます。電波が切れても同じ席に戻れます\n- **範囲と制限時間**: 全国・地方・都道府県と、なし・15秒・30秒・60秒から選べます\n\n## 仕組み\n- **問題選び**: Mapillary の360度写真を約8,500枚集め、2つのAIモデルに見せて、看板や街並みの写る場所を選びました\n- **市外局番**: 答え合わせに、その市区町村の市外局番が出ます。総務省の一覧から割り当てていて、次は看板の電話番号から当てられます\n- **対戦**: ルームは Node.js の WebSocket サーバーで動かしています。点の計算は、画面とサーバーで同じコードを使います\n- **公開まで**: main に送ると、GitHub Actions が試験とイメージ作りをします\n\n## 技術構成\n- React 19・Vite 7・Leaflet・MapillaryJS\n- Node.js（Express・ws）\n- Python（問題データの生成）\n- Docker・nginx・GitHub Actions・GHCR・VPS",
        "repoUrl": "https://github.com/torifo/jgeo",
        "opusUrl": "https://jgeo.opus.riumu.net/",
        "relatedSkill": [
@@ -4466,6 +4466,15 @@
         },
         {
          "id": "6vj--4jdc0"
+        },
+        {
+         "id": "vq7ix5f54h"
+        },
+        {
+         "id": "gn2b92e2t_no"
+        },
+        {
+         "id": "ytqozqze5s"
         }
        ]
       },
@@ -5298,9 +5307,9 @@
     {
      "id": "ca9bwrj88j28",
      "createdAt": "2025-08-23T17:10:22.433Z",
-     "updatedAt": "2026-12-21T14:55:44.983Z",
+     "updatedAt": "2026-12-27T06:50:43.051Z",
      "publishedAt": "2026-02-18T04:44:25.037Z",
-     "revisedAt": "2026-12-21T14:55:44.983Z",
+     "revisedAt": "2026-12-27T06:50:43.051Z",
      "title": "Game",
      "galleryTypes": [
       {
@@ -5337,15 +5346,15 @@
       },
       {
        "fieldId": "relatedLinks",
-       "service": "JGeo - 日本版ジオゲッサー",
+       "service": "JGeo - 日本の場所当てゲーム",
        "thumbnail": [
         {
-         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/8b9a5a573d9e4a74a655421b307bfa98/jgeo.png",
-         "height": 991,
-         "width": 1852
+         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/175804e1378343faaa8bac7da6febc0d/jgeo-play.jpg",
+         "height": 1080,
+         "width": 1920
         }
        ],
-       "context": "# JGeo - 日本版ジオゲッサー\n\n日本全国47都道府県の街角の景色（ストリートビューの画像）を見て、その場所を地図の上で当てる位置推測ゲームです。無料で遊べます。\n\n## 主な機能\n- **ソロプレイ**: 1人で5ラウンド\n- **ローカルマルチ**: 2〜4人が1台の端末で順番に回答\n- **オンラインマルチ**: リンクを共有して最大100人で対戦（WebSocket）\n- **タイマー**: なし・15秒・30秒・60秒から選択\n\n## 仕組み\n- 景色のパノラマには Mapillary の画像を、回答用の地図には国土地理院の標準地図を使っています\n- 回答した地点と正解の地点の距離を計算します（Turf.js）\n- オンライン対戦は Express と WebSocket（ws）のサーバーで動かしています\n- main ブランチへの push で GitHub Actions が Docker イメージを作って GHCR に置き、VPS で配備します\n\n## 技術構成\n- React 19・Vite 7・Tailwind CSS v4\n- Mapillary JS・React-Leaflet / Leaflet・国土地理院 標準地図・Turf.js\n- Express・ws\n- Docker・GitHub Actions・GHCR・VPS",
+       "context": "# JGeo\n\n街角の360度写真を見回して、そこが日本のどこかを地図で当てるゲームです。47都道府県の2,772か所から5問が出ます。無料で、登録はいりません。\n\n## 主な機能\n- **ソロプレイ**: 5問の合計点を競います。終わると、5問の正解と自分のピンを1枚の地図で見返せます\n- **同じ5問で勝負**: 結果のリンクを送ると、受け取った人が同じ5問に答えて、1問ずつ比べられます\n- **きょうの5問**: 毎日0時に替わる、全員が同じ5問です\n- **ローカルマルチ**: 1台を順番に使って、2〜4人で遊べます\n- **ルーム**: IDかリンクで集まって、100人まで同時に答えます。電波が切れても同じ席に戻れます\n- **範囲と制限時間**: 全国・地方・都道府県と、なし・15秒・30秒・60秒から選べます\n\n## 仕組み\n- **問題選び**: Mapillary の360度写真を約8,500枚集め、2つのAIモデルに見せて、看板や街並みの写る場所を選びました\n- **市外局番**: 答え合わせに、その市区町村の市外局番が出ます。総務省の一覧から割り当てていて、次は看板の電話番号から当てられます\n- **対戦**: ルームは Node.js の WebSocket サーバーで動かしています。点の計算は、画面とサーバーで同じコードを使います\n- **公開まで**: main に送ると、GitHub Actions が試験とイメージ作りをします\n\n## 技術構成\n- React 19・Vite 7・Leaflet・MapillaryJS\n- Node.js（Express・ws）\n- Python（問題データの生成）\n- Docker・nginx・GitHub Actions・GHCR・VPS",
        "repoUrl": "https://github.com/torifo/jgeo",
        "opusUrl": "https://jgeo.opus.riumu.net/",
        "relatedSkill": [
@@ -5372,6 +5381,15 @@
         },
         {
          "id": "6vj--4jdc0"
+        },
+        {
+         "id": "vq7ix5f54h"
+        },
+        {
+         "id": "gn2b92e2t_no"
+        },
+        {
+         "id": "ytqozqze5s"
         }
        ]
       },
@@ -11679,9 +11697,9 @@
     {
      "id": "ca9bwrj88j28",
      "createdAt": "2025-08-23T17:10:22.433Z",
-     "updatedAt": "2026-12-21T14:55:44.983Z",
+     "updatedAt": "2026-12-27T06:50:43.051Z",
      "publishedAt": "2026-02-18T04:44:25.037Z",
-     "revisedAt": "2026-12-21T14:55:44.983Z",
+     "revisedAt": "2026-12-27T06:50:43.051Z",
      "title": "Game",
      "galleryTypes": [
       {
@@ -11718,15 +11736,15 @@
       },
       {
        "fieldId": "relatedLinks",
-       "service": "JGeo - 日本版ジオゲッサー",
+       "service": "JGeo - 日本の場所当てゲーム",
        "thumbnail": [
         {
-         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/8b9a5a573d9e4a74a655421b307bfa98/jgeo.png",
-         "height": 991,
-         "width": 1852
+         "url": "https://images.microcms-assets.io/assets/1daa96d4e9b64c138cd24a2ae4079dba/175804e1378343faaa8bac7da6febc0d/jgeo-play.jpg",
+         "height": 1080,
+         "width": 1920
         }
        ],
-       "context": "# JGeo - 日本版ジオゲッサー\n\n日本全国47都道府県の街角の景色（ストリートビューの画像）を見て、その場所を地図の上で当てる位置推測ゲームです。無料で遊べます。\n\n## 主な機能\n- **ソロプレイ**: 1人で5ラウンド\n- **ローカルマルチ**: 2〜4人が1台の端末で順番に回答\n- **オンラインマルチ**: リンクを共有して最大100人で対戦（WebSocket）\n- **タイマー**: なし・15秒・30秒・60秒から選択\n\n## 仕組み\n- 景色のパノラマには Mapillary の画像を、回答用の地図には国土地理院の標準地図を使っています\n- 回答した地点と正解の地点の距離を計算します（Turf.js）\n- オンライン対戦は Express と WebSocket（ws）のサーバーで動かしています\n- main ブランチへの push で GitHub Actions が Docker イメージを作って GHCR に置き、VPS で配備します\n\n## 技術構成\n- React 19・Vite 7・Tailwind CSS v4\n- Mapillary JS・React-Leaflet / Leaflet・国土地理院 標準地図・Turf.js\n- Express・ws\n- Docker・GitHub Actions・GHCR・VPS",
+       "context": "# JGeo\n\n街角の360度写真を見回して、そこが日本のどこかを地図で当てるゲームです。47都道府県の2,772か所から5問が出ます。無料で、登録はいりません。\n\n## 主な機能\n- **ソロプレイ**: 5問の合計点を競います。終わると、5問の正解と自分のピンを1枚の地図で見返せます\n- **同じ5問で勝負**: 結果のリンクを送ると、受け取った人が同じ5問に答えて、1問ずつ比べられます\n- **きょうの5問**: 毎日0時に替わる、全員が同じ5問です\n- **ローカルマルチ**: 1台を順番に使って、2〜4人で遊べます\n- **ルーム**: IDかリンクで集まって、100人まで同時に答えます。電波が切れても同じ席に戻れます\n- **範囲と制限時間**: 全国・地方・都道府県と、なし・15秒・30秒・60秒から選べます\n\n## 仕組み\n- **問題選び**: Mapillary の360度写真を約8,500枚集め、2つのAIモデルに見せて、看板や街並みの写る場所を選びました\n- **市外局番**: 答え合わせに、その市区町村の市外局番が出ます。総務省の一覧から割り当てていて、次は看板の電話番号から当てられます\n- **対戦**: ルームは Node.js の WebSocket サーバーで動かしています。点の計算は、画面とサーバーで同じコードを使います\n- **公開まで**: main に送ると、GitHub Actions が試験とイメージ作りをします\n\n## 技術構成\n- React 19・Vite 7・Leaflet・MapillaryJS\n- Node.js（Express・ws）\n- Python（問題データの生成）\n- Docker・nginx・GitHub Actions・GHCR・VPS",
        "repoUrl": "https://github.com/torifo/jgeo",
        "opusUrl": "https://jgeo.opus.riumu.net/",
        "relatedSkill": [
@@ -11753,6 +11771,15 @@
         },
         {
          "id": "6vj--4jdc0"
+        },
+        {
+         "id": "vq7ix5f54h"
+        },
+        {
+         "id": "gn2b92e2t_no"
+        },
+        {
+         "id": "ytqozqze5s"
         }
        ]
       },
