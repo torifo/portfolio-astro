@@ -1,6 +1,11 @@
 {
  "zenn": [
   {
+   "title": "Claude Codeのフックの催促が、8,110回、一度も届いていなかった",
+   "url": "https://zenn.dev/torifo/articles/claude-code-hook-stdout-never-arrived",
+   "date": "2026-12-27"
+  },
+  {
    "title": "ついに使えるようになったGalaxyからMacへのAirDropが、突然届かなくなった。どう解決したか",
    "url": "https://zenn.dev/torifo/articles/galaxy-airdrop-mac-wifi-band",
    "date": "2026-12-26"
@@ -62,6 +67,11 @@
   }
  ],
  "qiita": [
+  {
+   "title": "Claude Codeのフックの文が、Claudeに届いたかを確かめる手順",
+   "url": "https://qiita.com/qiitarium/items/91df737736681ad3feeb",
+   "date": "2026-12-27"
+  },
   {
    "title": "Macの統合ログで、AndroidからのAirDropが0バイトで止まった場所を確かめる手順",
    "url": "https://qiita.com/qiitarium/items/7ced7202d21bc87b537c",
