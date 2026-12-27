@@ -87,8 +87,8 @@ const allSNS = games.reduce((acc, game) => {
     </div>
 
     <div class="home-body">
-    <!-- ゲームグリッド。スマホでも2列に並べ、公式サイトへのリンクは下端でそろえる -->
-    <div class="grid grid-cols-2 gap-3 md:gap-3.5 lg:flex-1">
+    <!-- ゲームグリッド。スマホでも2列に並べ、公式サイトへのリンクは下端でそろえる。PC は4つを1列に並べ、下の統計と SNS も同じ4列にそろえる -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-3.5 lg:gap-5">
       {games.map((game, index) => {
         const colorPattern = colorPatterns[index % colorPatterns.length];
         const gameIcon = game.gameIcon?.[0];
@@ -213,8 +213,8 @@ const allSNS = games.reduce((acc, game) => {
 
     <!-- ゲーム統計（データから算出する値だけを表示。プレイ時間・SNS数は撤去: 2026-11-11 レビューで修正）。
          見出しの「ゲーム」は節の中なので省く（スマホで「ゲームアカウン／ト数」と語の途中で折れた） -->
-    <div class="mt-3 md:mt-4 lg:mt-3.5 grid grid-cols-2 gap-3 md:gap-3.5">
-      <div class="text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
+    <div class="mt-3 md:mt-4 lg:mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-3.5 lg:gap-5">
+      <div class="lg:col-start-2 text-center glass px-2 py-2.5 md:py-3 rounded-2xl hover-lift">
         <div class="text-xl md:text-2xl font-bold gradient-text-cyan">{games.length}</div>
         <p class="text-gray-300 text-xs md:text-sm break-keep">タイトル数</p>
       </div>
