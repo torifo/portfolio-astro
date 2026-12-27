@@ -16,6 +16,20 @@ const allCategories = [...new Set(opus.flatMap((project) => project.category))];
 
 <div class="opus-more relative">
   <div class="container mx-auto px-6">
+    <!-- Opus に載せていない作品も開ける一覧。動画から来た人が、見た作品を探せるように囲みの外に置く -->
+    <a href="https://torifo.github.io/" target="_blank" rel="noopener noreferrer" class="opus-all glass tinted rounded-2xl px-4 py-3 hover-lift flex items-center gap-3" style="--ac: 245 158 11">
+      <span class="tinted-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg>
+      </span>
+      <span class="flex-1 min-w-0">
+        <span class="block text-white font-bold">公開中の作品の一覧</span>
+        <span class="block text-gray-300 text-xs leading-relaxed text-balance">動画で見た作品も開けます。</span>
+      </span>
+      <svg class="tinted-text w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+      </svg>
+    </a>
+
     <!-- 全体像への案内 -->
     <div class="opus-note glass rounded-2xl p-4 md:p-5">
         <h3 class="text-white font-semibold md:text-lg mb-1 md:mb-2">ここに載せているのは一部です</h3>
@@ -99,8 +113,9 @@ const allCategories = [...new Set(opus.flatMap((project) => project.category))];
   .container { display: grid; gap: 0.75rem; }
   @media (width >= 48rem) { .container { gap: 1rem; } }
   @media (width >= 64rem) {
-    .container { grid-template-columns: 17fr 7fr; gap: 0; } /* 上の Opus と Articles の幅にそろえる（home.css） */
-    .opus-note { margin-right: 1.5rem; }
+    .container { grid-template: auto 1fr / 17fr 7fr; gap: 0; } /* 上の Opus と Articles の幅にそろえる（home.css） */
+    .opus-note { grid-area: 1 / 1 / span 2; margin-right: 1.5rem; }
+    .opus-all { grid-column: 2; margin-bottom: 0.75rem; }
     .opus-side { display: flex; flex-direction: column; justify-content: space-between; }
   }
 </style>
