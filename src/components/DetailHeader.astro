@@ -16,7 +16,7 @@ const { title, backHref = '/#opus', backLabel = 'ポートフォリオに戻る'
        justify-between だけだと、右の時計・テーマ切替のほうが幅広いぶんタイトルが左に寄る。
        ただし min-w-fit が無いと、狭い画面で右の時計（約237px）が枠からはみ出して
        タイトルに重なる。中身より縮まないようにし、代わりにタイトルを truncate する。 -->
-  <nav class="container mx-auto px-6 py-4 flex items-center gap-4">
+  <nav class="container mx-auto px-6 py-4 flex items-center gap-2 sm:gap-4">
     <div class="flex-1 min-w-fit flex justify-start">
     <a
       href={backHref}
