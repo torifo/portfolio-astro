@@ -98,8 +98,9 @@ const allSNS = games.reduce((acc, game) => {
           if (tags.includes('HoYoverse')) {
             return 'background-image: url("/images/hoyoverse.png"); background-size: contain; background-position: center; background-repeat: no-repeat; background-color: #1f2937;';
           } else if (tags.includes('Yostar')) {
-            // ロゴ画像の中身は白地（外周1pxだけ薄いグレー）なので、背景を白にして箱に見えないようにする
-            return 'background-image: url("/images/yostar.jpg"); background-size: contain; background-position: center; background-repeat: no-repeat; background-color: #ffffff;';
+            // ロゴ画像の中身は白地なので、背景を白にして箱に見えないようにする。
+            // 画像は1年キャッシュされるので、差し替えたら v を上げる
+            return 'background-image: url("/images/yostar.jpg?v=2"); background-size: contain; background-position: center; background-repeat: no-repeat; background-color: #ffffff;';
           }
           return '';
         };
