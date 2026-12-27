@@ -6,6 +6,7 @@ import {
   prefectureByCode,
   thumbUrl,
   largeUrl,
+  photoFocus,
   formatDate,
   headline,
   isHighlight,
@@ -141,7 +142,7 @@ const days = [...new Set(posts.map((post) => post.date))].map((date) => {
             title={hasPermalink(post) ? 'Instagramで開く' : 'Instagramのプロフィールを開く'}
           >
             <span class="trip-photo-frame bg-white/5">
-              <img src={(size === 'is-big' && largeUrl(post)) || thumbUrl(post)} alt={title ? '' : formatDate(post.date, post.datePrecision)} loading="lazy" decoding="async" />
+              <img src={(size === 'is-big' && largeUrl(post)) || thumbUrl(post)} alt={title ? '' : formatDate(post.date, post.datePrecision)} style={size === 'is-big' && photoFocus(post) ? `object-position: ${photoFocus(post)}` : undefined} loading="lazy" decoding="async" />
               {post.kind === 'reel' && <span class="trip-photo-reel">Reel</span>}
             </span>
             {title && (
