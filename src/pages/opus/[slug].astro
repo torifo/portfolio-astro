@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import DetailHeader from '../../components/DetailHeader.astro';
 import { cmsImage, fetchAllOpus, generateSlug, getCategoryColor } from '../../lib/microcms';
 import type { RelatedLink, Opus } from '../../lib/microcms';
+import { titleChunks } from '../../lib/journey';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
@@ -50,6 +51,7 @@ interface Props {
 }
 
 const { link, contextHtml, parentTitle, parentCategory } = Astro.props;
+const [name, note] = link.service.split(' - ', 2); // スマホは一覧（WorkName）と同じく、名前と説明を2段に分ける
 
 // 共有したときの画像は1枚目のスクショ。GIF には 40MB を超えるものがあるので、
 // microCMS の画像変換で JPEG（GIF は1コマ目）にして幅1200までに縮める（fit=max なので拡大はしない）
@@ -78,7 +80,10 @@ const canEmbed = !!link.opusUrl && !NO_EMBED_HOSTS.includes(new URL(link.opusUrl
 
       <!-- タイトル・カテゴリ -->
       <div class="text-center mb-10">
-        <h1 class="text-3xl md:text-4xl font-bold gradient-text mb-2">{link.service}</h1>
+        <h1 class="text-3xl md:text-4xl font-bold gradient-text mb-2 text-pretty break-keep wrap-anywhere">
+          {titleChunks(name).map((chunk) => <>{chunk}<wbr /></>)}
+          {note && <><span class="max-md:hidden"> - </span><br class="md:hidden" />{titleChunks(note).map((chunk) => <>{chunk}<wbr /></>)}</>}
+        </h1>
         <p class="text-gray-400 mb-3">{parentTitle}</p>
         <div class="flex flex-wrap justify-center gap-2">
           {parentCategory.map((cat) => (
