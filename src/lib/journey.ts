@@ -273,14 +273,14 @@ const LEADING_DATE = /^20\d{2}[-/.年]\s*\d{1,2}(?:[-/.月]\s*\d{1,2})?[月日]?
 
 /**
  * 投稿の見出し。先頭行が日付だけの投稿が多いので、その場合は次の行にする。タグの行は見出しにしない。
- * 日付と題が同じ行にある投稿（「2023年3月28日 猿橋」）は、日付を外した題にする。括弧だけの行は補足なので飛ばす。
+ * 日付と題が同じ行にある投稿（「2023年3月28日 猿橋」）は、日付を外した題にする。括弧だけの行と「・」で始まる行は補足なので飛ばす。
  */
 export function headline(caption: string): string {
   const lines = caption
     .split('\n')
     .map((line) => line.replace(/\u2061/g, '').trim())
     .filter((line) => line && !line.startsWith('#'));
-  return lines.find((line) => !/^20\d{2}[-/.年]\s*\d{1,2}|^[（(].*[）)]$/.test(line)) ?? (lines[0] ?? '').replace(LEADING_DATE, '');
+  return lines.find((line) => !/^20\d{2}[-/.年]\s*\d{1,2}|^[（(].*[）)]$|^・/.test(line)) ?? (lines[0] ?? '').replace(LEADING_DATE, '');
 }
 
 const highlightIds = new Set(Object.values(highlightData.trips as Record<string, string[]>).flat());
