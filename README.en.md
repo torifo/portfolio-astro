@@ -30,7 +30,7 @@ A personal portfolio that brings together the things I build, the technologies I
 - **Skills**: eight fields, each with a meter showing how much I use the technology
 - **Articles**: the latest from Zenn and Qiita, refreshed every day
 - **Trips**: photos run in order from the day of departure, with scenery shown large and signs or food shown small
-- **Places**: pick any of the 47 prefectures. Prefecture pages shade the areas where photos were posted and count the most used tags
+- **Places**: pick a visited prefecture from the list of all 47. Prefecture pages shade the areas where photos were posted and count the most used tags
 - **Pilgrimages and themes**: places visited for each anime with its official trailers, and photos grouped by themes such as sky, water and railways
 - **Day and night**: colors follow sunrise and sunset in Tokyo, or your own choice
 
