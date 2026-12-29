@@ -5127,10 +5127,10 @@
    "prefCodes": [
     "47"
    ],
-   "method": "gps-over-tag",
-   "evidence": "成田鹿児島与論島沖縄羽田フェリー飛行機ヶ浜調査旅編 ⊃ 与論島",
+   "method": "pref-name-caption",
+   "evidence": "沖縄",
    "tagPrefCodes": [
-    "46"
+    "47"
    ],
    "gpsPrefCode": "47"
   },
@@ -11505,8 +11505,8 @@
    "prefCodes": [
     "12"
    ],
-   "method": "ontology-substring",
-   "evidence": "千葉観光 ⊃ 千葉",
+   "method": "pref-name-caption",
+   "evidence": "千葉",
    "tagPrefCodes": [
     "12"
    ],
@@ -12634,27 +12634,33 @@
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17876850824844052": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17864589479945771": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17887733858841628": {
@@ -12683,99 +12689,121 @@
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18005008888826981": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18162147217305221": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17956610873448731": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18003088051816475": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "初横須賀うみかぜの路を歩く観音崎スローループ聖地巡礼旅 ⊃ 横須賀",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18094416349330476": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17872404530860563": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17950207280626727": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17996901370779403": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "18002553613829759": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "18210159352222500": {
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "18005056768776643": {
@@ -12793,9 +12821,11 @@
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17992219018974270": {
@@ -12813,9 +12843,11 @@
    "prefCodes": [
     "11"
    ],
-   "method": "gps",
-   "evidence": "11",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "おふろcafeutataneと鉄道博物館大宮公園を巡る大宮満喫旅 ⊃ 大宮公園",
+   "tagPrefCodes": [
+    "11"
+   ],
    "gpsPrefCode": "11"
   },
   "17867035457929987": {
@@ -13309,54 +13341,66 @@
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18012524227724670": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17875677659914022": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17895087962823291": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17863460555958154": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17994559993971620": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17972234429384302": {
@@ -13374,72 +13418,88 @@
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18297486580110695": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17885536514809388": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17881398179891663": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18065958094394274": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "17976330269356940": {
    "prefCodes": [
     "22"
    ],
-   "method": "gps",
-   "evidence": "22",
-   "tagPrefCodes": null,
+   "method": "gps-over-tag",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "22"
   },
   "17871624821876658": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18079751779369182": {
    "prefCodes": [
     "14"
    ],
-   "method": "gps",
-   "evidence": "14",
-   "tagPrefCodes": null,
+   "method": "ontology-substring",
+   "evidence": "東海道本線で巡る湯河原の滝と夕焼けの小田原城旅 ⊃ 小田原城",
+   "tagPrefCodes": [
+    "14"
+   ],
    "gpsPrefCode": "14"
   },
   "18054112789764800": {
