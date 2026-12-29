@@ -5,7 +5,7 @@
   出典    ~/dev/data/work-covers/meta.json  {"<slug>": {"credit": "写真：… / CC BY-SA 4.0", "mode": "cover", "focus": "50% 30%", "source": "URL"}}
           本人の画像は credit を書かない。mode は一覧の帯での置き方（cover＝帯いっぱいに切り取る／fit＝全体を見せて余白をぼかす。
           無ければ形で決める）、focus は切り取るときの中心（無ければ中央）
-  出力    public/journey/works/<slug>-800.webp・<slug>-1600.webp・<slug>-fill.webp
+  出力    public/journey/works/<slug>-800.webp・<slug>-1080.webp・<slug>-1600.webp・<slug>-fill.webp
   一覧    data/journey/work_covers.json（slug → 幅ごとの [幅, 高さ]・credit・focus。サイトの workCoverFor() が読む）
 
 変換の中身（EXIF を消す・縮小だけ・余白用に端を鏡に映して延ばす）は build_trip_covers.py と同じ。

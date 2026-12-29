@@ -308,7 +308,7 @@ export function largeUrl(post: Post): string | undefined {
 
 export interface TripCover {
   src: string;
-  /** 本人の画像なら 800w・1600w。投稿のサムネで代えたときは無い */
+  /** 本人の画像なら 800w・1080w・1600w。投稿のサムネで代えたときは無い */
   srcset?: string;
   /** 画像が届くまで敷く、幅 16px の絵（data URI）。本人の画像だけ */
   blur?: string;
@@ -334,13 +334,13 @@ function shapeOf(width: number, height: number): TripCover['shape'] {
   return ratio > 4 / 3 ? 'wide' : 'tall';
 }
 
-type CoverEntry = { 800: [number, number]; 1600: [number, number]; blur: string; v: string };
+type CoverEntry = Record<800 | 1080 | 1600, [number, number]> & { blur: string; v: string };
 
 /** 旅・作品の画像の URL。?v= は中身が変わると変わるので、nginx で 1 年持たせられる。 */
 function coverFiles(base: string, own: CoverEntry) {
   return {
     src: `${base}-800.webp?v=${own.v}`,
-    srcset: `${base}-800.webp?v=${own.v} ${own[800][0]}w, ${base}-1600.webp?v=${own.v} ${own[1600][0]}w`,
+    srcset: ([800, 1080, 1600] as const).map((width) => `${base}-${width}.webp?v=${own.v} ${own[width][0]}w`).join(', '),
     fill: `${base}-fill.webp?v=${own.v}`,
     blur: `data:image/webp;base64,${own.blur}`,
     ratio: own[800][0] / own[800][1],
@@ -378,7 +378,7 @@ const workCovers = (workCoverData as { covers: Record<string, WorkCoverEntry> })
 
 /**
  * 聖地巡礼の作品の背景画像。用意した画像（npm run journey:work-covers）が無ければ、作品のいちばん新しく投稿したもののサムネで代える。
- * 画像は旅の画像と同じ形（800w・1600w・余白用の fill）なので、旅の見出しと同じ作りで出せる。
+ * 画像は旅の画像と同じ形（800w・1080w・1600w・余白用の fill）なので、旅の見出しと同じ作りで出せる。
  */
 export function workCoverFor(work: Work): WorkCover | null {
   const own = workCovers[work.slug];

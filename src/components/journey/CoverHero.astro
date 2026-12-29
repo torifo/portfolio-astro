@@ -272,3 +272,31 @@ const { cover, credit, creditUrl, plain = false, class: className } = Astro.prop
     background: linear-gradient(var(--dir), rgb(15 23 42 / 0) 0, rgb(15 23 42 / 0.55) 280px);
   }
 </style>
+
+<script>
+  // 下の写真（lazy）は、見出しの画像が届いてから読む。lazy でも画面の少し先まではすぐ読み始めるので、
+  // スマホでは見出しの画像が下の写真 13 枚（約 1MB）と回線を分け合い、1 枚だけなら 1 秒のところ 3 秒かかっていた（2026-12-30）。
+  // 待たずに下へ送ったら、すぐ読み始める。ClientRouter の遷移ではこのスクリプトが再実行されないので、遷移のたびに呼ぶ
+  function loadHeroFirst(): void {
+    const hero = document.querySelector<HTMLImageElement>('.trip-hero img[fetchpriority]');
+    if (!hero || hero.complete) return;
+    const held = [...document.querySelectorAll<HTMLImageElement>('img[loading="lazy"][src]')].filter((img) => !img.complete);
+    for (const img of held) {
+      img.dataset.src = img.getAttribute('src')!;
+      img.removeAttribute('src');
+    }
+    const done = new AbortController();
+    const { signal } = done;
+    const release = () => {
+      done.abort();
+      for (const img of held) img.src = img.dataset.src!;
+    };
+    hero.addEventListener('load', release, { signal });
+    hero.addEventListener('error', release, { signal });
+    addEventListener('scroll', () => scrollY > 100 && release(), { signal, passive: true });
+    document.addEventListener('astro:before-swap', () => done.abort(), { signal });
+  }
+
+  loadHeroFirst();
+  document.addEventListener('astro:page-load', loadHeroFirst);
+</script>

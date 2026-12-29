@@ -2,7 +2,7 @@
 """旅の背景画像を、本人が置いた元画像からサイト用の webp にする。
 
   元画像  ~/dev/data/trip-covers/<slug>.<jpg|jpeg|png|heic|webp>（リポジトリの外）
-  出力    public/journey/trips/<slug>-800.webp（カード用）・<slug>-1600.webp（見出し・高解像度画面用）
+  出力    public/journey/trips/<slug>-800.webp（カード用）・<slug>-1080.webp（スマホの見出し用）・<slug>-1600.webp（PC の見出し用）
           <slug>-fill.webp（カード・見出しの余白に敷く、端を鏡に映して上下左右へ延ばした画像。CSS でぼかす）
   一覧    data/journey/trip_covers.json（slug → 幅ごとの [幅, 高さ]・blur（届くまで見せる色）・v（中身の印）。サイトの coverFor() が読む）
 
@@ -26,7 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 JOURNEY = ROOT / "data" / "journey"
 SOURCE = ROOT.parents[1] / "data" / "trip-covers"  # ~/dev/data/trip-covers
 OUT = ROOT / "public" / "journey" / "trips"
-WIDTHS = (800, 1600)
+WIDTHS = (800, 1080, 1600)
 QUALITY = 72
 SUFFIXES = {".jpg", ".jpeg", ".png", ".heic", ".webp"}
 # 余白用の画像は、上下左右それぞれに元の幅・高さの 0.75 倍を鏡に映して延ばす（全体で 2.5 倍）。
