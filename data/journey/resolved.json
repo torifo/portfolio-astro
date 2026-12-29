@@ -12,6 +12,237 @@
    ],
    "gpsPrefCode": "42"
   },
+  "17925821781464380": {
+   "prefCodes": [
+    "23"
+   ],
+   "method": "date-line-place",
+   "evidence": "愛知",
+   "tagPrefCodes": [
+    "23"
+   ],
+   "gpsPrefCode": null
+  },
+  "17964206364292751": {
+   "prefCodes": [
+    "14"
+   ],
+   "method": "date-line-place",
+   "evidence": "神奈川",
+   "tagPrefCodes": [
+    "14"
+   ],
+   "gpsPrefCode": null
+  },
+  "18193375912423251": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "date-line-place",
+   "evidence": "東京",
+   "tagPrefCodes": [
+    "13"
+   ],
+   "gpsPrefCode": null
+  },
+  "18357501160254714": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "date-line-place",
+   "evidence": "東京",
+   "tagPrefCodes": [
+    "13"
+   ],
+   "gpsPrefCode": null
+  },
+  "18667538032000268": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "date-line-place",
+   "evidence": "東京",
+   "tagPrefCodes": [
+    "13"
+   ],
+   "gpsPrefCode": null
+  },
+  "17925648744549972": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "date-line-place",
+   "evidence": "東京",
+   "tagPrefCodes": [
+    "13"
+   ],
+   "gpsPrefCode": null
+  },
+  "18118118603224717": {
+   "prefCodes": [
+    "13"
+   ],
+   "method": "date-line-place",
+   "evidence": "東京",
+   "tagPrefCodes": [
+    "13"
+   ],
+   "gpsPrefCode": null
+  },
+  "18142388737803655": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18101185133170110": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "17975875095213486": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "17987592234068076": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18049340129852079": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18231019558341241": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18094111640284374": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18031706366939795": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18361591684220185": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18174637954468923": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18182533510452643": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "17919086502593345": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18125248022611529": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
+  "18425267359085406": {
+   "prefCodes": [
+    "12"
+   ],
+   "method": "date-line-place",
+   "evidence": "千葉",
+   "tagPrefCodes": [
+    "12"
+   ],
+   "gpsPrefCode": null
+  },
   "18125925364987731": {
    "prefCodes": [
     "12"
