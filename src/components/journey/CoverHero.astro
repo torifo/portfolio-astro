@@ -29,7 +29,7 @@ const { cover, credit, creditUrl, plain = false, class: className } = Astro.prop
   style={cover?.ratio ? `--r: ${cover.ratio}` : undefined}
 >
   {cover && cover.fill ? (
-    <div class="hero-media">
+    <div class="hero-media" style={`background-image: url(${cover.blur})`}>
       <img src={cover.fill} alt="" aria-hidden="true" decoding="async" class="hero-fill hero-fill-strong" />
       <img src={cover.fill} alt="" aria-hidden="true" decoding="async" class="hero-fill hero-fill-soft" />
       {['l', 'r'].map((side) => (
@@ -128,6 +128,7 @@ const { cover, credit, creditUrl, plain = false, class: className } = Astro.prop
     height: 100%;
     aspect-ratio: var(--r);
     transform: translateX(-50%);
+    background: center / 100% 100%;
   }
   /* スマホの帯（4:3）に横長の画像：幅に合わせて上下を空ける（高さに合わせると左右が切れて、端の文字が欠けた） */
   .trip-hero.is-wide .hero-media {

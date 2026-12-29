@@ -18,7 +18,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_trip_covers import SUFFIXES, WIDTHS, convert, convert_fill, size_of  # noqa: E402
+from build_trip_covers import SUFFIXES, WIDTHS, convert, convert_fill, extras, size_of  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 JOURNEY = ROOT / "data" / "journey"
@@ -63,7 +63,7 @@ def main():
             for width, output in zip(WIDTHS, outputs):
                 convert(path, output, width)
             made.append(slug)
-        entry = {str(width): size_of(output) for width, output in zip(WIDTHS, outputs)}
+        entry = {str(width): size_of(output) for width, output in zip(WIDTHS, outputs)} | extras([*outputs, fill])
         # 出典と切り取りの中心は meta.json が正。書いていなければ載せない（本人の画像）
         for key in ("credit", "source", "mode", "focus"):
             if meta.get(slug, {}).get(key):
@@ -71,7 +71,7 @@ def main():
         covers[slug] = entry
 
     document = {
-        "_": "聖地巡礼の作品の背景画像の一覧（scripts/journey/build_work_covers.py が書く）。slug → 幅ごとの [幅, 高さ]・"
+        "_": "聖地巡礼の作品の背景画像の一覧（scripts/journey/build_work_covers.py が書く）。slug → 幅ごとの [幅, 高さ]・blur・v・"
              "credit（画像の出典の表示）・source（出典のページ）・mode（帯での置き方）・focus（帯で切り取るときの中心）。画像は public/journey/works/<slug>-<幅>.webp。"
              "元画像は ~/dev/data/work-covers/",
         "covers": dict(sorted(covers.items())),

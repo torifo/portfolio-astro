@@ -22,13 +22,14 @@ const prefectures = work.prefCodes
   .slice(0, size === 'compact' ? 2 : 4)
   .map((code) => prefectureByCode(code))
   .filter(Boolean);
-const sizes = size === 'compact' ? '(min-width: 768px) 480px, 100vw' : '(min-width: 1024px) 976px, 100vw';
+// スマホは 800w で足りる。実際の幅（100vw）を書くと 2.5 倍以上の画面が 1600w を選んで重いので、小さく書く
+const sizes = size === 'compact' ? '(min-width: 768px) 480px, 200px' : '(min-width: 1024px) 976px, (min-width: 768px) 100vw, 200px';
 ---
 
 <a
   href={`/journey/pilgrimage/${work.slug}/`}
   class:list={['work-band group', `is-${size}`, { 'is-flip': flip, 'is-fit': fit }]}
-  style={cover?.ratio ? `--r: ${cover.ratio}` : undefined}
+  style={cover?.ratio ? `--r: ${cover.ratio}; background-image: url(${cover.blur})` : undefined}
 >
   <div class="band-bg" aria-hidden="true">
     {cover && fit ? (
@@ -83,7 +84,7 @@ const sizes = size === 'compact' ? '(min-width: 768px) 480px, 100vw' : '(min-wid
     display: block;
     overflow: hidden;
     border-radius: 1rem;
-    background: #0f172a;
+    background: #0f172a center / cover;
     isolation: isolate;
     outline: 1px solid rgb(167 139 250 / 0.18);
     outline-offset: -1px;

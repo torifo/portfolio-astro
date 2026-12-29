@@ -115,6 +115,33 @@ const postTotal = trips.reduce((sum, trip) => sum + trip.postCount, 0);
       });
     });
   };
+  // 一気に下へ送ると、通り過ぎたカードの読みかけの画像が回線をふさぎ、止まった所の画像がなかなか出ない。
+  // 画面 1 枚ぶんより離れたカードは読むのをやめ、近づいたらまた読む（JS が動かないときは、ふつうの lazy で全部出る）
+  const loadNearby = () => {
+    const near = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          for (const img of target.querySelectorAll('img')) {
+            if (isIntersecting && img.dataset.src) {
+              img.src = img.dataset.src;
+              delete img.dataset.src;
+            } else if (!isIntersecting && img.hasAttribute('src') && !img.complete) {
+              img.dataset.src = img.getAttribute('src')!;
+              img.removeAttribute('src');
+            }
+          }
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    document.querySelectorAll('.trip-card').forEach((card) => near.observe(card));
+  };
+
+  // astro:page-load は、はじめに開いたときは頁の読み込みが全部終わるまで来ないので、すぐにも 1 回呼ぶ
   setup();
-  document.addEventListener('astro:page-load', setup);
+  loadNearby();
+  document.addEventListener('astro:page-load', () => {
+    setup();
+    loadNearby();
+  });
 </script>

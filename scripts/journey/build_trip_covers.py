@@ -4,7 +4,7 @@
   元画像  ~/dev/data/trip-covers/<slug>.<jpg|jpeg|png|heic|webp>（リポジトリの外）
   出力    public/journey/trips/<slug>-800.webp（カード用）・<slug>-1600.webp（見出し・高解像度画面用）
           <slug>-fill.webp（カード・見出しの余白に敷く、端を鏡に映して上下左右へ延ばした画像。CSS でぼかす）
-  一覧    data/journey/trip_covers.json（slug → 幅ごとの [幅, 高さ]。サイトの coverFor() が読む）
+  一覧    data/journey/trip_covers.json（slug → 幅ごとの [幅, 高さ]・blur（届くまで見せる色）・v（中身の印）。サイトの coverFor() が読む）
 
 位置情報などの EXIF は消す（-strip）。縮小だけで拡大はしない。元画像が出力より新しいときだけ作り直す。
 元画像を消しても出力は消さない（元画像のフォルダが無い環境で流しても、全部は消えないように）。
@@ -14,6 +14,8 @@ trips.json は同期のたびに作り直されて新しい項目が消えるの
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
 import pathlib
 import shutil
@@ -31,8 +33,9 @@ SUFFIXES = {".jpg", ".jpeg", ".png", ".heic", ".webp"}
 # TripCard・trips/[slug] はこの画像を手前の画像の 250% の大きさで中央に重ね、延ばした部分が余白に来るようにする。
 # 0.75 あれば、正方形の画像を見出し（横長の帯）に置いたときも余白とぼかしのにじみ（28px）が収まる
 FILL_EXTEND = 0.75
-FILL_WIDTH = 480
-FILL_QUALITY = 55
+# 幅はスマホのカードで 1 画素が約 6px。8px 以上のぼかしに隠れるので、これで見た目は変わらない（480px のときの約 1/8 の重さ）
+FILL_WIDTH = 160
+FILL_QUALITY = 50
 
 
 def magick():
@@ -64,6 +67,15 @@ def convert_fill(source, destination):
     )
     if result.returncode != 0:
         sys.exit(f"余白用の画像の作成に失敗した {source.name}: {result.stderr.decode()[:200]}")
+
+
+def extras(outputs):
+    """blur：画像が届くまで敷く幅 16px の絵（base64、約 130 字）／v：中身が変わると変わる印。URL に付けて長くキャッシュさせる"""
+    small = subprocess.run(
+        [magick(), str(outputs[0]), "-resize", "16x", "-quality", "30", "webp:-"], capture_output=True, check=True
+    ).stdout
+    digest = hashlib.sha256(b"".join(path.read_bytes() for path in outputs)).hexdigest()
+    return {"blur": base64.b64encode(small).decode(), "v": digest[:8]}
 
 
 def size_of(path):
@@ -127,8 +139,11 @@ def main():
         covers[slug] = {str(width): size_of(output) for width, output in zip(WIDTHS, outputs)}
         made.append(slug)
 
+    for slug, cover in covers.items():
+        cover.update(extras([OUT / f"{slug}-{name}.webp" for name in (*WIDTHS, "fill")]))
+
     document = {
-        "_": "旅の背景画像の一覧（scripts/journey/build_trip_covers.py が書く）。slug → 幅ごとの [幅, 高さ]。"
+        "_": "旅の背景画像の一覧（scripts/journey/build_trip_covers.py が書く）。slug → 幅ごとの [幅, 高さ]・blur・v。"
              "画像は public/journey/trips/<slug>-<幅>.webp。元画像は ~/dev/data/trip-covers/",
         "covers": dict(sorted(covers.items())),
     }

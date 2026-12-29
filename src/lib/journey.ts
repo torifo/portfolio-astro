@@ -310,6 +310,8 @@ export interface TripCover {
   src: string;
   /** 本人の画像なら 800w・1600w。投稿のサムネで代えたときは無い */
   srcset?: string;
+  /** 画像が届くまで敷く、幅 16px の絵（data URI）。本人の画像だけ */
+  blur?: string;
   /**
    * 余白に敷く画像（本人の画像だけ）。端を鏡に映して上下左右に 0.75 倍ずつ延ばしてあるので、
    * 手前の画像の 250% の大きさで中央に重ねると、延ばした部分が手前の画像の端から続く（build_trip_covers.py）
@@ -332,7 +334,22 @@ function shapeOf(width: number, height: number): TripCover['shape'] {
   return ratio > 4 / 3 ? 'wide' : 'tall';
 }
 
-const tripCovers = (coverData as { covers: Record<string, Record<string, [number, number]>> }).covers;
+type CoverEntry = { 800: [number, number]; 1600: [number, number]; blur: string; v: string };
+
+/** 旅・作品の画像の URL。?v= は中身が変わると変わるので、nginx で 1 年持たせられる。 */
+function coverFiles(base: string, own: CoverEntry) {
+  return {
+    src: `${base}-800.webp?v=${own.v}`,
+    srcset: `${base}-800.webp?v=${own.v} ${own[800][0]}w, ${base}-1600.webp?v=${own.v} ${own[1600][0]}w`,
+    fill: `${base}-fill.webp?v=${own.v}`,
+    blur: `data:image/webp;base64,${own.blur}`,
+    ratio: own[800][0] / own[800][1],
+    own: true,
+    shape: shapeOf(own[800][0], own[800][1]),
+  };
+}
+
+const tripCovers = (coverData as { covers: Record<string, CoverEntry> }).covers;
 
 /**
  * 旅の背景画像。本人の画像（npm run journey:covers）が無ければ、旅のいちばん新しく投稿したもののサムネで代える。
@@ -340,17 +357,7 @@ const tripCovers = (coverData as { covers: Record<string, Record<string, [number
  */
 export function coverFor(trip: Trip): TripCover | null {
   const own = tripCovers[trip.slug];
-  if (own) {
-    const base = `/journey/trips/${trip.slug}`;
-    return {
-      src: `${base}-800.webp`,
-      srcset: `${base}-800.webp ${own['800'][0]}w, ${base}-1600.webp ${own['1600'][0]}w`,
-      fill: `${base}-fill.webp`,
-      ratio: own['800'][0] / own['800'][1],
-      own: true,
-      shape: shapeOf(own['800'][0], own['800'][1]),
-    };
-  }
+  if (own) return coverFiles(`/journey/trips/${trip.slug}`, own);
   const latest = postsForTrip(trip).slice().sort((a, b) => b.uploaded_at.localeCompare(a.uploaded_at))[0];
   return latest ? { src: thumbUrl(latest), own: false, shape: 'tall' } : null;
 }
@@ -366,7 +373,7 @@ export interface WorkCover extends TripCover {
   focus?: string;
 }
 
-type WorkCoverEntry = Record<string, [number, number]> & { credit?: string; source?: string; mode?: 'cover' | 'fit'; focus?: string };
+type WorkCoverEntry = CoverEntry & Pick<WorkCover, 'credit' | 'source' | 'mode' | 'focus'>;
 const workCovers = (workCoverData as { covers: Record<string, WorkCoverEntry> }).covers;
 
 /**
@@ -376,19 +383,8 @@ const workCovers = (workCoverData as { covers: Record<string, WorkCoverEntry> })
 export function workCoverFor(work: Work): WorkCover | null {
   const own = workCovers[work.slug];
   if (own) {
-    const base = `/journey/works/${work.slug}`;
-    return {
-      src: `${base}-800.webp`,
-      srcset: `${base}-800.webp ${own['800'][0]}w, ${base}-1600.webp ${own['1600'][0]}w`,
-      fill: `${base}-fill.webp`,
-      ratio: own['800'][0] / own['800'][1],
-      own: true,
-      shape: shapeOf(own['800'][0], own['800'][1]),
-      credit: own.credit,
-      source: own.source,
-      mode: own.mode,
-      focus: own.focus,
-    };
+    const { credit, source, mode, focus } = own;
+    return { ...coverFiles(`/journey/works/${work.slug}`, own), credit, source, mode, focus };
   }
   const latest = postsForWork(work).slice().sort((a, b) => b.uploaded_at.localeCompare(a.uploaded_at))[0];
   return latest ? { src: thumbUrl(latest), own: false, shape: 'tall' } : null;

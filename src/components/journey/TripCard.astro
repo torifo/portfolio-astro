@@ -6,6 +6,8 @@
 // 4:3 より横長（3:2 など）は幅に合わせる（端に文字のある画像が切れていた）。
 // 足りない部分には、端を鏡に映して延ばした画像（cover.fill）を手前の画像とぴったり重なる位置に敷いてぼかし、
 // 手前の画像の端を透明にしてつなぐ（global.css の cover-*）。投稿のサムネで代えた旅は、同じ画像を広げてぼかす。
+// 画像は 800w だけを使う。1600w も候補に入れると、2.5 倍以上の画面のスマホは必ず 1600w（約 320KB）を選び、
+// 一覧で 14MB になって、下へ送るとしばらく真っ黒だった（2026-12-30）。
 // 手前と余白がずれないよう、ホバーの拡大は両方をまとめた枠にかける。
 import { coverFor, formatRange, prefectureByCode, titleChunks, type Trip } from '../../lib/journey';
 
@@ -21,12 +23,12 @@ const cover = coverFor(trip);
 const prefectures = compact
   ? []
   : trip.allPrefCodes.slice(0, 5).map((code) => prefectureByCode(code)).filter(Boolean);
-const sizes = compact ? '(min-width: 768px) 310px, (min-width: 640px) 50vw, 100vw' : '(min-width: 1024px) 310px, (min-width: 640px) 50vw, 100vw';
 ---
 
 <a
   href={`/journey/trips/${trip.slug}/`}
   tabindex={tabindex}
+  style={cover?.blur ? `background-image: url(${cover.blur})` : undefined}
   class:list={['trip-card relative block overflow-hidden hover-lift group aspect-[4/3]', compact ? 'rounded-xl' : 'rounded-2xl']}
 >
   {cover && (
@@ -55,8 +57,6 @@ const sizes = compact ? '(min-width: 768px) 310px, (min-width: 640px) 50vw, 100v
       ))}
       <img
         src={cover.src}
-        srcset={cover.srcset}
-        sizes={sizes}
         alt=""
         loading="lazy"
         decoding="async"
@@ -88,8 +88,8 @@ const sizes = compact ? '(min-width: 768px) 310px, (min-width: 640px) 50vw, 100v
 </a>
 
 <style>
-  /* 画像が読み込まれる前と、サムネも無い旅の地の色 */
+  /* 画像が読み込まれる前は、幅 16px の絵（style の background-image）を引き伸ばして見せる。サムネも無い旅は地の色だけ */
   .trip-card {
-    background: #0f172a;
+    background: #0f172a center / cover;
   }
 </style>

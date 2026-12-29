@@ -57,3 +57,15 @@ const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
     </div>
   </body>
 </html>
+
+<script>
+  // ClientRouter の遷移では前の頁の読みかけの画像が止まらず、次の頁の画像がその後ろで待たされる
+  // （トップを開いてすぐ旅の一覧へ移ると、旅の帯の画像が 10 秒以上流れ続け、一覧が真っ黒だった）。移る瞬間に読むのをやめる
+  document.addEventListener('astro:before-swap', () => {
+    for (const img of document.images) {
+      if (img.complete) continue;
+      img.removeAttribute('srcset');
+      img.removeAttribute('src');
+    }
+  });
+</script>
