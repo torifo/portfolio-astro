@@ -1,6 +1,22 @@
 {
  "_": "旅の背景画像の一覧（scripts/journey/build_trip_covers.py が書く）。slug → 幅ごとの [幅, 高さ]・blur・v。画像は public/journey/trips/<slug>-<幅>.webp。元画像は ~/dev/data/trip-covers/",
  "covers": {
+  "2023-03-10": {
+   "800": [
+    800,
+    450
+   ],
+   "1080": [
+    1080,
+    608
+   ],
+   "1600": [
+    1600,
+    900
+   ],
+   "blur": "UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAkABABoJZgCdAEORmGCYAD74ja6gMc/6+xu7TUlSK/d2Dd32PwkAyghDjuFsfykFy8tnYIl2VgBIA1Anh0AaxAAAA==",
+   "v": "5a302000"
+  },
   "2023-03-28": {
    "800": [
     800,
@@ -49,6 +65,22 @@
    "blur": "UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAkABABoJYgCdAEfu9Lb0AD87kFeFZ8LRzapQgRorESEwXs2OmB9wFByfd+GtG3xUfMVdL+5sag83My8yVJ9xGU39KMjQnj+E/XAAAA=",
    "v": "b6d40d36"
   },
+  "2023-06-05": {
+   "800": [
+    800,
+    450
+   ],
+   "1080": [
+    1080,
+    608
+   ],
+   "1600": [
+    1600,
+    900
+   ],
+   "blur": "UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABABoJbACdAD6lEjHBAAAzUZNjzuOuRiKMJpSlgE/rl1+OKC8JmaLcVyPeFADuKuidB/eu1oKdK6mDY/ISZWV1xVleO+GfNAA",
+   "v": "1d3b44a6"
+  },
   "2023-06-11": {
    "800": [
     800,
@@ -64,6 +96,22 @@
    ],
    "blur": "UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAsABABoJZQC7AYxFaGLlV0AAP6FY5wNF5bBaOTI/hdrpQj4AC0YB99Hav6XoV37X/BA2IIC+zI6JFEIuukyHJQWPBUR7gSYFXqwKIC0wkcKSm59IoOBT1gw8AAQJCVDAAAA",
    "v": "76bd723c"
+  },
+  "2023-06-17": {
+   "800": [
+    800,
+    450
+   ],
+   "1080": [
+    1080,
+    608
+   ],
+   "1600": [
+    1600,
+    900
+   ],
+   "blur": "UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoQAAkABABoJaACdH8EwZgrwzLyNQAA4Z0gm3GJNkrEMhXIlBbHelCX4B+Nn3gegQduv2anFzh4NqEwZTlz2AWwwUn+9JvlEZMaBeyUgAA=",
+   "v": "faf83dcd"
   },
   "2023-06-28": {
    "800": [
