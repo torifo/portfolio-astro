@@ -1,6 +1,11 @@
 {
  "zenn": [
   {
+   "title": "引き分けで終わらない三目並べがなかったから、古い手から消える盤を作った",
+   "url": "https://zenn.dev/torifo/articles/fade-ticae-three-marks",
+   "date": "2026-12-31"
+  },
+  {
    "title": "Claude Codeのフックの催促が、8,110回、一度も届いていなかった",
    "url": "https://zenn.dev/torifo/articles/claude-code-hook-stdout-never-arrived",
    "date": "2026-12-27"
@@ -67,6 +72,11 @@
   }
  ],
  "qiita": [
+  {
+   "title": "GitHub Pagesの独自ドメインを、32サイト分ひとつずつ付けていた",
+   "url": "https://qiita.com/qiitarium/items/6642d6be55836dc829d5",
+   "date": "2026-12-30"
+  },
   {
    "title": "Claude Codeのフックの文が、Claudeに届いたかを確かめる手順",
    "url": "https://qiita.com/qiitarium/items/91df737736681ad3feeb",
