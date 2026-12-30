@@ -16,23 +16,67 @@
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
 
-A personal portfolio that brings together the things I build, the technologies I use, my articles and my travel photos. Photos posted to Instagram are imported automatically and can be browsed by prefecture, trip, anime pilgrimage and theme.
+A personal portfolio that brings together the things I build, the technologies I use, my articles, my travel photos and the games I play. Photos posted to Instagram are imported automatically and can be browsed by prefecture, trip, anime pilgrimage and theme.
 
 **Open**: https://portorifo.riumu.net (Japanese)
 
+## Screens
+
+### Top
+
 <p align="center">
-  <img src="docs/images/trip-pc.webp" alt="A trip page on desktop: day 4 with its date and prefectures on the left, a large waterfall photo and smaller photos on the right" width="820">
+  <img src="docs/images/top.webp" alt="First view of the site, night colors on the left half and day colors on the right" width="820">
 </p>
 
-## Features
+Colors follow sunrise and sunset in Tokyo: night (left) and day (right). You can also choose by hand.
 
-- **Works**: filter by kind and open a page for each one
-- **Skills**: eight fields, each with a meter showing how much I use the technology
-- **Articles**: the latest from Zenn and Qiita, refreshed every day
-- **Trips**: photos run in order from the day of departure, with scenery shown large and signs or food shown small
-- **Places**: pick a visited prefecture from the list of all 47. Prefecture pages shade the areas where photos were posted and count the most used tags
+### About Me
+
+<p align="center">
+  <img src="docs/images/about.webp" alt="Profile, contacts and history" width="820">
+</p>
+
+Profile, contacts and history. The history can be filtered with tags such as Academic, Technology and Opus.
+
+### Skills
+
+<p align="center">
+  <img src="docs/images/skills.webp" alt="Technology logos with meters in eight fields" width="820">
+</p>
+
+Eight fields, each with a meter showing how much I use the technology. Three are shown first and the rest open on click.
+
+### Opus and Articles
+
+<p align="center">
+  <img src="docs/images/opus-articles.webp" alt="Works by kind on the left, latest Zenn and Qiita articles on the right" width="820">
+</p>
+
+Works can be filtered by kind, and each one has its own page. Next to them are the latest articles from Zenn and Qiita, refreshed every day.
+
+### Journey
+
+<p align="center">
+  <img src="docs/images/journey.webp" alt="Illustrated trip covers in a row, with links to trips, pilgrimages and themes below" width="820">
+</p>
+
+Every finished trip has an illustrated cover. The list of all 47 prefectures below lets you pick the ones I have visited.
+
+| Trips | A trip | A prefecture |
+|:---:|:---:|:---:|
+| <img src="docs/images/trips.webp" alt="Trip list on a phone, with illustrated covers" width="250"> | <img src="docs/images/trip.webp" alt="A trip page on a phone: the cover, then photos from day 1" width="250"> | <img src="docs/images/pref.webp" alt="The Kagawa page on a phone: most used tags and trips that include it" width="250"> |
+
+- **Trip pages**: photos run in order from the day of departure, with scenery shown large and signs or food shown small
+- **Prefecture pages**: shade the areas where photos were posted and count the most used tags
 - **Pilgrimages and themes**: places visited for each anime with its official trailers, and photos grouped by themes such as sky, water and railways
-- **Day and night**: colors follow sunrise and sunset in Tokyo, or your own choice
+
+### Games
+
+<p align="center">
+  <img src="docs/images/games.webp" alt="Four games with player names and UIDs, and related accounts" width="820">
+</p>
+
+Games I play and my player names. Click a UID to copy it.
 
 ## Tech
 
