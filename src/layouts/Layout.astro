@@ -28,7 +28,7 @@ const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
     {/* 検索結果に出るサイト名。Google は入口の頁の WebSite だけを読む */}
     {Astro.url.pathname === '/' && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify({
-        '@context': 'https://schema.org', '@type': 'WebSite', name: 'Toriforium Portfolio', url: canonical,
+        '@context': 'https://schema.org', '@type': 'WebSite', name: 'Toriforium Portfolio', alternateName: 'portorifo.riumu.net', url: canonical,
       })} />
     )}
 
