@@ -9,7 +9,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = 'モダンで高速なポートフォリオサイト', image } = Astro.props;
+const { title, description = '個人開発者 torifo が作ったアプリ・ゲーム・サイトの紹介と、書いた記事へのリンクを載せています。47 都道府県のうち 46（鳥取は行く予定あり）で撮った旅の写真と地図、原神など遊んでいるゲームも見られます。', image } = Astro.props;
 
 // og:image は絶対URLでないとSNS側が解決できない（相対パスだと画像が出ない）。
 const ogImage = new URL(image ?? '/og-image.jpg', Astro.site).href;
