@@ -12,6 +12,28 @@
    ],
    "gpsPrefCode": "42"
   },
+  "18141799120814927": {
+   "prefCodes": [
+    "29"
+   ],
+   "method": "date-line-place",
+   "evidence": "奈良",
+   "tagPrefCodes": [
+    "29"
+   ],
+   "gpsPrefCode": null
+  },
+  "18406750936167059": {
+   "prefCodes": [
+    "29"
+   ],
+   "method": "date-line-place",
+   "evidence": "奈良",
+   "tagPrefCodes": [
+    "29"
+   ],
+   "gpsPrefCode": null
+  },
   "17944292340123211": {
    "prefCodes": [
     "29"
@@ -13666,6 +13688,17 @@
    "evidence": "13",
    "tagPrefCodes": null,
    "gpsPrefCode": "13"
+  },
+  "18214922479372992": {
+   "prefCodes": [
+    "14"
+   ],
+   "method": "date-line-place",
+   "evidence": "神奈川",
+   "tagPrefCodes": [
+    "14"
+   ],
+   "gpsPrefCode": null
   },
   "18006683959776060": {
    "prefCodes": [
