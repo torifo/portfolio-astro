@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",

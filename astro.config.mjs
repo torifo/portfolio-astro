@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -35,5 +36,6 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react()]
+  // Google に渡すページの一覧（/sitemap-index.xml）。場所は public/robots.txt に書いてある
+  integrations: [react(), sitemap()]
 });
