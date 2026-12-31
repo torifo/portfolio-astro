@@ -25,10 +25,10 @@ const isNotFound = Astro.url.pathname.replace(/\/$/, '') === '/404';
     <meta name="description" content={description} />
     <title>{title}</title>
     {!isNotFound && <link rel="canonical" href={canonical} />}
-    {/* 検索結果に出るサイト名。Google は入口の頁の WebSite だけを読む */}
+    {/* 検索結果に出るサイト名。Google は入口の頁の WebSite だけを読む。alternateName は name が選ばれなかったときの控えで、先に書いたものほど優先 */}
     {Astro.url.pathname === '/' && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify({
-        '@context': 'https://schema.org', '@type': 'WebSite', name: 'Toriforium Portfolio', alternateName: ['Portorifo', 'ポートリフォ', 'ぽーとりふぉ', 'torifo', 'とりふぉ', 'portorifo.riumu.net'], url: canonical,
+        '@context': 'https://schema.org', '@type': 'WebSite', name: 'Toriforium Portfolio', alternateName: ['portorifo.riumu.net', 'Portorifo', 'ポートリフォ'], url: canonical,
       })} />
     )}
 
